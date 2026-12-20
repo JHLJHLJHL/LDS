@@ -1,0 +1,17 @@
+/* 효과 모음 탭의 공통 모양 */
+.cg-stage{background:var(--sb);color:var(--sc);display:grid;gap:14px;padding-block:16px 18px}
+.cg-big{height:min(62vh,560px);border-radius:14px;overflow:hidden;position:relative}
+.cg-big>div{position:absolute;inset:0}
+.cg-ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px}.cg-ctl label{font-weight:700;font-size:15px;line-height:1.35}
+.cg-ctl input{display:block;width:100%;height:44px;padding:0;margin-top:4px;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}.cg-ctl input::-webkit-color-swatch-wrapper{padding:0}.cg-ctl input::-webkit-color-swatch{border:0}
+.cg-code{max-height:420px;overflow:auto}
+.cg-f{padding-block:clamp(30px,4vw,52px)}.cg-f h2{font-size:clamp(24px,3vw,32px)}.cg-f .in>p{margin-top:6px}
+.cg-g{display:grid;gap:22px 14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+@media(min-width:760px){.cg-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1040px){.cg-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cg-t{display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.cg-p{height:clamp(170px,44vw,230px);border-radius:14px;overflow:hidden;position:relative;background:color-mix(in srgb,currentColor 7%,transparent)}
+.cg-p>div{position:absolute;inset:0}.cg-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 16%,transparent);pointer-events:none}
+.cg-t h3{margin:0;font-size:17px;font-weight:700;line-height:1.35}.cg-t p{font-size:14px;line-height:1.45}
+.cg-t button{justify-self:start;border-radius:99px;font-weight:700;font-size:15px;padding:0 16px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.cg-t[data-on] .cg-p{box-shadow:0 0 0 3px currentColor}
+.cg-tip{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:22px 0 0;padding:0;list-style:none}.cg-tip b{display:block;font-size:19px;line-height:1.4;margin-bottom:4px}

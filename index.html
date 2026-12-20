@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>바이브코딩 디자인 도구함</title>
+<meta name="claude:search" content="Korean gallery of 304 live UI motion effects for people building websites with AI: text effects, loading icons and skeletons, carousels, cursor effects, scroll, buttons and inputs, backgrounds, cards, celebrations, popups, animated charts and state screens. Each item has a Korean and English name and a Korean prompt to copy for Claude or Codex. Also font pairings, colour palettes, a page builder, UI copy, a design glossary and a launch checklist. Also known as: motion library, vibe coding toolkit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&family=Nanum+Myeongjo:wght@700&display=swap">
+<link rel="stylesheet" href="textfx.css">
+<link rel="stylesheet" href="textfx-icons.css">
+<link rel="stylesheet" href="textfx-loading.css">
+<link rel="stylesheet" href="textfx-carousel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="catalog.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14120f);--ink:light-dark(#14120f,#f7f4ee);--soft:light-dark(#f1eee8,#26231e);--mute:light-dark(#625c52,#b5ada0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Gothic A1","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid #1f3bff;outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.15;margin:0}
+p{margin:0;max-width:60ch}
+[hidden]{display:none!important}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts button:not(.cp){border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}.acts .pk{background:var(--ink)!important;color:var(--bg)}.acts .pk[aria-pressed=true]{background:#ffd84d!important;color:#14120f}
+</style><link rel="stylesheet" href="app.css"></head><body>
+
+<style>
+.stage{background:var(--sb);color:var(--sc);display:grid;grid-template-rows:1fr auto;min-height:min(52vh,480px);padding-block:18px;transition:background .25s}
+#show{display:grid;place-items:center;text-align:center;font-weight:900;font-size:clamp(42px,10vw,116px);line-height:1.2;padding-block:24px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.row b{display:block;font-size:20px;line-height:1.3}
+#again{background:color-mix(in srgb,currentColor 16%,transparent);border-radius:99px;padding:0 20px;font-weight:700;flex:none}
+</style>
+<div id="app"><div id="top"><button id="mopen" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><a href="#all">바이브코딩 디자인 도구함</a><a class="sv" href="#saved">담은 것 <span data-n></span></a></div>
+<aside id="side"></aside><div id="veil" hidden></div>
+<div id="panel"><div id="labbar" class="lab" hidden><a id="labback" href="#all">목록으로 돌아가기</a></div>
+<main id="v-list"></main><main id="v-item" hidden></main>
+<main id="v-saved" hidden><div class="pd"><div class="hl"><h1>담은 것</h1><p>고른 효과와 글꼴, 색, 문구를 프롬프트 하나로 합칩니다.</p></div><p id="tnone2" style="margin-top:26px">아직 담은 것이 없습니다. 카드의 책갈피를 누르면 여기에 모입니다.</p><div id="tray" hidden><ul class="grid" id="sg"></ul><div class="pr"><div id="tpk"></div><div class="op"><label for="tw">무엇을 만드나요?<input type="text" id="tw" maxlength="60" placeholder="예: 학교 축제 안내 페이지"></label></div><div class="who" role="group" aria-label="어디에 붙여 넣나요"><button data-who="claude" aria-pressed="true">Claude용</button><button data-who="codex" aria-pressed="false">Codex용</button></div><label for="tout" class="sr">완성된 프롬프트</label><textarea id="tout"></textarea><button id="tcopy" class="wide">프롬프트 복사</button><button id="tclear">모두 비우기</button></div></div></div></main>
+<main id="v-text" hidden>
+<div id="stage" class="stage">
+<div id="show" class="in"><div><span id="demo">생각하는 중</span></div></div>
+<div class="in row" style="width:100%"><div><b id="nm"></b><span id="use"></span></div><button id="again">다시 재생</button></div></div>
+
+<style>
+#chips{display:flex;gap:8px;overflow-x:auto;padding:16px max(5vw,16px);scrollbar-width:none}
+#chips button{flex:none;border-radius:99px;padding:0 16px;background:var(--soft);font-weight:700}
+#chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl{display:grid;gap:16px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:end}
+.ctl label{display:grid;gap:4px;font-weight:700;font-size:15px}
+#txt,#itx{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:17px;width:100%}
+#spd,#isp{height:44px;width:100%;accent-color:#ff4b2b;margin:0}
+#tip{font-weight:500;font-size:14px;color:var(--mute)}#tip:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cols input{width:100%;height:44px;padding:0;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}
+.cols input::-webkit-color-swatch-wrapper{padding:0}.cols input::-webkit-color-swatch{border:0}
+pre{background:var(--soft);border-radius:12px;padding:16px;margin:20px 0 10px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.cp{border-radius:99px;background:#ff4b2b;color:#14120f;font-weight:700;padding:0 20px}
+#calm{background:#ffd84d;color:#14120f;padding:12px 0}
+</style>
+<div id="calm" hidden><p class="in">기기에서 ‘움직임 줄이기’가 켜져 있어 효과가 멈춘 상태로 보입니다.</p></div>
+<nav id="chips" aria-label="효과 고르기"></nav>
+<section class="in" style="padding-bottom:48px"><div class="ctl">
+<label for="txt">글자<input id="txt" maxlength="40" value="생각하는 중" autocomplete="off"><span id="tip"></span></label>
+<label for="spd"><span>속도 <span id="spv">1</span>배</span><input id="spd" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+<div class="cols"><label for="c1">글자색<input id="c1" type="color"></label><label for="c2">강조색<input id="c2" type="color"></label><label for="c3">배경<input id="c3" type="color"></label></div></div>
+<pre><code id="code"></code></pre><div class="acts"><button class="cp" data-cp="code">코드 복사</button><button id="fxsay">프롬프트 복사</button><button id="fxpick" class="pk">담기</button></div></section>
+
+<style>
+#live{background:#1f3bff;color:#fff;padding-block:clamp(36px,6vw,72px)}
+#live .g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+#live .g>div{background:#fff;color:#14120f;border-radius:16px;padding:20px;display:grid;gap:12px;align-content:space-between}
+#live .g>.w{grid-column:1/-1}
+#live h3{font-size:17px;margin:0}
+#ans{min-height:8.2em;font-size:17px}
+#live button{border-radius:99px;background:#ffd84d;color:#14120f;font-weight:700;padding:0 18px;justify-self:start}
+#live button:disabled{opacity:.45;cursor:default}
+#live .big{font-weight:900;font-size:clamp(22px,5vw,40px);line-height:1.25;min-height:2.5em}
+@media(min-width:700px){#ans{min-height:5em}}
+@media(max-width:420px){#live .g>div:not(.w){padding:16px}#live button{padding:0 14px}}
+</style>
+<section id="live"><div class="in"><h2>앱 안에서는 이렇게 움직입니다</h2><div class="g">
+<div class="w" id="ai"><h3>쉬머로 기다리다가 답변이 흘러나옵니다</h3><div id="ans" aria-live="polite"></div><button id="ask">다시 물어보기</button></div>
+<div><h3>문구가 바뀌면 다시 재생</h3><div class="big"><span id="stt" data-fx="type">저장하는 중</span></div><button id="nxt">상태 바꾸기</button></div>
+<div><h3>숫자는 이전 값에서 이어서</h3><div class="big"><span id="cnt" data-fx="count">1,284명</span></div><button id="add">숫자 바꾸기</button></div>
+<div class="w"><h3>누를 때만 움직이기</h3><button data-fx-area><span data-fx="jelly" data-fx-on="click">눌러 보세요</span></button></div>
+</div></div></section>
+
+<style>
+#all .wide{grid-column:span 2}
+#all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+@media(min-width:900px){#all{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#all button{display:grid;grid-template-rows:1fr auto;gap:10px;min-height:clamp(170px,22vw,250px);padding:16px;text-align:left;background:var(--b);color:var(--c);border-radius:0}
+#all button:focus-visible{outline-offset:-5px;outline-color:currentColor}
+#all .t{place-self:center;text-align:center;font-weight:900;font-size:clamp(25px,3.3vw,42px);line-height:1.25}
+#all .n{font-size:14px;line-height:1.45}#all .n b{display:block;font-size:17px}
+</style>
+<section style="padding-top:clamp(36px,6vw,72px)"><div class="in"><h2>효과 열아홉 가지</h2><p style="margin-top:8px">누르면 위에서 내 글자로 바꿔볼 수 있습니다.</p></div><div id="all"></div></section>
+
+<style>
+.how{background:#ffc2d9;color:#14120f;padding-block:clamp(36px,6vw,72px)}
+.how .g{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:24px}
+.how h3{font-size:19px;margin:0 0 6px}.how pre{background:#fff;margin:12px 0}
+.how .cp+p{margin-top:12px}
+.how .cp{background:#14120f;color:#fff;margin:12px 8px 0 0}
+</style>
+<section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
+<div><h3>파일 두 개를 넣고 연결합니다</h3><p>CSS만으로 되는 효과 아홉 가지는 textfx.css 하나면 됩니다. 글자를 쪼개는 나머지 열 가지와 시작 시점, 다시 재생 기능에는 textfx.js도 필요합니다.</p>
+<button class="cp" data-file="textfx.css">textfx.css 복사</button><button class="cp" data-file="textfx.js">textfx.js 복사</button></div>
+<div><h3>HTML에 이름만 붙입니다</h3><pre><code id="inst">&lt;link rel="stylesheet" href="textfx.css"&gt;
+&lt;script src="textfx.js" defer&gt;&lt;/script&gt;
+
+&lt;span data-fx="type"&gt;안녕하세요&lt;/span&gt;</code></pre><button class="cp" data-cp="inst">복사</button></div>
+<div><h3>시작 시점을 고릅니다</h3><pre><code id="trg">&lt;button&gt;
+  &lt;span data-fx="jelly"
+        data-fx-on="click"&gt;저장&lt;/span&gt;
+&lt;/button&gt;</code></pre><button class="cp" data-cp="trg">복사</button><p>view(보일 때, 기본), hover, click, manual 가운데 고릅니다. 늦게 시작하려면 data-fx-delay="0.5"를 붙입니다.</p></div>
+<div><h3>AI 답변을 흘려보냅니다</h3><pre><code id="ais">el.dataset.fx = "shimmer"
+el.textContent = "생각하는 중"
+
+// 첫 글자가 도착하면
+const out = TextFX.stream(el)
+out.write("안녕")   // 도착할 때마다
+out.write("하세요")
+out.end()
+
+el.addEventListener("fx:done",
+  () =&gt; showButtons())</code></pre><button class="cp" data-cp="ais">복사</button></div>
+<div><h3>코드로 다룰 때</h3><pre><code id="api">TextFX.apply(el, "rise", { speed: 1.5 })
+TextFX.play(el)
+TextFX.remove(el)</code></pre><button class="cp" data-cp="api">복사</button><p>글자 단위 효과는 순수한 글자에만 씁니다. 안에 든 링크나 굵은 글씨 태그는 사라집니다.</p></div>
+</div></div></section>
+
+</main>
+
+<main id="v-icons" hidden>
+<style>
+#ishow{display:grid;place-items:center;font-weight:900;font-size:clamp(30px,7vw,72px);line-height:1.3;padding-block:24px}
+#ishow>div{display:flex;align-items:center;gap:.45em}
+#idemo{color:var(--ic)}
+</style>
+<div id="istage" class="stage"><div id="ishow" class="in"><div><span id="idemo" data-fx-icon="spark"></span><span id="iw" data-fx="shimmer">생각하는 중</span></div></div>
+<div class="in" style="width:100%"><div class="row"><div><b id="inm"></b><span id="iuse"></span></div></div></div></div>
+<section class="in" style="padding-block:20px 48px"><div class="ctl">
+<label for="itx">문구<input id="itx" maxlength="30" value="생각하는 중" autocomplete="off"></label>
+<label for="isp"><span>아이콘 속도 <span id="ispv">1</span>배</span><input id="isp" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+<div class="cols"><label for="i1">아이콘<input id="i1" type="color" value="#ffd84d"></label><label for="i2">글자색<input id="i2" type="color" value="#ffffff"></label><label for="i3">배경<input id="i3" type="color" value="#14120f"></label></div></div>
+<pre><code id="icode"></code></pre><div class="acts"><button class="cp" data-cp="icode">코드 복사</button><button id="icsay">프롬프트 복사</button><button id="icpick" class="pk">담기</button></div></section>
+
+<style>
+.fam{padding-block:clamp(28px,4vw,48px)}
+.fam h2{font-size:clamp(23px,3vw,30px)}.fam p{margin-top:6px}
+.fam .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px -8px 0}
+@media(min-width:900px){.fam .g{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.fam button{background:none;padding:18px 2px 12px;display:grid;justify-items:center;gap:12px;font-size:14px;font-weight:700;line-height:1.3;border-radius:14px}
+.fam button [data-fx-icon]{font-size:38px}
+.fam button:focus-visible{outline-color:currentColor}
+.fam [aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent)}
+</style>
+<div id="fams"></div>
+
+<style>
+#line{background:var(--soft);padding-block:clamp(36px,6vw,72px)}
+#chat{background:var(--bg);border-radius:18px;padding:20px;margin-top:22px;display:grid;gap:18px;min-height:250px;align-content:start}
+#chat .me{justify-self:end;background:#1f3bff;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 16px}
+#sl{font-size:18px;font-weight:700}
+#line .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#line .b button{border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 18px}
+</style>
+<section id="line"><div class="in"><h2>상태 줄로 쓰면 이렇습니다</h2><p style="margin-top:8px">하는 일에 따라 아이콘과 문구가 바뀌고, 걸린 시간이 함께 보입니다. 아래 대화는 예시입니다.</p>
+<div id="chat"><div class="me">3월 학사 일정을 정리해 줘</div><div id="sl"></div><div id="res"></div></div>
+<div class="b"><button id="go">다시 실행</button><button id="bad">실패하는 경우</button></div></div></section>
+
+<section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
+<div><h3>아이콘만 쓸 때</h3><pre><code id="ih">&lt;link rel="stylesheet" href="textfx-icons.css"&gt;
+&lt;script src="textfx-icons.js" defer&gt;&lt;/script&gt;
+
+&lt;span data-fx-icon="ripple"&gt;&lt;/span&gt;</code></pre><button class="cp" data-file="textfx-icons.css">textfx-icons.css 복사</button><button class="cp" data-file="textfx-icons.js">textfx-icons.js 복사</button><p>크기와 색은 주변 글자를 그대로 따릅니다.</p></div>
+<div><h3>상태 줄로 쓸 때</h3><pre><code id="is">const s = FXIcons.status(el, {
+  icon: "spark",
+  words: ["생각하는 중", "살펴보는 중"]
+})
+
+s.set("자료 찾는 중", "search")
+s.set("쓰는 중", "pencil")
+s.done("완료")   // 실패하면 s.fail("...")</code></pre><button class="cp" data-cp="is">복사</button><p>문구의 쉬머에는 textfx.css도 필요합니다.</p></div>
+<div><h3>터미널 프로그램에서 쓸 때</h3><pre><code id="it">const { frames } =
+  require("./textfx-icons.js")
+const { frames: f, ms } = frames.braille
+let i = 0
+setInterval(() =&gt; process.stdout.write(
+  "\r" + f[i++ % f.length] + " 생각하는 중"
+), ms)</code></pre><button class="cp" data-cp="it">복사</button><p>글자로 만든 여덟 가지만 됩니다.</p></div>
+</div></div></section>
+</main>
+
+<main id="v-loading" hidden>
+<style>
+#lstage{grid-template-rows:1fr auto;min-height:min(60vh,540px)}
+#ldemo{width:min(100%,440px);margin:auto;font-size:16px;padding-block:22px;position:relative}
+.pgm{border:.13em solid color-mix(in srgb,currentColor 20%,transparent);border-radius:.7em;padding:1.4em;font-size:inherit}
+:has(>.pgm){transform:translateZ(0)}.pgm~[data-fx-load] .fxl-top{border-radius:.7em .7em 0 0;height:.35em}
+#lmv{display:flex;flex-wrap:wrap;gap:4px;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:24px;padding:4px}#lmv button{background:none;border-radius:99px;padding:0 13px;font-weight:700}#lmv [aria-pressed=true]{background:var(--sc);color:var(--sb)}
+#lstage .row{flex-wrap:wrap}
+</style>
+<div id="lstage" class="stage"><div class="in" style="width:100%;display:grid"><div id="ldemo"></div></div>
+<div class="in row" style="width:100%"><div><b id="lnm"></b><span id="luse"></span></div><div id="lmv" role="group" aria-label="움직임"></div></div></div>
+<section class="in" style="padding-block:20px 48px"><div class="ctl">
+<label for="ltx" id="ltw"><span id="ltn"></span><textarea id="ltx" maxlength="300"></textarea></label>
+<label for="lsp"><span>속도 <span id="lspv">1</span>배</span><input id="lsp" class="rng" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+<div class="cols"><label for="lc1">글자색<input id="lc1" type="color"></label><label for="lc2">강조색<input id="lc2" type="color"></label><label for="lc3">배경<input id="lc3" type="color"></label></div></div>
+<pre><code id="lcode"></code></pre><div class="acts"><button class="cp" data-cp="lcode">코드 복사</button><button id="lsay">프롬프트 복사</button><button id="lpick" class="pk">담기</button></div></section>
+
+<style>
+.lf{padding-block:clamp(30px,4vw,52px)}.lf h2{font-size:clamp(24px,3vw,32px)}.lf p{margin-top:6px}
+.lf .g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+@media(min-width:860px){.lf .g{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
+.lf .w2{grid-column:span 2}
+.lf button{background:color-mix(in srgb,currentColor 7%,transparent);border-radius:16px;padding:16px;display:grid;grid-template-rows:1fr auto;gap:16px;text-align:left;font-weight:500}
+.lf button:focus-visible{outline-color:currentColor}.lf [aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}
+.lf .bx{display:block;align-self:center;font-size:clamp(8px,1vw,11px);line-height:1.5;height:17.5em;overflow:hidden;display:grid;align-content:center}
+.lf [data-fx-load=write]{font-size:.82em}.lf [data-fx-load=scan]{font-size:.66em}.lf [data-fx-load=doc]{font-size:.76em}.lf [data-fx-load=card]{font-size:.84em}
+.lf .nm{font-size:14px;line-height:1.45}.lf .nm b{display:block;font-size:17px}
+</style>
+<div id="lfam"></div>
+
+<style>
+#lwhen{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}#lwhen button{border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}#lwhen [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#lans{margin-top:18px;background:#ffd84d;color:#14120f;border-radius:18px;padding:clamp(18px,3vw,30px)}#lans h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:0 0 8px}#lans .acts button{background:#14120f!important;color:#fff}
+#conv{background:var(--soft)}
+#conv .g{display:grid;gap:22px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
+#conv label{display:grid;gap:6px;font-weight:700;align-content:start}
+#conv textarea{height:340px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;padding:12px 14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;width:100%;resize:vertical}
+#lbox{background:#fff;color:#14120f;border-radius:10px;min-height:340px;max-height:520px;overflow:auto;padding:16px}
+#lcm{height:44px;border-radius:99px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;font-weight:700}
+#conv pre{background:var(--bg);max-height:260px;overflow:auto}
+</style>
+<section class="in" style="padding-block:clamp(36px,6vw,72px)"><h2>기다리는 시간에 맞춰 고르기</h2><div id="lwhen" role="group" aria-label="기다리는 시간"></div><div id="lans" aria-live="polite"></div></section>
+
+<section id="conv" style="padding-block:clamp(36px,6vw,72px)"><div class="in"><h2>내 화면을 스켈레톤으로 바꾸기</h2><p style="margin-top:8px">만들어 둔 HTML을 붙여 넣으면 글자, 사진, 버튼 자리를 찾아 같은 크기의 스켈레톤으로 바꿉니다. 글자 내용은 ‘가’로 바뀌어 남지 않습니다.</p>
+<div class="g"><label for="lin">HTML<textarea id="lin" spellcheck="false" autocapitalize="off"></textarea></label><div><b style="display:block;margin-bottom:6px">스켈레톤</b><div id="lbox"><div id="lres"></div></div></div></div>
+<p id="lcnt" style="margin-top:14px;font-weight:700" aria-live="polite"></p><pre><code id="lout"></code></pre>
+<div class="acts"><button class="cp" id="lcopy">스켈레톤 HTML 복사</button><label for="lcm" class="sr">움직임</label><select id="lcm"></select><button id="lpage" style="background:var(--bg)">조립한 페이지 가져오기</button><button id="lclr" style="background:var(--bg)">비우기</button></div>
+<p style="margin-top:14px;font-size:15px;color:var(--mute)">모양을 정하는 CSS가 따로 있으면 &lt;style&gt; 태그로 함께 넣어야 크기가 맞습니다. 결과에는 CSS가 빠지므로 원래 페이지 안에서 쓰고, textfx-loading.css를 연결하세요. 변환은 이 화면 안에서만 이루어집니다.</p></div></section>
+
+<section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
+<div><h3>파일 두 개를 연결합니다</h3><pre><code id="lh1">&lt;link rel="stylesheet" href="textfx-loading.css"&gt;
+&lt;script src="textfx-loading.js" defer&gt;&lt;/script&gt;
+
+&lt;div data-fx-load="doc"
+     data-fx-motion="shimmer"&gt;&lt;/div&gt;</code></pre><button class="cp" data-file="textfx-loading.css">textfx-loading.css 복사</button><button class="cp" data-file="textfx-loading.js">textfx-loading.js 복사</button></div>
+<div><h3>내용이 도착하면 바꿉니다</h3><pre><code id="lh2">FXLoad.show(el, "fade", box =&gt; {
+  box.append(content)
+})</code></pre><button class="cp" data-cp="lh2">복사</button><p>fade, stagger, sharpen 가운데 고릅니다.</p></div>
+<div><h3>코드에서 바로 스켈레톤 만들기</h3><pre><code id="lh3">// 화면에 있는 요소와 같은 모양
+const html = FXLoad.from(
+  document.querySelector(".card"))</code></pre><button class="cp" data-cp="lh3">복사</button><p>크기와 색은 주변 글자를 따릅니다. 움직임 줄이기를 켠 기기에서는 멈춘 모습으로 보입니다.</p></div>
+</div></div></section>
+</main>
+
+<main id="v-carousel" hidden>
+<style>
+#kstage{grid-template-rows:1fr auto;min-height:min(64vh,600px);overflow:hidden}
+#kdemo{width:min(100%,900px);margin:auto;padding-block:20px}
+#kmode{display:flex;gap:4px;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:99px;padding:4px}#kmode button{background:none;border-radius:99px;padding:0 14px;font-weight:700}#kmode [aria-pressed=true]{background:var(--sc);color:var(--sb)}
+#kctl{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr))}#kctl label{font-weight:700;font-size:15px}
+#kctl input[type=color]{display:block;width:100%;height:44px;padding:0;margin-top:4px;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}#kctl input::-webkit-color-swatch-wrapper{padding:0}#kctl input::-webkit-color-swatch{border:0}
+#kown{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px}#kown label{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}#kown label:focus-within{outline:3px solid #1f3bff;outline-offset:2px}#kown button{border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}
+.kb{display:block;align-self:center;height:min(44vw,210px);overflow:hidden;display:grid;align-items:center}
+@media(min-width:860px){.kb{height:210px}}
+.kb [data-fx-carousel=fade] .fxc-s,.kb [data-fx-carousel=slide] .fxc-s{aspect-ratio:1}.kb [data-fx-carousel=panels]{--fx-h:180px}.kb .panels{gap:4px}
+.wh{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.wh button{border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}.wh [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.an{margin-top:18px;background:#ffc2d9;color:#14120f;border-radius:18px;padding:clamp(18px,3vw,30px)}.an h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:0 0 8px}.an .acts button{background:#14120f!important;color:#fff}
+</style>
+<div id="kstage" class="stage"><div class="in" style="width:100%;display:grid"><div id="kdemo"></div></div>
+<div class="in row" style="width:100%"><div><b id="knm"></b><span id="kuse"></span></div><div id="kmode" role="group" aria-label="예시 내용"><button data-m="pic">그림</button><button data-m="card">카드</button></div></div></div>
+<section class="in" style="padding-block:20px 48px">
+<div id="kctl"><label for="kn">장 수 <span id="knv"></span><input class="rng" id="kn" type="range" min="3" max="12" step="1" value="8"></label><label for="ka">자동 넘김 <span id="kav"></span><input class="rng" id="ka" type="range" min="0" max="8" step="1" value="3"></label><label for="ks">속도 <span id="ksv"></span><input class="rng" id="ks" type="range" min="0.4" max="2.5" step="0.1" value="1"></label><label for="kr">모서리 <span id="krv"></span><input class="rng" id="kr" type="range" min="0" max="48" step="2" value="16"></label><label for="k1">글자색<input id="k1" type="color"></label><label for="k2">배경<input id="k2" type="color"></label></div>
+<div id="kown"><label for="kfile">내 사진 넣어 보기<input id="kfile" class="sr" type="file" accept="image/*" multiple></label><button id="kclr" hidden>예시 그림으로</button><span id="kmsg" aria-live="polite"></span></div>
+<pre><code id="kcode"></code></pre><div class="acts"><button class="cp" data-cp="kcode">코드 복사</button><button id="ksay">프롬프트 복사</button><button id="kpick" class="pk">담기</button></div>
+<p style="margin-top:16px;font-size:15px;color:var(--mute)">손가락이나 마우스로 끌기, 옆 장 누르기, 키보드 화살표로 넘길 수 있습니다.</p></section>
+<div id="kfam"></div>
+<section class="in" style="padding-block:clamp(36px,6vw,72px)"><h2>무엇을 보여 줄지에 맞춰 고르기</h2><div id="kwhen" class="wh" role="group" aria-label="보여 줄 내용"></div><div id="kans" class="an" aria-live="polite"></div></section>
+<section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
+<div><h3>안에 넣기만 하면 됩니다</h3><pre><code id="kh1">&lt;link rel="stylesheet" href="textfx-carousel.css"&gt;
+&lt;script src="textfx-carousel.js" defer&gt;&lt;/script&gt;
+
+&lt;div data-fx-carousel="ring" data-fx-auto="3"&gt;
+  &lt;img src="1.jpg" alt="사진 설명"&gt;
+  &lt;img src="2.jpg" alt="사진 설명"&gt;
+&lt;/div&gt;</code></pre><button class="cp" data-file="textfx-carousel.css">textfx-carousel.css 복사</button><button class="cp" data-file="textfx-carousel.js">textfx-carousel.js 복사</button></div>
+<div><h3>크기와 비율</h3><pre><code id="kh2">&lt;div data-fx-carousel="coverflow"
+  style="--fx-w:260px;
+         --fx-ratio:3/4;
+         --fx-round:20px"&gt;</code></pre><button class="cp" data-cp="kh2">복사</button><p>사진은 비율에 맞춰 가운데를 잘라 보여 줍니다. 휴대폰에서 느려지지 않게 긴 쪽을 1,200px 안팎으로 줄여 올리세요.</p></div>
+<div><h3>코드로 넘기기</h3><pre><code id="kh3">const c = FXCarousel.get(el)
+c.next()
+c.go(2)      // 세 번째 장
+c.pause()
+el.addEventListener("fx:change",
+  e =&gt; console.log(e.detail.index))</code></pre><button class="cp" data-cp="kh3">복사</button><p>자동 넘김을 켜면 멈춤 단추가 생깁니다. 화면 밖에 있거나 움직임 줄이기를 켠 기기에서는 저절로 움직이지 않습니다.</p></div>
+</div></div></section>
+</main>
+
+<style>
+.wtop{background:#ffd84d;color:#14120f;padding-block:clamp(26px,4vw,48px)}
+.wc{display:grid;gap:16px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:18px;font-weight:700}
+.wc textarea,#wout{display:block;width:100%;min-height:150px;margin-top:6px;border:0;border-radius:14px;background:#fff;color:#14120f;font:500 18px/1.65 "Gothic A1",sans-serif;padding:16px 18px;resize:vertical;white-space:pre-wrap}#wout mark{background:#ffc2d9;color:inherit;border-radius:4px;box-shadow:0 2px 0 #ff4b2b}
+.wtop .acts button:not(.cp){background:#14120f1f}
+#wn{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));font-size:15px;line-height:1.5}#wn li{border-top:2px solid #14120f;padding-top:8px}#wn b{font-size:17px}
+.wb{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.wb input{flex:1 1 240px;height:50px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:inherit;font-size:17px;padding:0 14px}
+.seg2{display:flex;background:var(--soft);border-radius:99px;padding:3px}.seg2 button{border-radius:99px;background:none;font-weight:700;padding:0 18px}.seg2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#wl section{padding-top:30px}.wg{display:grid;gap:26px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:14px}
+#wl article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--ink);padding-top:12px}#wl h3{margin:0;font-size:15px;color:var(--mute)}#wl s{color:var(--mute);text-decoration-color:#ff4b2b;text-decoration-thickness:2px}#wl .gd{font-size:20px;font-weight:700;line-height:1.4}#wl .wy{font-size:15px;line-height:1.5}#wl .ab{margin-top:6px}
+.gtop{background:#1f3bff;color:#fff;padding-block:clamp(28px,5vw,60px)}.gtop .in{display:grid;gap:22px clamp(24px,5vw,64px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),auto));justify-content:start}
+#gp{position:relative;width:clamp(170px,44vw,240px)}#gp svg{width:100%;display:block;transform:rotate(-90deg);fill:none;stroke-width:13}#gp circle{stroke:#ffffff38}#gp .v{stroke:#ffd84d;stroke-linecap:round;stroke-dasharray:calc(var(--p,0)*1px) 1px;transition:stroke-dasharray .4s}#gp.zero .v{opacity:0}#gnum{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,7vw,40px);font-weight:900}
+.gtop .acts button{background:#ffffff2b!important;color:#fff}.gtop .acts #gask{background:#ffd84d!important;color:#14120f}.gtop .acts .pk[aria-pressed=true]{background:#fff!important;color:#14120f}
+#gl{padding-block:clamp(20px,4vw,44px)}#gl h3{display:flex;justify-content:space-between;font-size:24px;font-weight:900;margin:26px 0 10px}#gl h3 span{font-size:17px;font-variant-numeric:tabular-nums}
+#gl section>div{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}#gl label{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;font-size:15px;line-height:1.5}#gl b{display:block;font-size:17.5px}#gl i{display:inline-block;vertical-align:2px;line-height:1.3;font-style:normal;font-size:13px;background:#ff4b2b;color:#14120f;border-radius:6px;padding:2px 7px;margin-left:8px}#gl input{width:26px;height:26px;margin:2px 0 0;accent-color:#1f3bff}#gl label:has(:checked) span{opacity:.55}
+.gtag{background:var(--soft);padding-block:clamp(36px,6vw,72px)}.gg{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}.gf{display:grid;gap:12px;align-content:start}.gf label{display:grid;gap:4px;font-weight:700;font-size:15px}.gf>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gf input,.gf textarea{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;font-size:16px;font-weight:500;padding:8px 12px;font-family:inherit}.gf textarea{height:90px;resize:vertical}.gf input[type=color]{padding:3px}
+.gtab{display:flex;gap:10px;align-items:center;width:min(100%,260px);background:var(--bg);border-radius:12px 12px 0 0;padding:10px 14px;margin-top:8px;font-size:14px;white-space:nowrap;overflow:hidden}.gtab span{overflow:hidden;text-overflow:ellipsis}.gcard{margin-top:16px;max-width:380px;background:#fff;color:#14120f;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px #0002}#gpi{aspect-ratio:1200/630;display:grid;place-items:center;font-size:30px;font-weight:900;text-align:center;padding:16px;line-height:1.25}.gcard>div+div{padding:14px 18px 16px;display:grid;gap:3px;line-height:1.45}.gcard span{font-size:15px}.gcard small{color:#625c52;font-size:14px}#gwn{margin-top:12px;font-weight:700;color:light-dark(#a3160b,#ff9d94)}
+.gtag pre{background:var(--bg)}
+</style>
+<main id="v-words" hidden></main>
+<main id="v-launch" hidden></main>
+<main id="v-fonts" hidden>
+<style>
+#fstage .in{width:100%}#fh{margin:0;max-width:15em;text-wrap:balance}#fp{margin-top:18px;max-width:34em}
+#fbtn{display:inline-grid;place-items:center;min-height:48px;padding:0 24px;border-radius:99px;margin-top:24px}
+#fstage{align-content:center;grid-template-rows:auto auto;gap:28px;padding-block:clamp(28px,6vw,64px) 18px}
+.ctl textarea{border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-weight:500;font-size:17px;line-height:1.5;padding:10px 14px;width:100%;height:96px;resize:vertical}
+.rng{height:44px;width:100%;accent-color:#ff4b2b;margin:0}
+#fsl{display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}#fsl label{font-weight:700;font-size:15px}
+#finfo{margin:18px 0 0;display:grid;gap:14px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#finfo>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}#finfo dt{font-weight:700;color:var(--mute)}#finfo dd{margin:0;font-size:15px;line-height:1.5}#finfo b{display:block;font-size:17px}
+#finfo em{display:block;font-style:normal;font-weight:700;background:#ffd84d;color:#14120f;border-radius:8px;padding:6px 10px;margin-top:6px}
+</style>
+<div id="fstage" class="stage"><div class="in"><h2 id="fh"></h2><p id="fp"></p><span id="fbtn">자세히 보기</span></div>
+<div class="in row"><div><b id="fnm"></b><span id="fuse"></span></div></div></div>
+<section class="in" style="padding-block:20px 48px"><div class="ctl" style="align-items:start"><label for="ftt">제목<input id="ftt" maxlength="50" autocomplete="off"></label><label for="fbt">본문<textarea id="fbt" maxlength="300"></textarea></label></div>
+<div id="fsl"></div><dl id="finfo"></dl>
+<pre><code id="fcode"></code></pre><div class="acts"><button class="cp" data-cp="fcode">코드 복사</button><button id="fsay">프롬프트 복사</button><button id="fpick" class="pk">담기</button><button id="freset">추천값으로</button></div></section>
+
+<style>
+#ftiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
+#ftiles button{display:grid;grid-template-rows:auto 1fr auto;gap:12px;text-align:left;padding:28px max(24px,5vw) 18px;min-height:290px;border-radius:0}
+@media(min-width:700px){#ftiles button{padding-inline:28px}}
+#ftiles .ft{text-wrap:balance}#ftiles .fb2{max-width:30em}#ftiles .fn{font-size:14px;line-height:1.5}#ftiles .fn b{display:block;font-size:17px}
+#ftiles button:focus-visible{outline-color:currentColor;outline-offset:-5px}
+</style>
+<section><div class="in"><h2>열두 가지를 내 문장으로 비교</h2><p style="margin-top:8px">위에 제목과 본문을 적으면 아래가 모두 그 문장으로 바뀝니다. 누르면 크게 봅니다.</p></div><div id="ftiles"></div></section>
+
+<style>
+.rl{padding-block:clamp(36px,6vw,72px)}
+.rl .g{display:grid;gap:36px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:24px}
+.rl h3{font-size:20px;margin:0 0 4px;line-height:1.35}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ba div{background:var(--soft);border-radius:12px;padding:14px;font-size:17px;line-height:1.6;overflow:hidden}.ba div+div{background:#a9dcff;color:#14120f}
+.pb{display:inline-block;background:#ff4b2b;color:#14120f;font-weight:700;font-size:15px;border-radius:99px;padding:4px 12px;margin-bottom:4px}.pb.q{background:none;color:inherit;box-shadow:inset 0 0 0 2px #8888}.dt{display:inline-block;width:14px;height:14px;border-radius:50%}
+.ba small{display:block;font:700 14px/1.4 "Gothic A1",sans-serif;margin-bottom:8px;opacity:.75;letter-spacing:0}
+</style>
+<section class="rl"><div class="in"><h2>한글 화면에서 먼저 챙길 네 가지</h2><div class="g">
+<div><h3>단어 중간에서 줄을 바꾸지 않기</h3><p>word-break: keep-all 한 줄이면 됩니다.</p><div class="ba"><div style="word-break:break-all"><small>없을 때</small>도서관에서 자원봉사자를 모집합니다</div><div><small>있을 때</small>도서관에서 자원봉사자를 모집합니다</div></div></div>
+<div><h3>본문 행간은 1.6~1.8</h3><p>한글은 글자가 네모꼴이라 영문보다 줄 사이가 넓어야 편합니다.</p><div class="ba"><div style="line-height:1.2"><small>1.2</small>줄이 붙으면 다음 줄의 시작을 찾기 어렵습니다.</div><div style="line-height:1.75"><small>1.75</small>줄이 떨어지면 다음 줄로 눈이 쉽게 갑니다.</div></div></div>
+<div><h3>없는 굵기를 억지로 쓰지 않기</h3><p>굵기가 하나뿐인 글꼴을 굵게 하면 브라우저가 획을 번지게 만듭니다.</p><div class="ba"><div style="font-family:'Gowun Dodum',sans-serif;font-weight:700;font-size:24px;line-height:1.35"><small>가짜 굵기</small>봄맞이 대청소</div><div style="font-family:'Pretendard Variable',sans-serif;font-weight:700;font-size:24px;line-height:1.35"><small>진짜 굵기</small>봄맞이 대청소</div></div></div>
+<div><h3>이름과 외래어로 시험하기</h3><p>꾸밈 글꼴에는 드문 글자가 빠져 있어 그 글자만 다른 모양이 됩니다. 사람 이름이 나오는 곳에는 11,172자를 모두 지원하는 글꼴을 쓰세요.</p><div class="ba"><div style="font-family:'Song Myung',sans-serif;font-size:26px;line-height:1.35"><small>송명 2,350자</small>똠방각하</div><div style="font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:26px;line-height:1.35"><small>나눔명조 11,172자</small>똠방각하</div></div></div>
+</div><p style="margin-top:32px;color:var(--mute);font-size:15px">여기 있는 글꼴은 모두 SIL 오픈 폰트 라이선스 1.1(OFL)입니다. 웹사이트와 상업적 작업에 무료로 쓸 수 있고, 글꼴 파일만 따로 파는 것은 안 됩니다. 라이선스와 글자 수는 2026년 12월 19일에 글꼴 배포 파일에서 확인했습니다.</p></div></section>
+</main>
+
+<main id="v-colors" hidden>
+<style>
+#cstage{background:var(--p-bg);color:var(--p-ink);padding-block:14px 18px;transition:background .25s}
+#cstage .in{width:100%}
+#cn{display:flex;align-items:center;gap:18px;font-weight:700;font-size:15px;padding-bottom:14px;border-bottom:1px solid var(--p-line)}#cn span:first-child{flex:1;font-size:17px}#cn span+span{color:var(--p-mute)}
+#cm{display:grid;gap:28px 48px;align-items:center;padding-block:clamp(26px,5vw,56px)}
+@media(min-width:800px){#cm{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+#ch{margin:0;text-wrap:balance}#cp{margin-top:16px;color:var(--p-mute)}
+#cm .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}#cm .bt span{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700}
+#cm .bt span:first-child{background:var(--p-accent);color:var(--p-on)}#cm .bt span+span{border:2px solid var(--p-line)}
+#cc{background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;padding:18px 20px}
+#cc h3{margin:0;font-size:18px}#cc div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--p-line)}#cc h3+div{margin-top:12px}#cc small{font-size:15px;color:var(--p-mute)}#cc a{color:var(--p-accent);font-weight:700;text-underline-offset:4px}
+#cmode{display:flex;gap:4px;background:color-mix(in srgb,var(--p-ink) 12%,transparent);border-radius:99px;padding:4px}#cmode button{background:none;border-radius:99px;padding:0 16px;font-weight:700}#cmode [aria-pressed=true]{background:var(--p-ink);color:var(--p-bg)}
+#cbw{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 16px;font-weight:700}#cbw span{font-weight:500;font-size:15px;line-height:1.5;display:block}
+#v-colors input[type=color]{width:100%;height:44px;padding:0;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}
+#v-colors input::-webkit-color-swatch-wrapper{padding:0}#v-colors input::-webkit-color-swatch{border:0}
+#ctk{display:grid;gap:12px 10px;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));margin-top:18px}#ctk label{display:grid;gap:4px;font-weight:700;font-size:15px}
+#cchk{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#cchk li{display:grid;grid-template-columns:64px auto minmax(0,1fr);gap:12px;align-items:center}#cchk span{height:48px;border-radius:10px;display:grid;place-items:center;font-weight:700;box-shadow:inset 0 0 0 1px #8884}#cchk b{font-size:22px;font-weight:900}#cchk em{font-style:normal;font-size:14px;line-height:1.4}#cchk .no em{background:#ffd84d;color:#14120f;border-radius:8px;padding:4px 8px;font-weight:700}
+</style>
+<div id="cstage"><div class="in"><div id="cn" aria-hidden="true"><span>우리 동네</span><span>소개</span><span>소식</span></div>
+<div id="cm"><div><h2 id="ch"></h2><p id="cp"></p><div class="bt"><span>시작하기</span><span>더 보기</span></div></div>
+<div id="cc"><h3>이번 주 소식</h3><div>도서관 저녁 개방<small>월요일</small></div><div>주말 나눔 장터<small>토요일</small></div><div><a>모두 보기</a><small>예시 화면</small></div></div></div>
+<div class="row"><div><b id="cnm"></b><span id="cuse"></span></div><div id="cmode" role="group" aria-label="화면 밝기"><button data-m="light">밝게</button><button data-m="dark">어둡게</button></div></div></div></div>
+<section class="in" style="padding-block:20px 48px">
+<div id="cbw"><input id="cbrand" type="color" value="#0b7a75" aria-label="대표색"><label for="cbrand">대표색 하나로 만들기<span>로고 색을 고르면 나머지 색과 어두운 화면 짝까지 만들어 줍니다.</span></label></div>
+<div id="ctk"></div><ul id="cchk"></ul>
+<pre><code id="ccode"></code></pre><div class="acts"><button class="cp" data-cp="ccode">코드 복사</button><button id="csay">프롬프트 복사</button><button id="cpick" class="pk">담기</button><button id="cfix" hidden>대비 자동으로 맞추기</button><button id="creset">추천값으로</button></div>
+<p style="margin-top:16px;font-size:15px;color:var(--mute)">숫자는 명암비입니다. 본문 크기 글자는 4.5 이상이면 웹 접근성 지침(WCAG) AA 기준을 통과합니다.</p></section>
+
+<style>
+#ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+#ctiles button{display:grid;grid-template-columns:3fr 2fr;padding:0;border-radius:0;text-align:left;background:none;overflow:hidden}
+.mi{background:var(--p-bg);color:var(--p-ink);display:grid;align-content:space-between;gap:10px;padding:22px 16px;min-height:200px}
+.mi .l1{font-size:22px;font-weight:900;line-height:1.25}.mi .l2{font-size:14.5px;line-height:1.45;color:var(--p-mute)}.mi+.mi .l1{font-size:15px;font-weight:700}
+.mi .l3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:700;font-size:14.5px}.mi i{font-style:normal;background:var(--p-accent);color:var(--p-on);border-radius:99px;padding:7px 13px}.mi u{color:var(--p-accent);text-underline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ctiles button:focus-visible{outline-offset:-5px}
+</style>
+<section><div class="in"><h2>색 조합 열두 가지</h2><p style="margin-top:8px">왼쪽이 밝은 화면, 오른쪽이 어두운 화면입니다. 누르면 위 화면에 입혀 봅니다.</p></div><div id="ctiles"></div></section>
+
+<section class="rl"><div class="in"><h2>색을 쓸 때 먼저 챙길 네 가지</h2><div class="g">
+<div><h3>넓은 색 하나, 받치는 색 하나, 포인트 하나</h3><p>대략 6 : 3 : 1로 나누면 안정되어 보입니다.</p><div style="display:flex;height:84px;border-radius:12px;overflow:hidden;margin-top:12px;font-weight:700"><span style="flex:6;background:#a9dcff;color:#14120f;padding:12px">배경</span><span style="flex:3;background:#14120f;color:#fff;padding:12px">글자와 면</span><span style="flex:1;background:#ff4b2b"></span></div></div>
+<div><h3>포인트 색은 한 화면에 한두 곳만</h3><p>모두 강조하면 아무것도 강조되지 않습니다.</p><div class="ba"><div><small>여러 곳</small><span class="pb">저장</span> <span class="pb">취소</span> <span class="pb">목록</span></div><div style="background:var(--soft);color:inherit"><small>한 곳</small><span class="pb">저장</span> <span class="pb q">취소</span> <span class="pb q">목록</span></div></div></div>
+<div><h3>색만으로 알리지 않기</h3><p>빨강과 초록을 구별하기 어려운 사람도 있습니다. 글자나 기호를 함께 쓰세요.</p><div class="ba"><div><small>색만</small><span class="dt" style="background:#c62828"></span> 신청서<br><span class="dt" style="background:#2e7d32"></span> 동의서</div><div style="background:var(--soft);color:inherit"><small>색과 글자</small><span style="color:light-dark(#b71c1c,#ff9d94);font-weight:700">! 미제출</span> 신청서<br><span style="color:light-dark(#1b5e20,#8fd694);font-weight:700">✓ 제출</span> 동의서</div></div></div>
+<div><h3>어두운 화면의 포인트 색은 다시 고르기</h3><p>밝은 화면의 색을 그대로 쓰면 묻힙니다. 더 밝은 짝이 필요합니다.</p><div class="ba"><div style="background:#0b1b2b;color:#eaf3fb"><small>그대로</small><span style="color:#0059b3;font-weight:700">자세히 보기</span></div><div style="background:#0b1b2b;color:#eaf3fb"><small>밝은 짝</small><span style="color:#6cb6ff;font-weight:700">자세히 보기</span></div></div></div>
+</div></div></section>
+</main>
+
+<main id="v-page" hidden>
+<style>
+#v-page{background:#14120f;color:#fff}
+#pg{display:grid;gap:18px 28px;padding-block:18px 28px;max-width:1500px}
+#pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#pbar>span{flex:1 1 180px;font-size:15px}
+#pbar button,#psets button,#stack button{border-radius:99px;background:#ffffff24;font-weight:700;padding:0 16px}
+.seg{display:flex;background:#ffffff24;border-radius:99px;padding:3px}.seg button{background:none!important;min-height:44px}.seg [aria-pressed=true]{background:#fff!important;color:#14120f}
+#pbar button:disabled,#stack button:disabled{opacity:.3;cursor:default}
+#pw{height:min(68vh,760px);overflow:auto;border-radius:12px;background:#2a2721}
+#psets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#stack{list-style:none;margin:10px 0 0;padding:0}#stack li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border-top:1px solid #ffffff2e;padding:6px 0}
+#stack .go{flex:1 1 120px;background:none;border-radius:8px;text-align:left;padding:4px 0;font-weight:500;font-size:14px;line-height:1.35}#stack .go b{display:block;font-size:16px}
+#stack span{display:flex;gap:4px}#stack span button{width:44px;padding:0;font-size:18px}
+#v-page .acts{margin-top:18px}#v-page .acts button:not(.cp){background:#ffffff24}#v-page .acts .pk{background:#fff!important;color:#14120f}#v-page .acts .pk[aria-pressed=true]{background:#ffd84d!important}
+#v-page h3{font-size:18px;margin:0}
+@media(min-width:960px){#pg{grid-template-columns:minmax(0,1fr) 340px}#pbar{grid-column:1/-1}#pw{height:min(78vh,900px)}}
+</style>
+<div id="pg" class="in"><div id="pbar"><span id="puse"></span><div class="seg" role="group" aria-label="화면 너비"><button data-w="0">휴대폰</button><button data-w="1">PC</button></div><div class="seg" role="group" aria-label="화면 밝기"><button data-d="0">밝게</button><button data-d="1">어둡게</button></div><button id="pundo">되돌리기</button></div>
+<div id="pw"><div id="pv"></div></div>
+<div><h3>처음부터 시작하기</h3><div id="psets"></div>
+<h3 style="margin-top:24px">쌓은 순서</h3><p id="pwarn" hidden style="background:#ffd84d;color:#14120f;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px;line-height:1.5">버튼을 눌러도 갈 곳이 없습니다. 아래에서 ‘문의 양식’을 추가하거나, 복사한 뒤 버튼 주소를 넣어 주세요.</p><ol id="stack"></ol>
+<div class="acts"><button class="cp" id="phtml">전체 HTML 복사</button><button id="psay">프롬프트 복사</button><button id="ppick" class="pk">담기</button></div>
+<p style="margin-top:14px;font-size:15px;line-height:1.55;color:#d8d2c6">미리보기의 글자를 누르면 바로 고칠 수 있습니다. 복사한 내용을 index.html로 저장하면 그대로 열립니다. 글꼴과 색은 ‘디자인’ 묶음에서 바꿉니다.</p></div></div>
+
+<style>
+#pal{background:var(--bg);color:var(--ink);padding-block:clamp(32px,5vw,60px)}
+#pal h3{font-size:22px!important;font-weight:900;margin:28px 0 12px!important}
+#pal section>div{display:grid;gap:22px 16px;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+@media(min-width:700px){#pal section>div{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+#pal article{display:grid;gap:8px;align-content:start}#pal article p{font-weight:700;line-height:1.35}
+.th{background:var(--soft);height:130px;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+#pal article button{border-radius:99px;background:var(--soft);font-weight:700;justify-self:start;padding:0 18px}
+</style>
+<div style="background:var(--bg);color:var(--ink)"><div class="in" style="padding-top:clamp(32px,5vw,60px)"><h2>섹션 스무 가지</h2><p style="margin-top:8px">추가를 누르면 위 페이지에 쌓입니다. 사진과 숫자, 후기 자리는 실제 내용으로 바꿔 주세요.</p></div><div id="pal" class="in" style="padding-top:0"></div></div>
+</main>
+
+<main id="v-terms" hidden>
+<style>
+#anat{background:#a9dcff;color:#14120f;padding-block:clamp(24px,4vw,52px)}
+#anat .in{display:grid;gap:22px 48px;align-items:center}
+@media(min-width:860px){#anat .in{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+#anat p{margin-top:10px}
+#anatomy{background:#fff;border-radius:14px;padding:8px;display:grid;gap:8px;grid-template-columns:repeat(3,1fr);position:relative;font-weight:700;font-size:clamp(13px,1.6vw,16px)}
+#anatomy button{border-radius:8px;background:#e9e4db;color:#14120f;padding:0 12px;min-height:44px;line-height:1.25}
+#anatomy button:hover{background:#ffd84d}
+#anatomy .x3{grid-column:1/-1}
+#anatomy .nv{display:flex;gap:8px}#anatomy .nv :first-child{flex:1;text-align:left}
+#anatomy .hr{background:#ff4b2b;border-radius:8px;min-height:170px;display:grid;align-content:space-between;justify-items:start;padding:14px}
+#anatomy .hr button{background:none;padding:0;font-size:clamp(26px,4vw,42px);font-weight:900}
+#anatomy .hr button+button{background:#14120f;color:#fff;font-size:inherit;font-weight:700;border-radius:99px;padding:0 18px}
+#anatomy .cd{min-height:84px}
+#anatomy .ft{background:#14120f;color:#fff}#anatomy .ft:hover{color:#14120f}
+#anatomy .fb{position:absolute;right:16px;bottom:64px;border-radius:99px;background:#1f3bff;color:#fff;box-shadow:0 4px 14px #0005}#anatomy .fb:hover{color:#14120f}
+</style>
+<section id="anat"><div class="in"><div><h2>디자인 용어 사전</h2><p>웹페이지에서 궁금한 부분을 누르면 뜻과 프롬프트 문장으로 이동합니다. 용어를 여러 개 담으면 프롬프트 하나로 합쳐 줍니다. 그림에서는 주황색이 그 용어가 가리키는 부분입니다.</p></div>
+<div id="anatomy"><div class="x3 nv"><button data-go="내비게이션 바">내비게이션 바</button><button data-go="햄버거 메뉴">햄버거</button></div>
+<div class="x3 hr"><button data-go="히어로">히어로</button><button data-go="CTA 버튼">CTA 버튼</button></div>
+<button data-go="탭">탭</button><button data-go="칩">칩</button><button data-go="드롭다운">드롭다운</button>
+<button class="cd" data-go="카드">카드</button><button class="cd" data-go="카드">카드</button><button class="cd" data-go="그리드">그리드</button>
+<button class="x3" data-go="아코디언">아코디언</button><button class="x3 ft" data-go="푸터">푸터</button>
+<button class="fb" data-go="플로팅 버튼">플로팅 버튼</button></div></div></section>
+
+<style>
+#swap{display:grid;gap:0 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:14px}
+#swap>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:16px 0;border-top:2px solid var(--ink)}
+#swap s{grid-column:1/-1;color:var(--mute);font-weight:700}
+#v-terms .sm,#swap button,.ab button{border-radius:99px;background:var(--soft);font-weight:700;font-size:15px;padding:0 16px;white-space:nowrap}
+#find{position:sticky;top:0;z-index:3;background:var(--bg)}
+#tchips{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+#tchips button{flex:none;border-radius:99px;padding:0 16px;background:var(--soft);font-weight:700}
+#tchips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tq,#tw,#ftt{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:17px;width:100%}
+</style>
+<section class="in" style="padding-block:clamp(32px,5vw,60px)"><h2>막연한 말은 이렇게 바꿔 보세요</h2><div id="swap"></div></section>
+<div class="in" style="padding-bottom:6px"><label for="tq" style="display:grid;gap:6px;font-weight:700">용어 찾기<input id="tq" type="search" placeholder="예: 접히는 목록은 ‘접기’, 떠 있는 창은 ‘팝업’" autocomplete="off"></label></div>
+<nav id="find" aria-label="분류"><div id="tchips"></div></nav>
+
+<style>
+#tlist section{padding-top:26px}#tlist h2{margin-bottom:14px}
+.tg{display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+article{display:grid;gap:10px 14px;align-content:start;scroll-margin:80px;border-radius:12px}
+article.hit{outline:3px solid #ff4b2b;outline-offset:8px}
+.d{position:relative;aspect-ratio:16/10;background:#efebe4;border-radius:10px;overflow:hidden;container-type:inline-size;color:#14120f;user-select:none}
+.d i,.d b{position:absolute;font-style:normal;line-height:1.3}.d b{white-space:nowrap}
+.d i{display:flex;align-items:center;justify-content:center;border-radius:1.2cqw;font-weight:700;font-size:5.4cqw;white-space:nowrap}
+.d .g{background:#d5cfc4}.d .m{background:#a79f92}.d .k{background:#14120f;color:#fff}.d .w{background:#fff}.d .a{background:#ff4b2b}
+.d u{text-decoration-color:#ff4b2b;text-decoration-thickness:.8cqw;text-underline-offset:1.4cqw}
+.nm h3{margin:0;font-size:19px;font-weight:900;line-height:1.3}.nm span{font-size:14px;color:var(--mute)}.nm p{margin-top:4px;font-size:15.500px;line-height:1.5}
+.say{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15.500px;line-height:1.55}
+.ab{display:flex;gap:8px;align-self:end}.ab [data-cart]{background:var(--ink);color:var(--bg)}.ab [aria-pressed=true]{background:#ffd84d;color:#14120f}
+@media(max-width:599px){article{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.say,.ab{grid-column:1/-1}.tg{gap:34px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes dx-beat{0%,60%,100%{transform:none}30%{transform:scale(1.1)}}
+@keyframes dx-tab{0%,40%{transform:none}50%,90%{transform:translateX(125%)}}
+@keyframes dx-fold{0%,12%{transform:scaleY(0)}28%,80%{transform:none}94%,100%{transform:scaleY(0)}}
+@keyframes dx-pop{0%,12%{transform:scale(.8);opacity:0}26%,82%{transform:none;opacity:1}94%,100%{transform:scale(.9);opacity:0}}
+@keyframes dx-sheet{0%,12%{transform:translateY(105%)}34%,78%{transform:none}96%,100%{transform:translateY(105%)}}
+@keyframes dx-toast{0%,12%{transform:translateY(60%);opacity:0}26%,80%{transform:none;opacity:1}92%,100%{opacity:0}}
+@keyframes dx-fade{0%,18%{opacity:0}26%,80%{opacity:1}92%,100%{opacity:0}}
+@keyframes dx-tglb{0%,40%{background:#d5cfc4}50%,100%{background:#ff4b2b}}
+@keyframes dx-tgl{0%,40%{transform:translateX(-106%)}50%,100%{transform:none}}
+@keyframes dx-slide{0%,35%{transform:none}50%,85%{transform:translateX(-76%)}100%{transform:none}}
+@keyframes dx-track{from{letter-spacing:-.06em}}
+@keyframes dx-dark{0%,40%{background:#fff}60%,100%{background:#26231e}}
+@keyframes dx-hover{0%,30%{transform:none;box-shadow:none}50%,80%{transform:translateY(-9%);box-shadow:0 3cqw 5cqw #0004}100%{transform:none}}
+@keyframes dx-cursor{0%{transform:translate(140%,90%)}35%,80%{transform:none}100%{transform:translate(140%,90%)}}
+@keyframes dx-move{0%{transform:none}60%,100%{transform:translateX(230%)}}
+@keyframes dx-rise{0%,10%{transform:translateY(60%);opacity:0}35%,88%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes dx-para1{to{translate:0 -6cqw}}@keyframes dx-para2{to{translate:0 -20cqw}}
+@keyframes dx-scroll{to{transform:translateY(-72%)}}
+@keyframes dx-marquee{to{transform:translateX(-50%)}}
+@keyframes dx-heart{0%,50%,100%{transform:none}20%{transform:scale(1.28)}32%{transform:scale(.94)}}
+@keyframes dx-shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes dx-ring{0%{outline-color:#0000}35%,100%{outline-color:#ff4b2b}}}
+</style>
+<div id="tlist" class="in"></div><p id="tnone" class="in" hidden style="padding-block:40px">찾는 용어가 없습니다. 모양이나 동작을 나타내는 짧은 낱말로 다시 찾아 보세요.</p>
+<div class="in" style="padding-block:36px"><button class="sm" id="tall">사전 전체를 마크다운으로 복사</button></div>
+</main>
+
+</div></div>
+<form id="finder" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><label for="aq" class="sr">효과, 용어, 문구 찾기</label><input id="aq" type="search" placeholder="예: 토스트, 별점, 404" autocomplete="off" enterkeyhint="search"><button aria-label="찾기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+
+<script src="textfx.js"></script>
+<script src="textfx-icons.js"></script>
+<script src="cart.js"></script>
+<script src="terms.js"></script>
+<script src="fonts.js"></script>
+<script src="colors.js"></script>
+<script src="sections.js"></script>
+<script src="textfx-loading.js"></script>
+<script src="loading.js"></script>
+<script src="textfx-carousel.js"></script>
+<script src="carousel.js"></script>
+<script src="play.js"></script>
+<script src="catalog.js"></script>
+<script src="scroll.js"></script>
+<script src="buttons.js"></script>
+<script src="backdrop.js"></script>
+<script src="cursor.js"></script>
+<script src="cards.js"></script>
+<script src="party.js"></script>
+<script src="popups.js"></script>
+<script src="charts.js"></script>
+<script src="states.js"></script>
+<script src="words.js"></script>
+<script src="launch.js"></script>
+<script src="names.js"></script>
+<script src="specs.js"></script>
+<script src="app.js"></script>
+
+<script>
+{
+const $=i=>document.getElementById(i),K="#14120f",W="#ffffff",T="#ff4b2b",Y="#ffd84d",S="#a9dcff",P="#ffc2d9",B="#1f3bff";
+// 이름, 한국어, 쓰임, 예시 글자, 배경, 글자색, 강조색, JS 필요
+const FX=[
+["shimmer","쉬머","로딩·생각하는 중","생각하는 중",K,W,W],
+["stream","스트리밍","AI 답변","답이 도착하는 대로 부드럽게",P,K,K,1],
+["count","숫자 올라가기","점수, 통계","1,234명",Y,K,K,1],
+["swap","단어 바꾸기","한 자리에서 교체","교사에게|학생에게|모두에게",B,W,W,1],
+["fill","채움","진행 상태","불러오는 중",S,K,B],
+["marker","형광펜","핵심 문장 강조","여기가 핵심",W,K,Y],
+["depth","입체","포스터 제목","커다란 제목",T,W,K],
+["type","한글 타자","AI 답변, 첫 인사","안녕하세요",Y,K,T,1],
+["rise","솟아오름","첫 화면 제목","새로운 시작",B,W,W,1],
+["wave","물결","가벼운 대기 화면","두근두근",P,K,K,1],
+["neon","네온","밤 분위기 간판","영업 중",K,"#ffe9f1","#ff3d8b"],
+["gradient","색 흐름","강조 제목","흐르는 색",W,B,T],
+["drop","톡 떨어짐","알림, 축하","축하합니다",Y,K,K,1],
+["scramble","암호 풀기","결과 공개","비밀 해제",K,Y,Y,1],
+["underline","밑줄 긋기","링크, 소제목","자세히 보기",P,K,T],
+["glitch","글리치","오류, 게임","신호 이상",T,K,W],
+["pulse","숨쉬기","녹음 중, 대기","듣고 있어요",S,K,K],
+["flip","뒤집기","점수, 안내판","다음 차례",B,Y,Y,1],
+["jelly","젤리","버튼, 칭찬","참 잘했어요",Y,K,T,1]];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const ONCE=["stream","count","type","rise","drop","scramble","flip","marker","underline"];
+let cur=FX[0],own=false;
+$("chips").innerHTML=FX.map(f=>`<button data-k="${f[0]}" aria-pressed="false">${f[1]}</button>`).join("");
+const ORD=[FX[1],FX[2],FX[3],FX[0],...FX.slice(4)];
+const TIP={swap:"낱말 사이에 | 를 넣으면 차례로 바뀝니다",count:"글자 안의 첫 숫자가 올라갑니다"};
+$("all").innerHTML=ORD.map(f=>`<button data-k="${f[0]}"${f[0]==="stream"?' class="wide"':""} style="--b:${f[4]};--c:${f[5]};--fx-accent:${f[6]}"><span class="t"><span data-fx="${f[0]}" data-fx-loop="1.6">${f[3]}</span></span><span class="n"><b>${f[1]}</b>${f[2]}</span></button>`).join("");
+TextFX.scan($("all"));
+function code(){
+  const s=[];if($("spd").value!=1)s.push("--fx-speed:"+$("spd").value);
+  s.push("color:"+$("c1").value,"--fx-accent:"+$("c2").value);
+  $("code").textContent=`<span data-fx="${cur[0]}" style="${s.join("; ")}">${esc($("txt").value)}</span>`;
+}
+function draw(){
+  const st=$("stage").style,d=$("demo");
+  st.setProperty("--sb",$("c3").value);st.setProperty("--sc",$("c1").value);
+  $("spv").textContent=$("spd").value;
+  if(ONCE.includes(cur[0]))d.setAttribute("data-fx-loop","1.6");else d.removeAttribute("data-fx-loop");
+  TextFX.apply(d,cur[0],{text:$("txt").value||" ",speed:$("spd").value,accent:$("c2").value});
+  code();
+}
+function choose(k,colors=true){
+  cur=FX.find(f=>f[0]===k)||FX[0];
+  if(!own)$("txt").value=cur[3];
+  if(colors){$("c1").value=cur[5];$("c2").value=cur[6];$("c3").value=cur[4]}
+  $("nm").textContent=cur[1]+" "+cur[0];
+  $("use").textContent=cur[2]+(cur[7]?" · JS 필요":" · CSS만으로 동작");
+  $("tip").textContent=TIP[cur[0]]||"";
+  for(const b of $("chips").children){const on=b.dataset.k===cur[0];b.setAttribute("aria-pressed",on);
+    if(on)$("chips").scrollTo({left:b.offsetLeft-$("chips").clientWidth/2+b.clientWidth/2,behavior:"smooth"})}
+  draw();Cart.refresh();
+}
+const fxItem=()=>({id:"fx:"+cur[0],group:"글자 효과",label:cur[1],say:`“${$("txt").value}” 글자에 textfx의 ${cur[1]} 효과를 써 줘. 코드는 ${$("code").textContent} 이고, textfx.css${cur[7]?"와 textfx.js":""}를 연결해 줘.`});
+const icItem=()=>({id:"icon:"+ico[0],group:"로딩 아이콘",label:ico[1]+" 아이콘",say:`기다리는 동안 “${$("itx").value}” 문구 앞에 ${ico[1]} 아이콘을 움직이게 해 줘. 코드는 ${$("icode").textContent.replace("\n"," ")} 이고, textfx-icons.css, textfx-icons.js, textfx.css를 연결해 줘.`});
+const save=()=>window.claude?.hot?.snapshot?.(()=>({k:cur[0],own,v:["txt","spd","c1","c2","c3"].map(i=>$(i).value),ic:ico[0],iv:["itx","isp","i1","i2","i3"].map(i=>$(i).value)}));
+// 생성 중 아이콘
+const FAM=[
+["글자로 만든 것","가볍고, 터미널에서도 그대로 쓸 수 있습니다.",K,Y,[["spark","별빛"],["braille","점자 회전"],["orbit8","촘촘 회전"],["line","막대"],["level","차오름"],["moon","반달"],["corner","모서리"],["jamo","한글 자모"]]],
+["점 격자","점 스물다섯 개의 밝기로 그립니다.",B,W,[["ripple","파문"],["snake","꼬리잡기"],["scan","훑기"],["rain","빗줄기"],["spiral","소용돌이"],["twinkle","반짝임"],["wave","파도"],["heart","심장"]]],
+["도형","어느 크기에서도 또렷합니다. 연필과 돋보기는 하는 일을 알려 줄 때 좋습니다.",Y,K,[["ring","고리"],["dots","점 세 개"],["bars","소리 막대"],["planet","궤도"],["sonar","퍼짐"],["flip","네모 돌기"],["pencil","쓰는 중"],["search","찾는 중"]]]];
+let ico=FAM[0][4][0];
+$("fams").innerHTML=FAM.map(f=>`<section class="fam" style="background:${f[2]};color:${f[3]}"><div class="in"><h2>${f[0]}</h2><p>${f[1]}</p><div class="g">${f[4].map(i=>`<button data-k="${i[0]}"><span data-fx-icon="${i[0]}"></span>${i[1]}</button>`).join("")}</div></div></section>`).join("");
+function idraw(){
+  const st=$("istage").style,d=$("idemo");
+  st.setProperty("--sb",$("i3").value);st.setProperty("--sc",$("i2").value);st.setProperty("--ic",$("i1").value);
+  $("ispv").textContent=$("isp").value;d.style.setProperty("--fx-speed",$("isp").value);
+  d.dataset.fxIcon=ico[0];$("iw").textContent=$("itx").value;
+  $("inm").textContent=ico[1]+" "+ico[0];
+  $("iuse").textContent=FAM.find(f=>f[4].includes(ico))[0];
+  for(const b of $("fams").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.k===ico[0]);
+  const s=["color:"+$("i1").value];if($("isp").value!=1)s.push("--fx-speed:"+$("isp").value);
+  $("icode").textContent=`<span data-fx-icon="${ico[0]}" style="${s.join("; ")}"></span>\n<span data-fx="shimmer">${esc($("itx").value)}</span>`;
+}
+$("fams").onclick=e=>{const b=e.target.closest("button");if(!b)return;ico=FAM.flatMap(f=>f[4]).find(i=>i[0]===b.dataset.k);idraw();save();Cart.refresh();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+for(const i of["itx","isp","i1","i2","i3"])$(i).oninput=()=>{idraw();save();Cart.update(icItem())};
+let job=0;
+async function agent(bad){
+  const id=++job,W=ms=>new Promise(r=>setTimeout(r,ms)),s=FXIcons.status($("sl"),{icon:"spark",words:["생각하는 중","무엇이 필요한지 살피는 중"],every:1.6});
+  $("res").textContent="";
+  for(const [ms,t,i] of[[3200,"학사 일정 자료 찾는 중","search"],[2600,"표로 정리하는 중","pencil"],[2600]]){
+    await W(ms);if(id!==job)return;
+    if(bad&&i==="pencil")return s.fail("자료를 열지 못했습니다");
+    if(t)s.set(t,i);
+  }
+  s.done("정리했습니다");
+  const o=TextFX.stream($("res"));o.write("3월 일정을 주별로 나누어 표로 정리했습니다. 개학식과 학부모 총회가 같은 주에 있어 한 번 더 확인해 보시면 좋겠습니다.");o.end();
+}
+$("go").onclick=()=>agent();$("bad").onclick=()=>agent(true);
+let ran=false;
+const see=new IntersectionObserver(l=>{if(!ran&&l.some(e=>e.isIntersecting)){ran=true;see.disconnect();agent()}},{threshold:.3});
+see.observe($("chat"));
+FIND.push(...FX.map(f=>({m:"text",id:f[0],n:f[1],u:f[2],s:f[3],once:ONCE.includes(f[0])})),...FAM.flatMap(f=>f[4].map(i=>({m:"icons",id:i[0],n:i[1]+" 아이콘",u:"답변 대기, 저장하는 중",f:f[0],fd:f[1]}))));
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b){choose(b.dataset.k);save()}};
+$("all").onclick=e=>{const b=e.target.closest("button");if(b){choose(b.dataset.k);save();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}};
+$("txt").oninput=()=>{own=$("txt").value!=="";draw();save();Cart.update(fxItem())};
+for(const i of["spd","c1","c2","c3"])$(i).oninput=()=>{draw();save();Cart.update(fxItem())};
+$("again").onclick=()=>TextFX.play($("demo"));
+// 실제 화면 예시
+const ANSWER="텍스트 효과는 꾸밈이 아니라 안내입니다. 기다리는 동안에는 쉬머가 아직 일하는 중임을 알리고, 답이 도착하면 같은 자리에서 글자가 이어집니다. 다 나오면 fx:done 신호가 와서 아래 버튼이 다시 켜집니다.";
+let turn=0;
+function ask(){
+  const id=++turn,box=$("ans"),el=document.createElement("span");
+  $("ask").disabled=true;box.replaceChildren(el);
+  el.dataset.fx="shimmer";el.textContent="생각하는 중";
+  el.addEventListener("fx:done",()=>{if(id===turn)$("ask").disabled=false});
+  setTimeout(()=>{
+    const out=TextFX.stream(el);let i=0;
+    const t=setInterval(()=>{const n=2+Math.floor(Math.random()*9);out.write(ANSWER.slice(i,i+n));i+=n;
+      if(i>=ANSWER.length){clearInterval(t);out.end()}},110);
+  },1900);
+}
+$("ask").onclick=ask;
+let asked=false;
+const seen=new IntersectionObserver(l=>{if(!asked&&l.some(e=>e.isIntersecting)){asked=true;seen.disconnect();ask()}},{threshold:.3});
+seen.observe($("ai"));
+const ST=["저장했습니다","불러오는 중","완료","저장하는 중"],NU=["2,907명","640명","1,284명"];let a=0,b=0;
+$("nxt").onclick=()=>$("stt").textContent=ST[a++%4];
+$("add").onclick=()=>$("cnt").textContent=NU[b++%3];
+const files={};
+for(const n of["textfx.css","textfx.js","textfx-icons.css","textfx-icons.js","textfx-loading.css","textfx-loading.js","textfx-carousel.css","textfx-carousel.js"])fetch(n).then(r=>r.ok?r.text():"").then(t=>files[n]=t).catch(()=>{});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".cp");if(!b)return;
+  const t=b.dataset.file?files[b.dataset.file]:$(b.dataset.cp).textContent,old=b.dataset.l??=b.textContent;
+  try{if(!t)throw 0;await navigator.clipboard.writeText(t);b.textContent="복사했습니다"}catch{b.textContent="복사하지 못했습니다"}
+  setTimeout(()=>b.textContent=old,1600);
+});
+$("calm").hidden=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+const start=d=>{if(d?.iv){ico=FAM.flatMap(f=>f[4]).find(i=>i[0]===d.ic)||ico;["itx","isp","i1","i2","i3"].forEach((i,n)=>$(i).value=d.iv[n])}idraw();if(d?.v){own=d.own;choose(d.k,false);["txt","spd","c1","c2","c3"].forEach((i,n)=>$(i).value=d.v[n]);draw()}else choose("shimmer")};
+App.start();
+Cart.bind($("fxpick"),fxItem);Cart.bind($("icpick"),icItem);
+$("fxsay").onclick=e=>Cart.copy(e.currentTarget,fxItem().say);$("icsay").onclick=e=>Cart.copy(e.currentTarget,icItem().say);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>

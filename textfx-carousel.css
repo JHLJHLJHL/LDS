@@ -1,0 +1,38 @@
+/* textfx-carousel 0.1 — 돌려 보고 넘겨 보는 효과
+     --fx-w      한 장의 너비 (예: 260px, 60%)      --fx-ratio  한 장의 비율 (기본 4/5)
+     --fx-round  모서리 (기본 16px)                 --fx-speed  배속 (1이 기본) */
+[data-fx-carousel]{display:block;position:relative;--_w:var(--fx-w,min(46%,300px))}
+.fxc-view{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-3px}
+.fxc-view.drag{cursor:grabbing}
+.fxc-s{position:absolute;left:50%;top:50%;width:var(--_w);aspect-ratio:var(--fx-ratio,4/5);margin:0;border-radius:var(--fx-round,16px);overflow:hidden;will-change:transform;backface-visibility:visible}
+.fxc-s>img,.fxc-s>svg,.fxc-s>picture,.fxc-s>video,img.fxc-s{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+img.fxc-s{width:var(--_w);height:auto}
+[data-fx-carousel=coverflow]{--_w:var(--fx-w,min(48%,320px))}
+[data-fx-carousel=wheel]{--_w:var(--fx-w,min(62%,360px))}[data-fx-carousel=wheel] .fxc-s{aspect-ratio:var(--fx-ratio,5/3)}
+[data-fx-carousel=cube]{--_w:var(--fx-w,min(60%,320px))}[data-fx-carousel=cube] .fxc-s{aspect-ratio:var(--fx-ratio,1)}
+[data-fx-carousel=marquee]{--_w:var(--fx-w,min(38%,240px))}
+[data-fx-carousel=fan]{--_w:var(--fx-w,min(42%,250px))}
+[data-fx-carousel=stack]{--_w:var(--fx-w,min(60%,300px))}
+[data-fx-carousel=flip]{--_w:var(--fx-w,min(62%,300px))}
+[data-fx-carousel=fade]{--_w:var(--fx-w,100%)}[data-fx-carousel=fade] .fxc-s{aspect-ratio:var(--fx-ratio,16/10)}
+
+/* 손가락으로 미는 것은 브라우저의 스크롤을 그대로 씁니다 */
+.fxc-view.scroll{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:auto;gap:14px}
+.fxc-view.scroll::-webkit-scrollbar{display:none}
+.fxc-view.scroll .fxc-s{position:relative;left:auto;top:auto;flex:none;scroll-snap-align:center}
+[data-fx-carousel=slide] .fxc-s{width:var(--fx-w,100%);aspect-ratio:var(--fx-ratio,16/10)}
+[data-fx-carousel=peek] .fxc-s{width:var(--fx-w,min(68%,420px))}
+[data-fx-carousel=peek] .fxc-view::before,[data-fx-carousel=peek] .fxc-view::after{content:"";flex:0 0 calc((100% - var(--fx-w,min(68%,420px)))/2 - 14px)}
+
+/* 펼쳐지는 칸 */
+.fxc-view.panels{display:flex;gap:8px;cursor:pointer;height:var(--fx-h,clamp(220px,46vw,420px))}
+.fxc-view.panels .fxc-s{position:relative;left:auto;top:auto;width:auto;min-width:0;aspect-ratio:auto;flex:1 1 0;height:100%}
+
+.fxc-bar{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:12px}
+.fxc-bar button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;display:grid;place-items:center;cursor:pointer}
+.fxc-bar button:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
+.fxc-bar button:focus-visible,.fxc-view:focus-visible{outline:3px solid currentColor}
+.fxc-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fxc-dots{display:flex;margin:0 6px}.fxc-bar .fxc-dots button{width:24px;height:44px;background:none;border-radius:8px}
+.fxc-dots button::before{content:"";width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.35;transition:width .25s,opacity .25s}.fxc-dots [aria-current]::before{width:20px;opacity:1}
+.fxc-num{min-width:5em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}

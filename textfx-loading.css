@@ -1,0 +1,64 @@
+/* textfx-loading 0.1 — 스켈레톤, 작성 중, 진행 표시
+   크기는 글자 크기(font-size), 색은 글자색(color)을 따릅니다.
+     --fx-accent  강조색      --fx-speed  배속 (1이 기본) */
+[data-fx-load],.fx-skeleton{--_s:var(--fx-speed,1);--_b:color-mix(in srgb,currentColor 17%,transparent);--_h:color-mix(in srgb,currentColor 6%,transparent);--_a:var(--fx-accent,currentColor)}
+[data-fx-load]{display:block;position:relative;text-align:left}
+[data-fx-load] *{box-sizing:border-box}
+.sk{display:block;flex:none;background-color:var(--_b);border-radius:.35em;max-width:100%}
+.sk.o{border-radius:50%}
+.fxl{display:grid;gap:.8em}.fxl-r{display:flex;gap:.9em;align-items:center}.fxl-r>.fxl{flex:1;min-width:0}
+.fxl-g{display:grid;gap:.7em}
+.fxl-paper{border:.13em solid var(--_b);border-radius:.7em;padding:1.5em 1.4em;background:color-mix(in srgb,currentColor 4%,transparent);display:grid;gap:.85em;align-content:start;position:relative;overflow:hidden}
+.fxl-l{display:flex;align-items:center;gap:.5em;min-height:.8em}
+.fxl-l .sk{position:relative}
+.fxl-caret{position:absolute;right:-.35em;top:-.3em;bottom:-.3em;width:.18em;border-radius:1em;background:var(--_a);opacity:0}
+
+/* HTML을 바꿔 만든 스켈레톤 */
+.fx-skeleton .sk-t{-webkit-text-fill-color:transparent!important;background-color:var(--_b);border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration:none!important}
+.fx-skeleton .sk-b{-webkit-text-fill-color:transparent!important;background-color:var(--_b)!important;border-color:transparent!important;box-shadow:none!important}
+.fx-skeleton .sk-b::placeholder{-webkit-text-fill-color:transparent}
+.fx-skeleton .sk-b *{visibility:hidden}
+.fx-skeleton{pointer-events:none;user-select:none}
+
+/* 초안에서 완성으로 */
+.fxl-d{display:grid;justify-items:start;line-height:1.6}.fxl-d>*{grid-area:1/1}.fxl-d .sk{align-self:center;height:.8em;width:100%}.fxl-d>span{clip-path:inset(0)}
+.fxl-d{width:fit-content;max-width:100%}.fxl-still .fxl-d .sk{display:none}
+
+/* 표 채우기 */
+.fxl-sheet{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border:.13em solid var(--_b);border-radius:.6em;overflow:hidden}
+.fxl-sheet>span{padding:.75em .7em;border-top:.1em solid var(--_b);border-left:.1em solid var(--_b);margin:-.1em 0 0 -.1em}.fxl-sheet>.hd{background:var(--_h)}.fxl-sheet .sk{height:.75em;transform-origin:0 50%}
+
+/* 훑기 */
+.fxl-beam{position:absolute;inset:0;border-bottom:.16em solid var(--_a);background:linear-gradient(transparent 55%,color-mix(in srgb,var(--_a) 32%,transparent));opacity:0}
+
+/* 진행 표시 */
+.fxl-top{position:fixed;inset:0 0 auto;height:.25em;overflow:hidden;z-index:99}
+.fxl-bar{height:.6em;border-radius:1em;background:var(--_b);overflow:hidden}
+.fxl-top>b,.fxl-bar>b{display:block;height:100%;width:var(--v,0%);background:var(--_a);border-radius:1em;transition:width .35s ease-out}
+.fxl-h{display:flex;justify-content:space-between;gap:1em;font-weight:700;font-variant-numeric:tabular-nums}
+.fxl-file{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:.9em;align-items:center;border:.13em solid var(--_b);border-radius:.8em;padding:1em}
+.fxl-file svg{width:100%;display:block}.fxl-h .pc{flex:none}.fxl-file .fxl-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxl-steps{list-style:none;margin:0;padding:0;display:grid;gap:.85em}
+.fxl-steps li{display:grid;grid-template-columns:1.5em 1fr;gap:.7em;align-items:center;opacity:.5;transition:opacity .25s}
+.fxl-steps li.on,.fxl-steps li.ok,.fxl-steps li.no{opacity:1}.fxl-steps li.on{font-weight:700}
+.fxl-steps i{width:1.5em;height:1.5em;border-radius:50%;border:.2em solid var(--_b);display:grid;place-items:center;font-style:normal}
+.fxl-steps .on i{border-top-color:var(--_a)}.fxl-steps .ok i,.fxl-steps .no i{border-color:var(--_a);color:var(--_a)}
+.fxl-steps svg{width:.9em;height:.9em;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-fx-motion=shimmer] :is(.sk,.sk-t,.sk-b){background-color:transparent!important;background-image:linear-gradient(100deg,var(--_b) 40%,var(--_h) 50%,var(--_b) 60%)!important;background-size:260% 100%!important;background-repeat:no-repeat!important;animation:fxl-shine calc(1.7s/var(--_s)) linear infinite}
+  @keyframes fxl-shine{from{background-position:100% 0}to{background-position:0 0}}
+  [data-fx-motion=pulse] :is(.sk,.sk-t,.sk-b){animation:fxl-pulse calc(1s/var(--_s)) ease-in-out infinite alternate}
+  @keyframes fxl-pulse{to{opacity:.4}}
+  [data-fx-motion=wave] :is(.sk,.sk-t,.sk-b){animation:fxl-wave calc(1.8s/var(--_s)) ease-in-out calc(var(--i,0)*.09s/var(--_s)) infinite}
+  @keyframes fxl-wave{0%,55%,100%{opacity:1}25%{opacity:.3}}
+  .fxl-beam{opacity:1;animation:fxl-beam calc(2.4s/var(--_s)) cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes fxl-beam{from{transform:translateY(-100%)}85%,to{transform:translateY(4%)}}
+  .fxl-any>b{width:35%;transition:none;animation:fxl-any calc(1.3s/var(--_s)) ease-in-out infinite}
+  @keyframes fxl-any{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+  .fxl-steps .on i{animation:fxl-spin calc(.9s/var(--_s)) linear infinite}
+  @keyframes fxl-spin{to{transform:rotate(1turn)}}
+  [data-fx-wait]{animation:fxl-in .25s var(--fx-wait,.4s) backwards}
+  @keyframes fxl-in{from{opacity:0}}
+}
+.fxl-off *{animation-play-state:paused!important}
