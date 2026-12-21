@@ -32,7 +32,7 @@ const Catalog = (() => {
   /* 그림자 방 안에 그려서 다른 효과와 CSS가 섞이지 않게 합니다 */
   function put(host, x, col, opt, small) {
     const r = host.shadowRoot || host.attachShadow({ mode: "open" });
-    const Z = { buttons: [1.22, 1.9], cards: [.98, 1.5], party: [1.1, 1.6], popups: [1.02, 1.2], charts: [.82, 1.4], states: [.66, 1.15] }[opt.key] || [1, 1], zoom = small ? ({ star: .9, code: 1.05, dock: .88 })[x.id] || Z[0] : Math.max(1, Math.min(Z[1], host.clientWidth / 400, (host.clientHeight || 500) / 330));
+    const Z = { buttons: [1.22, 1.9], cards: [.98, 1.5], party: [1.1, 1.6], popups: [1.02, 1.2], charts: [.82, 1.4], states: [.66, 1.15], start: [1, 1.7] }[opt.key] || [1, 1], zoom = small ? ({ star: .9, code: 1.05, dock: .88 })[x.id] || Z[0] : Math.max(1, Math.min(Z[1], host.clientWidth / 400, (host.clientHeight || 500) / 330));
     const h = host.clientHeight || 230, html = small && x.t ? x.t : x.h;
     r.innerHTML = `<style>:host{${VARS.map(([k]) => `--${k}:${col[k]}`).join(";")};--vh:${h}px;display:block;height:100%;background:var(--bg);color:var(--ink);font:500 ${small ? opt.size || 13 : opt.big || 16}px/1.6 "Pretendard Variable","Gothic A1",sans-serif;word-break:keep-all}${base}
 .fx-view{height:100%;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:${small ? "auto" : "contain"};position:relative}.fx-mid{height:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:${small ? 10 : 24}px;zoom:${zoom}}.fx-full{height:100%;position:relative;overflow:hidden}

@@ -129,7 +129,7 @@ const find = ko => all.find(x => x.ko === ko);
 let cat = "";
 
 $("tchips").innerHTML = ["전체", ...Object.keys(CATS)].map((c, i) => `<button data-c="${i ? c : ""}" aria-pressed="${!i}">${c}</button>`).join("");
-$("tlist").innerHTML = Object.keys(CATS).map(c => `<section data-c="${c}"><h2>${c}</h2><div class="tg">${all.filter(x => x.cat === c).map(x => `<article id="${x.id}"><div class="d" aria-hidden="true">${x.pic}</div><div class="nm"><h3>${x.ko}</h3><span>${x.en}</span><p>${x.mean}</p></div><p class="say">${x.say}</p><div class="ab"><button data-copy="${x.id}">복사</button><button data-cart="term:${x.ko}" aria-pressed="false">담기</button></div></article>`).join("")}</div></section>`).join("");
+$("tlist").innerHTML = Object.keys(CATS).map(c => `<section data-c="${c}"><h2>${c}</h2><div class="tg">${all.filter(x => x.cat === c).map(x => `<article id="${x.id}"><div class="d" aria-hidden="true">${x.pic}</div><div class="nm"><h3>${x.ko}</h3><span>${x.en}</span><p>${x.mean}</p></div><p class="say">${x.say}</p><div class="ab"><button data-copy="${x.id}">복사</button><button data-cart="term:${x.ko}" aria-pressed="false">스크랩</button></div></article>`).join("")}</div></section>`).join("");
 $("swap").innerHTML = SWAP.map(([a, b], i) => `<div><s>${a}</s><p>${b}</p><button data-swap="${i}">복사</button></div>`).join("");
 
 function filter() {

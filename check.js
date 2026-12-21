@@ -7,7 +7,7 @@ const html = read("index.html");
 for (const [, f] of html.matchAll(/(?:src|href)="([\w-]+\.(?:js|css))"/g)) if (!fs.existsSync(path.join(dir, f))) fail(`index.html이 부르는 ${f} 파일이 없습니다`);
 const V = {}, box = { Catalog: { add: (k, o) => V[k] = o }, PAL: new Proxy({}, { get: () => ({}) }), IMG: () => "", matchMedia: () => ({ matches: false }) };
 box.window = box; vm.createContext(box);
-const menus = ["scroll", "buttons", "backdrop", "cards", "party", "popups", "charts", "states", "cursor"];
+const menus = ["scroll", "buttons", "backdrop", "cards", "party", "popups", "charts", "states", "cursor", "start"];
 for (const m of menus) vm.runInContext(read(m + ".js"), box);
 const { EN, HOW, CARE } = vm.runInContext(`${read("names.js")}\n${read("specs.js")}\n;({EN,HOW,CARE})`, vm.createContext({}));
 let n = 0;

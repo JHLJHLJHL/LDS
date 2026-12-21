@@ -73,7 +73,7 @@ const CHECK = [["글자와 배경", "ink", "bg"], ["보조 글자와 배경", "m
 
 $("ctk").innerHTML = TK.map(([k, n]) => `<label for="c-${k}">${n}<input id="c-${k}" type="color"></label>`).join("");
 const mini = (p, n) => `<span class="mi" style="${vars(p)}"><span class="l1">${n}</span><span class="l2">오늘 일정 세 개가 있습니다</span><span class="l3"><i>시작하기</i><u>더 보기</u></span></span>`;
-$("ctiles").innerHTML = PALS.map(p => `<button data-p="${p.id}">${mini(p.light, p.name)}${mini(p.dark, "어두운 화면")}<span class="sr">${p.use}</span></button>`).join("");
+$("ctiles").innerHTML = PALS.map(p => `<div class="tl"><button data-p="${p.id}">${mini(p.light, p.name)}${mini(p.dark, "어두운 화면")}<span class="sr">${p.use}</span></button><div class="ta"><button data-say>Copy prompt</button><button data-cart="color:${p.id}">스크랩</button></div></div>`).join("");
 
 function code() {
   const block = (p, t) => TK.map(([k, n]) => `${t}--${k}: ${p[k]};`.padEnd(t.length + 20) + `/* ${n} */`).join("\n");
@@ -109,7 +109,7 @@ function draw(user) {
   }).join("");
   $("cfix").hidden = !bad;
   $("ccode").textContent = code();
-  for (const b of $("ctiles").children) b.setAttribute("aria-pressed", b.dataset.p === cur.id);
+  for (const b of $("ctiles").querySelectorAll("button[data-p]")) b.setAttribute("aria-pressed", b.dataset.p === cur.id);
   if (user) Cart.update(item());
   Cart.store("colors", { id: cur.id, pal, mode, brand: $("cbrand").value });
 }
@@ -122,7 +122,7 @@ $("cfix").onclick = () => { fix(pal[mode]); draw(true); };
 $("cbrand").oninput = () => { const had = cur.id === "mine"; choose(mine()); if (had) Cart.update(item()); };
 $("creset").onclick = () => { choose(cur.id === "mine" ? mine() : cur); Cart.update(item()); };
 $("csay").onclick = e => Cart.copy(e.currentTarget, say());
-$("ctiles").onclick = e => { const b = e.target.closest("button"); if (!b) return; choose(PALS.find(p => p.id === b.dataset.p)); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+$("ctiles").onclick = e => { const b = e.target.closest("button"); if (!b) return; choose(PALS.find(p => p.id === b.closest(".tl").querySelector("[data-p]").dataset.p)); if (b.dataset.cart) Cart.toggle(item()); else Cart.copy(b.dataset.p ? b.parentElement.querySelector("[data-say]") : b, say()); };
 
 const was = Cart.store("colors");
 if (was?.brand) $("cbrand").value = was.brand;

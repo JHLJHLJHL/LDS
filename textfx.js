@@ -1,4 +1,4 @@
-/* textfx 0.2 — 글자 단위 효과와 재생 제어
+/* textfx 0.3 — 글자 단위 효과와 재생 제어
    HTML
      <span data-fx="wave">글자</span>
      data-fx-on="view | hover | click | manual"  시작 시점 (기본 view: 화면에 보일 때)
@@ -14,12 +14,15 @@
      el.addEventListener("fx:done", ...)   한 번짜리 효과가 끝났을 때
    나중에 추가된 요소와 바뀐 글자(el.textContent = "완료")는 알아서 따라갑니다. */
 (() => {
-  const SPLIT = { wave: 0, jelly: 0, rise: [.7, .05], drop: [.6, .06], flip: [.6, .07] }; // [길이, 글자 간격]
-  const CSS_ONCE = { marker: .8, underline: .7 };
-  const CSS_LOOP = ["shimmer", "gradient", "fill", "neon", "glitch", "depth", "pulse"];
-  const JS = new Set([...Object.keys(SPLIT), "type", "scramble", "count", "swap", "stream"]);
-  const ENDLESS = new Set([...CSS_LOOP, "wave", "jelly", "swap"]);
-  const ENTER = new Set(["rise", "drop", "flip", "type", "scramble", "count", "stream"]);
+  const SPLIT = { wave: 0, jelly: 0, rise: [.7, .05], drop: [.6, .06], flip: [.6, .07],
+    blur: [.7, .07], fold: [.6, .08], converge: [.9, .03], shuffle: [1, .02], boil: 0, fall: 0, swing: 0, weight: 0, hop: 0, ring: 0 }; // [길이, 글자 간격]
+  const CSS_ONCE = { marker: .8, underline: .7, tracking: .9, skew: .8, reveal: 1.1, pop: .7 };
+  const CSS_LOOP = ["shimmer", "gradient", "fill", "neon", "glitch", "depth", "pulse", "stretch", "outline", "squiggle"];
+  const JS = new Set([...Object.keys(SPLIT), "type", "scramble", "count", "swap", "stream",
+    "odometer", "splitflap", "retype", "gooey", "pixelate", "particles", "split", "echo"]);
+  const ENDLESS = new Set([...CSS_LOOP, "wave", "jelly", "swap", "boil", "fall", "swing", "weight", "hop", "ring", "split", "echo", "gooey"]);
+  const ENTER = new Set(["rise", "drop", "flip", "type", "scramble", "count", "stream",
+    "blur", "fold", "converge", "shuffle", "tracking", "skew", "reveal", "pop", "odometer", "splitflap", "retype", "pixelate", "particles"]);
   const state = new Map();
   const calm = matchMedia("(prefers-reduced-motion:reduce)");
 
@@ -73,7 +76,8 @@
 
   /* 움직임 없이 글자만 */
   function plain(el, st) {
-    st.shown = st.name === "swap" ? words(st.text).join(", ") : st.text;
+    const w = words(st.text);
+    st.shown = st.name === "swap" ? w.join(", ") : st.name === "gooey" ? w[0] || "" : st.name === "retype" ? w[w.length - 1] || "" : st.text;
     el.textContent = st.shown;
   }
 
@@ -96,11 +100,15 @@
       const w = make("fx-w");
       for (const ch of chars(part)) {
         const c = make("fx-c", ch);
+        /* 글자마다 늘 같은 '흩어지는 방향'을 -1~1 사이로 정해 둡니다 */
+        c.style.setProperty("--rx", Math.sin(i * 12.9 + 1).toFixed(3));
+        c.style.setProperty("--ry", Math.cos(i * 7.3 + 2).toFixed(3));
         c.style.setProperty("--i", i++);
         w.append(c);
       }
       vis.append(w);
     }
+    vis.style.setProperty("--n", i);
     return i;
   }
 
@@ -123,7 +131,123 @@
       st.timer = setTimeout(() => play(el), num(el.getAttribute("data-fx-loop"), 1.5) * 1000);
   }
 
+  /* 캔버스 효과용: 글자 자리를 그대로 두고 그 위에 같은 글꼴로 그립니다 */
+  function board(el, st, pad) {
+    const vis = shell(el, st.text), ghost = make("fx-ghost", st.text), cv = document.createElement("canvas");
+    cv.className = "fx-cv"; vis.append(ghost, cv);
+    const cs = getComputedStyle(el), size = parseFloat(cs.fontSize), p = Math.round(size * pad);
+    const w = Math.max(1, ghost.offsetWidth), h = Math.max(1, ghost.offsetHeight);
+    cv.width = w + p * 2; cv.height = h + p * 2;
+    Object.assign(cv.style, { left: -p + "px", top: -p + "px", width: cv.width + "px", height: cv.height + "px" });
+    const paint = g => {
+      g.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      g.fillStyle = cs.color; g.textBaseline = "middle"; g.textAlign = "center";
+      g.fillText(st.text, cv.width / 2, cv.height / 2, w);
+    };
+    return { vis, cv, g: cv.getContext("2d", { willReadFrequently: true }), paint };
+  }
+
+  /* 두 낱말이 녹아 붙게 하는 필터는 문서에 한 번만 넣습니다 */
+  function goo() {
+    if (document.getElementById("fx-goo")) return;
+    document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fx-goo"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 30 -12"/></filter></svg>');
+  }
+
   const PLAYERS = {
+    odometer(el, st, k) {
+      const vis = shell(el, st.text), cols = [];
+      chars(st.text).forEach(ch => {
+        if (/\s/.test(ch)) return vis.append(ch);
+        const box = make("fx-od"), strip = make("fx-strip", [noise(ch), noise(ch), noise(ch), noise(ch), noise(ch), ch].join("\n"));
+        box.append(make("fx-ghost", ch), strip); vis.append(box); cols.push(strip);
+      });
+      const len = 900 + cols.length * 120;
+      run(st, len / k, t => cols.forEach((s, i) => {
+        const p = Math.min(1, t * k / (900 + i * 120));
+        s.style.transform = "translateY(" + -5 * (1 - Math.pow(1 - p, 3)) * 1.2 + "em)";
+      }), () => finish(el, st));
+    },
+
+    splitflap(el, st, k) {
+      const vis = shell(el, st.text), list = chars(st.text);
+      const tiles = list.map(ch => { const t = make(/\s/.test(ch) ? "fx-gap" : "fx-tile", ch); vis.append(t); return t; });
+      let last = -1;
+      run(st, (600 + list.length * 140) / k, t => {
+        const n = Math.floor(t * k / 80);
+        if (n === last) return;
+        last = n;
+        tiles.forEach((e, i) => {
+          if (e.className === "fx-gap") return;
+          const done = t * k >= 600 + i * 140;
+          e.textContent = done ? list[i] : noise(list[i]);
+          e.classList.toggle("fx-turn", !done && n % 2 === 0);
+        });
+      }, () => { tiles.forEach((e, i) => { e.textContent = list[i]; e.classList.remove("fx-turn"); }); finish(el, st); });
+    },
+
+    retype(el, st, k) {
+      const w = words(st.text), a = chars(w[0] || ""), b = chars(w[w.length - 1] || "");
+      const vis = shell(el, w[w.length - 1] || ""), line = make("fx-line"), caret = make("fx-caret");
+      vis.append(line, caret);
+      const t1 = a.length * 90, t2 = t1 + 500, t3 = t2 + 500, total = t3 + b.length * 90;
+      run(st, total / k, t => {
+        const at = t * k;
+        line.classList.toggle("fx-pick", at >= t2 && at < t3);
+        line.textContent = at < t3 ? a.slice(0, Math.ceil(at / 90)).join("") : b.slice(0, Math.ceil((at - t3) / 90)).join("");
+      }, () => { line.textContent = b.join(""); finish(el, st); });
+    },
+
+    gooey(el, st, k) {
+      goo();
+      const list = words(st.text), vis = shell(el, list.join(", "));
+      const a = make("fx-a", list[0] || ""), b = make("fx-b", list[1] || list[0] || "");
+      vis.append(a, b);
+      const t0 = performance.now();
+      const set = (e, p) => { e.style.filter = "blur(" + Math.min(.35, (1 / Math.max(p, .01) - 1) * .06) + "em)"; e.style.opacity = Math.pow(p, .4); };
+      const tick = now => {
+        /* 1.4초 멈춰 있다가 1초 동안 다음 낱말로 녹아 바뀝니다 */
+        const t = (now - t0) * k, n = Math.floor(t / 2400), p = Math.max(0, (t % 2400 - 1400) / 1000);
+        if (list.length > 1) { a.textContent = list[n % list.length]; b.textContent = list[(n + 1) % list.length]; }
+        set(a, 1 - p); set(b, p);
+        vis.classList.toggle("fx-melt", p > 0);
+        st.raf = requestAnimationFrame(tick);
+      };
+      tick(t0);
+    },
+
+    pixelate(el, st, k) {
+      const { vis, cv, g, paint } = board(el, st, .2);
+      const src = document.createElement("canvas"); src.width = cv.width; src.height = cv.height;
+      paint(src.getContext("2d"));
+      const small = document.createElement("canvas"), sg = small.getContext("2d");
+      const big = parseFloat(getComputedStyle(el).fontSize) / 4;
+      run(st, 1200 / k, t => {
+        const px = Math.max(1, Math.round(big * (1 - t * k / 1200)));
+        small.width = Math.ceil(cv.width / px); small.height = Math.ceil(cv.height / px);
+        sg.drawImage(src, 0, 0, small.width, small.height);
+        g.imageSmoothingEnabled = false;
+        g.clearRect(0, 0, cv.width, cv.height);
+        g.drawImage(small, 0, 0, small.width * px, small.height * px);
+      }, () => { vis.textContent = st.text; finish(el, st); });
+    },
+
+    particles(el, st, k) {
+      const { vis, cv, g, paint } = board(el, st, 1);
+      paint(g);
+      const data = g.getImageData(0, 0, cv.width, cv.height).data, dots = [];
+      for (let y = 0; y < cv.height; y += 3) for (let x = 0; x < cv.width; x += 3)
+        if (data[(y * cv.width + x) * 4 + 3] > 128) dots.push([x, y, Math.random() * cv.width, Math.random() * cv.height]);
+      const color = getComputedStyle(el).color;
+      run(st, 1400 / k, t => {
+        const e = 1 - Math.pow(1 - t * k / 1400, 3);
+        g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = color;
+        for (const [x, y, fx, fy] of dots) g.fillRect(fx + (x - fx) * e, fy + (y - fy) * e, 2.4, 2.4);
+      }, () => { vis.textContent = st.text; finish(el, st); });
+    },
+
+    split(el, st) { copy(el, st); },
+    echo(el, st) { copy(el, st); },
+
     type(el, st, k) {
       const list = chars(st.text), frames = [];
       list.forEach((ch, i) => strokes(ch).forEach(s => frames.push([i, s])));
@@ -197,6 +321,12 @@
       pour(el, st, k, false);
     }
   };
+
+  /* 글자 복사본을 CSS가 겹쳐 그릴 수 있게 data-t에 담습니다 */
+  function copy(el, st) {
+    const vis = shell(el, st.text), line = make("fx-line", st.text);
+    line.dataset.t = st.text; vis.append(line);
+  }
 
   /* swap의 멈춘 모습: 지금 낱말 하나 */
   function still(el, st) {
@@ -280,7 +410,7 @@
       const st = state.get(el);
       if (!st) continue;
       el.classList.toggle("fx-off", !on);
-      const cycle = st.loop || st.name === "swap";
+      const cycle = st.loop || st.name === "swap" || st.name === "gooey";
       if (!on) { if (cycle) halt(st); continue; }
       if (st.on !== "view") { if (cycle && st.active) play(el); continue; }
       if (st.played) { if (cycle) play(el); continue; }
@@ -418,6 +548,6 @@
   });
 
   calm.addEventListener("change", () => state.forEach((st, el) => { if (st.played && !st.open) play(el); }));
-  window.TextFX = { version: "0.2", apply, play, remove, scan, stream };
+  window.TextFX = { version: "0.3", apply, play, remove, scan, stream };
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", () => scan()); else scan();
 })();

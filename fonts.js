@@ -74,7 +74,7 @@ const v = {};                                              // ts th tl bs bh
 const base = p => ({ ts: p[3][2], th: p[3][3], tl: p[3][4], bs: p[4][2], bh: p[4][3] });
 const SL = [["ts", "제목 크기", 24, 84, 1, "px"], ["th", "제목 행간", 1, 1.8, .05, ""], ["tl", "제목 자간", -.08, .1, .005, "em"], ["bs", "본문 크기", 14, 22, 1, "px"], ["bh", "본문 행간", 1.2, 2.2, .05, ""]];
 $("fsl").innerHTML = SL.map(([k, n, a, b, s]) => `<label for="f-${k}"><span>${n} <span id="o-${k}"></span></span><input class="rng" id="f-${k}" type="range" min="${a}" max="${b}" step="${s}"></label>`).join("");
-$("ftiles").innerHTML = PAIRS.map(p => `<button data-f="${p[0]}" style="background:${p[5][0]};color:${p[5][1]}"><span class="ft" style='font:${p[3][1]} 33px/${p[3][3]} ${fam(p[3][0])};letter-spacing:${p[3][4]}em'></span><span class="fb2" style='font:${p[4][1]} 16px/${p[4][3]} ${fam(p[4][0])}'></span><span class="fn"><b>${p[1]}</b>${nameOf(p[3][0], p[3][1])} + ${nameOf(p[4][0], p[4][1])}</span></button>`).join("");
+$("ftiles").innerHTML = PAIRS.map(p => `<div class="tl"><button data-f="${p[0]}" style="background:${p[5][0]};color:${p[5][1]}"><span class="ft" style='font:${p[3][1]} 33px/${p[3][3]} ${fam(p[3][0])};letter-spacing:${p[3][4]}em'></span><span class="fb2" style='font:${p[4][1]} 16px/${p[4][3]} ${fam(p[4][0])}'></span><span class="fn"><b>${p[1]}</b>${nameOf(p[3][0], p[3][1])} + ${nameOf(p[4][0], p[4][1])}</span></button><div class="ta"><button data-say>Copy prompt</button><button data-cart="font:${p[0]}">스크랩</button></div></div>`).join("");
 
 const round = n => +n.toFixed(3);
 const small = () => Math.max(24, Math.round(v.ts * .72));
@@ -119,7 +119,7 @@ function draw(user) {
   });
   $("finfo").innerHTML = lines.join("");
   $("fcode").textContent = code();
-  for (const t of $("ftiles").children) {
+  for (const t of $("ftiles").querySelectorAll("button[data-f]")) {
     const q = PAIRS.find(x => x[0] === t.dataset.f);
     t.setAttribute("aria-pressed", q === p);
     t.children[0].textContent = own.title ? title : q[6];
@@ -141,7 +141,7 @@ $("ftt").oninput = () => { own.title = $("ftt").value !== ""; draw(true); };
 $("fbt").oninput = () => { own.body = $("fbt").value !== ""; draw(true); };
 $("fsl").oninput = () => draw(true);
 $("freset").onclick = () => { own = { title: false, body: false }; choose(cur[0]); Cart.update(item()); };
-$("ftiles").onclick = e => { const b = e.target.closest("button"); if (!b) return; choose(b.dataset.f); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+$("ftiles").onclick = e => { const b = e.target.closest("button"); if (!b) return; choose(b.closest(".tl").querySelector("[data-f]").dataset.f); if (b.dataset.cart) Cart.toggle(item()); else Cart.copy(b.dataset.f ? b.parentElement.querySelector("[data-say]") : b, say()); };
 $("fsay").onclick = e => Cart.copy(e.currentTarget, say());
 
 const was = Cart.store("fonts");

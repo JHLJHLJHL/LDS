@@ -1,4 +1,4 @@
-/* textfx 0.2 — 텍스트 효과 라이브러리
+/* textfx 0.3 — 텍스트 효과 라이브러리
    쓰는 법: <span data-fx="shimmer">생각하는 중</span>
    조절값(생략 가능):
      --fx-speed   배속. 1이 기본, 2면 두 배 빠르게
@@ -12,6 +12,11 @@
 [data-fx=underline]{background:linear-gradient(var(--fx-accent,currentColor) 0 0) no-repeat 0 100%/100% .08em;padding-bottom:.08em}
 [data-fx=neon]{text-shadow:0 0 .08em var(--fx-accent,#ff3d8b),0 0 .3em var(--fx-accent,#ff3d8b),0 0 .8em var(--fx-accent,#ff3d8b)}
 [data-fx=depth]{display:inline-block;text-shadow:.02em .02em var(--fx-accent,#14120f),.04em .04em var(--fx-accent,#14120f),.06em .06em var(--fx-accent,#14120f),.08em .08em var(--fx-accent,#14120f)}
+
+[data-fx=squiggle]{display:inline-block;position:relative;padding-bottom:.22em}
+[data-fx=squiggle]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.18em;background:var(--fx-accent,#ff4b2b);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 4Q5 0 10 4T20 4' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/.5em 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 4Q5 0 10 4T20 4' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/.5em 100% repeat-x}
+[data-fx=outline]{-webkit-text-stroke:.025em currentColor}
 
 /* textfx.js가 만드는 내부 구조 */
 .fx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -67,7 +72,80 @@
   [data-fx=pulse]{animation:fx-pulse calc(1.1s/var(--_s)) ease-in-out infinite alternate}
   @keyframes fx-pulse{to{opacity:.35}}
 
+  [data-fx=stretch]{display:inline-block;animation:fx-stretch calc(1.6s/var(--_s)) ease-in-out infinite alternate}
+  @keyframes fx-stretch{from{transform:scale(.8,1.1)}to{transform:scale(1.25,.85)}}
+
+  [data-fx=squiggle]::after{animation:fx-squiggle calc(.8s/var(--_s)) linear infinite}
+  @keyframes fx-squiggle{to{-webkit-mask-position:.5em 0;mask-position:.5em 0}}
+
+  [data-fx=outline]{animation:fx-outline calc(3s/var(--_s)) ease-in-out infinite}
+  @keyframes fx-outline{0%,20%,100%{-webkit-text-fill-color:transparent}55%,85%{-webkit-text-fill-color:currentColor}}
+
+  [data-fx=tracking]{display:inline-block;white-space:nowrap;animation:fx-tracking calc(.9s/var(--_s)) cubic-bezier(.2,.8,.2,1) backwards}
+  @keyframes fx-tracking{from{letter-spacing:.6em;opacity:0}}
+
+  [data-fx=skew]{display:inline-block;animation:fx-skew calc(.8s/var(--_s)) cubic-bezier(.2,.8,.2,1) backwards}
+  @keyframes fx-skew{from{transform:translateX(-1.6em) skewX(32deg);opacity:0}}
+
+  [data-fx=reveal]{display:inline-block;position:relative;animation:fx-reveal-text calc(1.1s/var(--_s)) step-end backwards}
+  @keyframes fx-reveal-text{from{-webkit-text-fill-color:transparent}50%{-webkit-text-fill-color:currentColor}}
+  [data-fx=reveal]::after{content:"";position:absolute;inset:0;background:var(--fx-accent,#ff4b2b);transform:scaleX(0);animation:fx-reveal calc(1.1s/var(--_s)) cubic-bezier(.7,0,.3,1)}
+  @keyframes fx-reveal{0%{transform:scaleX(0);transform-origin:left}49%{transform:scaleX(1);transform-origin:left}51%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+
+  [data-fx=pop]{display:inline-block;position:relative;animation:fx-pop calc(.7s/var(--_s)) cubic-bezier(.3,1.6,.5,1) backwards}
+  @keyframes fx-pop{from{transform:scale(.2);opacity:0}}
+  [data-fx=pop]::after{content:"";position:absolute;left:50%;top:50%;width:3em;height:3em;margin:-1.5em;border-radius:50%;border:.04em solid var(--fx-accent,#ff4b2b);opacity:0;animation:fx-ripple calc(.7s/var(--_s)) ease-out}
+  @keyframes fx-ripple{from{transform:scale(.2);opacity:1}to{transform:scale(1.2);opacity:0}}
+
   /* ── 글자 단위 효과 (textfx.js 필요) ── */
+  [data-fx=blur] .fx-c{animation:fx-blur calc(.7s/var(--_s)) ease-out calc(var(--i)*.07s/var(--_s)) backwards}
+  @keyframes fx-blur{from{filter:blur(.25em);opacity:0}}
+
+  [data-fx=fold] .fx-c{transform-origin:0 50%;animation:fx-fold calc(.6s/var(--_s)) cubic-bezier(.2,.8,.2,1) calc(var(--i)*.08s/var(--_s)) backwards}
+  @keyframes fx-fold{from{transform:perspective(4em) rotateY(-100deg);opacity:0}}
+
+  [data-fx=converge] .fx-c{animation:fx-converge calc(.9s/var(--_s)) cubic-bezier(.2,.8,.2,1) calc(var(--i)*.03s/var(--_s)) backwards}
+  @keyframes fx-converge{from{transform:translate(calc(var(--rx)*2.2em),calc(var(--ry)*1.6em)) rotate(calc(var(--rx)*120deg));opacity:0}}
+
+  [data-fx=shuffle] .fx-c{animation:fx-shuffle calc(1s/var(--_s)) cubic-bezier(.6,0,.2,1) calc(var(--i)*.02s/var(--_s)) backwards}
+  @keyframes fx-shuffle{0%{transform:translate(calc(var(--rx)*1.4em),0)}50%{transform:translate(calc(var(--ry)*.7em),calc(var(--rx)*.6em));color:var(--fx-accent,#ff4b2b)}}
+
+  [data-fx=boil] .fx-c{animation:fx-boil calc(.45s/var(--_s)) steps(1) calc(var(--i)*-.11s) infinite}
+  @keyframes fx-boil{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(calc(var(--rx)*.04em),calc(var(--ry)*.05em)) rotate(calc(var(--ry)*6deg))}66%{transform:translate(calc(var(--ry)*-.04em),calc(var(--rx)*.04em)) rotate(calc(var(--rx)*-6deg))}}
+
+  [data-fx=fall] .fx-c{animation:fx-fall calc(3.2s/var(--_s)) ease-in calc(var(--i)*.06s/var(--_s)) infinite}
+  @keyframes fx-fall{0%,45%,88%,100%{transform:none;opacity:1}65%{transform:translate(calc(var(--rx)*.3em),1.4em) rotate(calc(var(--ry)*80deg));opacity:0}66%{transform:translateY(-.5em);opacity:0}}
+
+  [data-fx=swing]{display:inline-block;padding-top:.6em}
+  [data-fx=swing] .fx-c{position:relative;transform-origin:50% -.6em;animation:fx-swing calc(1.1s/var(--_s)) ease-in-out calc(var(--i)*-.17s) infinite alternate}
+  [data-fx=swing] .fx-c::before{content:"";position:absolute;left:50%;bottom:92%;width:1px;height:.55em;background:var(--fx-accent,currentColor)}
+  @keyframes fx-swing{from{transform:rotate(11deg)}to{transform:rotate(-11deg)}}
+
+  [data-fx=weight] .fx-c{animation:fx-weight calc(1.6s/var(--_s)) ease-in-out calc(var(--i)*.1s/var(--_s)) infinite}
+  @keyframes fx-weight{0%,60%,100%{font-weight:200}30%{font-weight:900;color:var(--fx-accent,#ff4b2b)}}
+
+  [data-fx=hop] .fx-c{animation:fx-hop calc(2s/var(--_s)) ease-in-out calc(var(--i)*.14s/var(--_s)) infinite}
+  @keyframes fx-hop{0%,28%,100%{transform:none}14%{transform:translateY(-.55em);color:var(--fx-accent,#ff4b2b)}}
+
+  [data-fx=ring]{display:inline-block;vertical-align:middle}
+  [data-fx=ring] .fx-vis{display:inline-block;position:relative;width:3.2em;height:3.2em}
+  [data-fx=ring] .fx-w{display:contents}
+  [data-fx=ring] .fx-c{position:absolute;left:50%;top:50%;width:1em;height:1em;margin:-.5em;font-size:.6em;line-height:1;text-align:center;animation:fx-ring calc(6s/var(--_s)) linear infinite}
+  @keyframes fx-ring{from{transform:rotate(calc(var(--i)*360deg/var(--n))) translateY(-2.1em)}to{transform:rotate(calc(var(--i)*360deg/var(--n) + 360deg)) translateY(-2.1em)}}
+
+  [data-fx=split] .fx-line{display:inline-block;position:relative;-webkit-text-fill-color:transparent}
+  [data-fx=split] .fx-line::before,[data-fx=split] .fx-line::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;-webkit-text-fill-color:currentColor;animation:fx-split calc(2.4s/var(--_s)) cubic-bezier(.7,0,.3,1) infinite}
+  [data-fx=split] .fx-line::before{clip-path:inset(0 0 50% 0);--d:-1}
+  [data-fx=split] .fx-line::after{clip-path:inset(50% 0 0 0);--d:1}
+  @keyframes fx-split{0%,40%,100%{transform:none}60%,75%{transform:translateX(calc(var(--d)*.45em))}}
+
+  [data-fx=echo] .fx-line{display:inline-block;position:relative;animation:fx-echo calc(1.8s/var(--_s)) ease-in-out infinite}
+  [data-fx=echo] .fx-line::before,[data-fx=echo] .fx-line::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;z-index:-1;color:var(--fx-accent,#ff4b2b);animation:inherit}
+  [data-fx=echo] .fx-line::before{opacity:.55;animation-delay:.09s}
+  [data-fx=echo] .fx-line::after{opacity:.25;animation-delay:.18s}
+  [data-fx=echo] .fx-vis{isolation:isolate}
+  @keyframes fx-echo{0%,100%{transform:translate(-.2em,-.1em)}50%{transform:translate(.2em,.1em)}}
+
   [data-fx=wave] .fx-c{animation:fx-wave calc(1.6s/var(--_s)) ease-in-out calc(var(--i)*.09s/var(--_s)) infinite}
   @keyframes fx-wave{0%,50%,100%{transform:none}25%{transform:translateY(-.24em)}}
 
@@ -97,10 +175,26 @@
   @keyframes fx-caret{50%{opacity:0}}
 }
 
-.fx-off,.fx-off *{animation-play-state:paused!important}
-.fx-re,.fx-re *{animation:none!important}
+/* 숫자 굴리기, 안내판, 다시 쓰기, 녹아 바뀌기, 캔버스 */
+.fx-ghost{visibility:hidden;white-space:pre}
+.fx-od{display:inline-block;position:relative;overflow:hidden;height:1.2em;line-height:1.2;vertical-align:bottom}
+.fx-strip{position:absolute;left:0;right:0;top:0;white-space:pre;text-align:center}
+.fx-tile{display:inline-block;min-width:1.15em;margin:0 .04em;border-radius:.12em;text-align:center;line-height:1.35;color:#fff;background:linear-gradient(#14120f 49%,#000 49% 52%,#2b2823 52%);-webkit-text-fill-color:#fff}
+.fx-turn{transform:scaleY(.82)}
+.fx-gap{display:inline-block;width:.4em}
+[data-fx=retype] .fx-line{white-space:pre}
+.fx-pick{background:color-mix(in srgb,var(--fx-accent,#3b6cff) 35%,transparent)}
+.fx-caret{display:inline-block;width:.07em;height:1em;margin-left:.04em;vertical-align:-.12em;background:var(--fx-accent,currentColor)}
+[data-fx=gooey] .fx-vis{display:inline-grid;place-items:center}
+[data-fx=gooey] .fx-vis>span{grid-area:1/1;white-space:nowrap}
+[data-fx=gooey] .fx-melt{filter:url(#fx-goo)}
+[data-fx=pixelate] .fx-vis,[data-fx=particles] .fx-vis{display:inline-block;position:relative}
+.fx-cv{position:absolute;pointer-events:none;max-width:none}
+
+.fx-off,.fx-off *,.fx-off::after{animation-play-state:paused!important}
+.fx-re,.fx-re *,.fx-re::after{animation:none!important}
 
 /* 시작 전: 보통 글자(fx-idle) 또는 숨김(fx-wait) */
-.fx-idle,.fx-idle *{animation:none!important}
+.fx-idle,.fx-idle *,.fx-idle::after{animation:none!important}
 .fx-idle{background-image:none!important;text-shadow:none!important;-webkit-text-fill-color:currentcolor!important}
 .fx-wait{opacity:0!important}

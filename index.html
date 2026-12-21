@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>바이브코딩 디자인 도구함</title>
-<meta name="claude:search" content="Korean gallery of 304 live UI motion effects for people building websites with AI: text effects, loading icons and skeletons, carousels, cursor effects, scroll, buttons and inputs, backgrounds, cards, celebrations, popups, animated charts and state screens. Each item has a Korean and English name and a Korean prompt to copy for Claude or Codex. Also font pairings, colour palettes, a page builder, UI copy, a design glossary and a launch checklist. Also known as: motion library, vibe coding toolkit.">
+<title>LJH's Design Stuff</title>
+<meta name="claude:search" content="Korean gallery of 334 live UI motion effects for people building websites with AI: text effects, loading icons and skeletons, carousels, cursor effects, scroll, buttons and inputs, backgrounds, cards, celebrations, popups, animated charts and state screens. Each item has a Korean and English name and a Korean prompt to copy for Claude or Codex. Also font pairings, colour palettes and a design glossary. Also known as: motion library, vibe coding toolkit.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&family=Nanum+Myeongjo:wght@700&display=swap">
 <link rel="stylesheet" href="textfx.css">
@@ -14,11 +14,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14120f);--ink:light-dark(#14120f,#f7f4ee);--soft:light-dark(#f1eee8,#26231e);--mute:light-dark(#625c52,#b5ada0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Gothic A1","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.6 "Gothic A1","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px}
 :focus-visible{outline:3px solid #1f3bff;outline-offset:2px}
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
-h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.15;margin:0}
+h2{font-size:clamp(25px,calc(4vw - 1px),37px);font-weight:900;line-height:1.15;margin:0}
 p{margin:0;max-width:60ch}
 [hidden]{display:none!important}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts button:not(.cp){border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}.acts .pk{background:var(--ink)!important;color:var(--bg)}.acts .pk[aria-pressed=true]{background:#ffd84d!important;color:#14120f}
@@ -26,16 +26,16 @@ p{margin:0;max-width:60ch}
 
 <style>
 .stage{background:var(--sb);color:var(--sc);display:grid;grid-template-rows:1fr auto;min-height:min(52vh,480px);padding-block:18px;transition:background .25s}
-#show{display:grid;place-items:center;text-align:center;font-weight:900;font-size:clamp(42px,10vw,116px);line-height:1.2;padding-block:24px}
+#show{display:grid;place-items:center;text-align:center;font-weight:900;font-size:clamp(41px,calc(10vw - 1px),115px);line-height:1.2;padding-block:24px}
 .row{display:flex;justify-content:space-between;align-items:end;gap:16px}
-.row b{display:block;font-size:20px;line-height:1.3}
+.row b{display:block;font-size:19px;line-height:1.3}
 #again{background:color-mix(in srgb,currentColor 16%,transparent);border-radius:99px;padding:0 20px;font-weight:700;flex:none}
 </style>
-<div id="app"><div id="top"><button id="mopen" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><a href="#all">바이브코딩 디자인 도구함</a><a class="sv" href="#saved">담은 것 <span data-n></span></a></div>
+<div id="app"><div id="top"><button id="mopen" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><a href="#all">LJH's Design Stuff</a><a class="sv" href="#saved">스크랩 <span data-n></span></a></div>
 <aside id="side"></aside><div id="veil" hidden></div>
 <div id="panel"><div id="labbar" class="lab" hidden><a id="labback" href="#all">목록으로 돌아가기</a></div>
 <main id="v-list"></main><main id="v-item" hidden></main>
-<main id="v-saved" hidden><div class="pd"><div class="hl"><h1>담은 것</h1><p>고른 효과와 글꼴, 색, 문구를 프롬프트 하나로 합칩니다.</p></div><p id="tnone2" style="margin-top:26px">아직 담은 것이 없습니다. 카드의 책갈피를 누르면 여기에 모입니다.</p><div id="tray" hidden><ul class="grid" id="sg"></ul><div class="pr"><div id="tpk"></div><div class="op"><label for="tw">무엇을 만드나요?<input type="text" id="tw" maxlength="60" placeholder="예: 학교 축제 안내 페이지"></label></div><div class="who" role="group" aria-label="어디에 붙여 넣나요"><button data-who="claude" aria-pressed="true">Claude용</button><button data-who="codex" aria-pressed="false">Codex용</button></div><label for="tout" class="sr">완성된 프롬프트</label><textarea id="tout"></textarea><button id="tcopy" class="wide">프롬프트 복사</button><button id="tclear">모두 비우기</button></div></div></div></main>
+<main id="v-saved" hidden><div class="pd"><div class="hl"><h1>스크랩</h1><p>고른 효과와 글꼴, 색, 용어를 프롬프트 하나로 합칩니다.</p></div><ul class="keep"><li>스크랩은 이 브라우저에 저장되어 닫았다 열어도 남습니다.</li><li>브라우저의 사이트 데이터를 지우면 사라집니다.</li><li>시크릿 창에서 스크랩한 것은 창을 닫으면 지워집니다.</li><li>다른 브라우저, 다른 기기, 다른 주소(포트 포함)에서는 보이지 않습니다.</li></ul><p id="tnone2" style="margin-top:26px">아직 스크랩이 없습니다. 카드의 책갈피를 누르면 여기에 모입니다.</p><div id="tray" hidden><ul class="grid" id="sg"></ul><div class="pr"><div id="tpk"></div><div class="op"><label for="tw">무엇을 만드나요?<input type="text" id="tw" maxlength="60" placeholder="예: 학교 축제 안내 페이지"></label></div><label for="tout" class="sr">완성된 프롬프트</label><textarea id="tout"></textarea><button id="tcopy" class="wide">Copy prompt</button><button id="tclear">모두 비우기</button></div></div></div></main>
 <main id="v-text" hidden>
 <div id="stage" class="stage">
 <div id="show" class="in"><div><span id="demo">생각하는 중</span></div></div>
@@ -46,14 +46,14 @@ p{margin:0;max-width:60ch}
 #chips button{flex:none;border-radius:99px;padding:0 16px;background:var(--soft);font-weight:700}
 #chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ctl{display:grid;gap:16px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:end}
-.ctl label{display:grid;gap:4px;font-weight:700;font-size:15px}
-#txt,#itx{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:17px;width:100%}
+.ctl label{display:grid;gap:4px;font-weight:700;font-size:14px}
+#txt,#itx{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:16px;width:100%}
 #spd,#isp{height:44px;width:100%;accent-color:#ff4b2b;margin:0}
 #tip{font-weight:500;font-size:14px;color:var(--mute)}#tip:empty{display:none}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cols input{width:100%;height:44px;padding:0;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}
 .cols input::-webkit-color-swatch-wrapper{padding:0}.cols input::-webkit-color-swatch{border:0}
-pre{background:var(--soft);border-radius:12px;padding:16px;margin:20px 0 10px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+pre{background:var(--soft);border-radius:12px;padding:16px;margin:20px 0 10px;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
 .cp{border-radius:99px;background:#ff4b2b;color:#14120f;font-weight:700;padding:0 20px}
 #calm{background:#ffd84d;color:#14120f;padding:12px 0}
 </style>
@@ -63,18 +63,18 @@ pre{background:var(--soft);border-radius:12px;padding:16px;margin:20px 0 10px;fo
 <label for="txt">글자<input id="txt" maxlength="40" value="생각하는 중" autocomplete="off"><span id="tip"></span></label>
 <label for="spd"><span>속도 <span id="spv">1</span>배</span><input id="spd" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
 <div class="cols"><label for="c1">글자색<input id="c1" type="color"></label><label for="c2">강조색<input id="c2" type="color"></label><label for="c3">배경<input id="c3" type="color"></label></div></div>
-<pre><code id="code"></code></pre><div class="acts"><button class="cp" data-cp="code">코드 복사</button><button id="fxsay">프롬프트 복사</button><button id="fxpick" class="pk">담기</button></div></section>
+<pre><code id="code"></code></pre><div class="acts"><button class="cp" data-cp="code">코드 복사</button><button id="fxsay">프롬프트 복사</button><button id="fxpick" class="pk">스크랩</button></div></section>
 
 <style>
 #live{background:#1f3bff;color:#fff;padding-block:clamp(36px,6vw,72px)}
 #live .g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
 #live .g>div{background:#fff;color:#14120f;border-radius:16px;padding:20px;display:grid;gap:12px;align-content:space-between}
 #live .g>.w{grid-column:1/-1}
-#live h3{font-size:17px;margin:0}
-#ans{min-height:8.2em;font-size:17px}
+#live h3{font-size:16px;margin:0}
+#ans{min-height:8.2em;font-size:16px}
 #live button{border-radius:99px;background:#ffd84d;color:#14120f;font-weight:700;padding:0 18px;justify-self:start}
 #live button:disabled{opacity:.45;cursor:default}
-#live .big{font-weight:900;font-size:clamp(22px,5vw,40px);line-height:1.25;min-height:2.5em}
+#live .big{font-weight:900;font-size:clamp(21px,calc(5vw - 1px),39px);line-height:1.25;min-height:2.5em}
 @media(min-width:700px){#ans{min-height:5em}}
 @media(max-width:420px){#live .g>div:not(.w){padding:16px}#live button{padding:0 14px}}
 </style>
@@ -91,20 +91,20 @@ pre{background:var(--soft);border-radius:12px;padding:16px;margin:20px 0 10px;fo
 @media(min-width:900px){#all{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #all button{display:grid;grid-template-rows:1fr auto;gap:10px;min-height:clamp(170px,22vw,250px);padding:16px;text-align:left;background:var(--b);color:var(--c);border-radius:0}
 #all button:focus-visible{outline-offset:-5px;outline-color:currentColor}
-#all .t{place-self:center;text-align:center;font-weight:900;font-size:clamp(25px,3.3vw,42px);line-height:1.25}
-#all .n{font-size:14px;line-height:1.45}#all .n b{display:block;font-size:17px}
+#all .t{place-self:center;text-align:center;font-weight:900;font-size:clamp(24px,calc(3.3vw - 1px),41px);line-height:1.25}
+#all .n{font-size:14px;line-height:1.45}#all .n b{display:block;font-size:16px}
 </style>
-<section style="padding-top:clamp(36px,6vw,72px)"><div class="in"><h2>효과 열아홉 가지</h2><p style="margin-top:8px">누르면 위에서 내 글자로 바꿔볼 수 있습니다.</p></div><div id="all"></div></section>
+<section style="padding-top:clamp(36px,6vw,72px)"><div class="in"><h2>효과 마흔네 가지</h2><p style="margin-top:8px">누르면 위에서 내 글자로 바꿔볼 수 있습니다.</p></div><div id="all"></div></section>
 
 <style>
 .how{background:#ffc2d9;color:#14120f;padding-block:clamp(36px,6vw,72px)}
 .how .g{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:24px}
-.how h3{font-size:19px;margin:0 0 6px}.how pre{background:#fff;margin:12px 0}
+.how h3{font-size:18px;margin:0 0 6px}.how pre{background:#fff;margin:12px 0}
 .how .cp+p{margin-top:12px}
 .how .cp{background:#14120f;color:#fff;margin:12px 8px 0 0}
 </style>
 <section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
-<div><h3>파일 두 개를 넣고 연결합니다</h3><p>CSS만으로 되는 효과 아홉 가지는 textfx.css 하나면 됩니다. 글자를 쪼개는 나머지 열 가지와 시작 시점, 다시 재생 기능에는 textfx.js도 필요합니다.</p>
+<div><h3>파일 두 개를 넣고 연결합니다</h3><p>CSS만으로 되는 효과 열여섯 가지는 textfx.css 하나면 됩니다. 글자를 쪼개는 나머지 스물여덟 가지와 시작 시점, 다시 재생 기능에는 textfx.js도 필요합니다.</p>
 <button class="cp" data-file="textfx.css">textfx.css 복사</button><button class="cp" data-file="textfx.js">textfx.js 복사</button></div>
 <div><h3>HTML에 이름만 붙입니다</h3><pre><code id="inst">&lt;link rel="stylesheet" href="textfx.css"&gt;
 &lt;script src="textfx.js" defer&gt;&lt;/script&gt;
@@ -134,7 +134,7 @@ TextFX.remove(el)</code></pre><button class="cp" data-cp="api">복사</button><p
 
 <main id="v-icons" hidden>
 <style>
-#ishow{display:grid;place-items:center;font-weight:900;font-size:clamp(30px,7vw,72px);line-height:1.3;padding-block:24px}
+#ishow{display:grid;place-items:center;font-weight:900;font-size:clamp(29px,calc(7vw - 1px),71px);line-height:1.3;padding-block:24px}
 #ishow>div{display:flex;align-items:center;gap:.45em}
 #idemo{color:var(--ic)}
 </style>
@@ -144,15 +144,15 @@ TextFX.remove(el)</code></pre><button class="cp" data-cp="api">복사</button><p
 <label for="itx">문구<input id="itx" maxlength="30" value="생각하는 중" autocomplete="off"></label>
 <label for="isp"><span>아이콘 속도 <span id="ispv">1</span>배</span><input id="isp" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
 <div class="cols"><label for="i1">아이콘<input id="i1" type="color" value="#ffd84d"></label><label for="i2">글자색<input id="i2" type="color" value="#ffffff"></label><label for="i3">배경<input id="i3" type="color" value="#14120f"></label></div></div>
-<pre><code id="icode"></code></pre><div class="acts"><button class="cp" data-cp="icode">코드 복사</button><button id="icsay">프롬프트 복사</button><button id="icpick" class="pk">담기</button></div></section>
+<pre><code id="icode"></code></pre><div class="acts"><button class="cp" data-cp="icode">코드 복사</button><button id="icsay">프롬프트 복사</button><button id="icpick" class="pk">스크랩</button></div></section>
 
 <style>
 .fam{padding-block:clamp(28px,4vw,48px)}
-.fam h2{font-size:clamp(23px,3vw,30px)}.fam p{margin-top:6px}
+.fam h2{font-size:clamp(22px,calc(3vw - 1px),29px)}.fam p{margin-top:6px}
 .fam .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px -8px 0}
 @media(min-width:900px){.fam .g{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .fam button{background:none;padding:18px 2px 12px;display:grid;justify-items:center;gap:12px;font-size:14px;font-weight:700;line-height:1.3;border-radius:14px}
-.fam button [data-fx-icon]{font-size:38px}
+.fam button [data-fx-icon]{font-size:37px}
 .fam button:focus-visible{outline-color:currentColor}
 .fam [aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent)}
 </style>
@@ -162,7 +162,7 @@ TextFX.remove(el)</code></pre><button class="cp" data-cp="api">복사</button><p
 #line{background:var(--soft);padding-block:clamp(36px,6vw,72px)}
 #chat{background:var(--bg);border-radius:18px;padding:20px;margin-top:22px;display:grid;gap:18px;min-height:250px;align-content:start}
 #chat .me{justify-self:end;background:#1f3bff;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 16px}
-#sl{font-size:18px;font-weight:700}
+#sl{font-size:17px;font-weight:700}
 #line .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 #line .b button{border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 18px}
 </style>
@@ -196,7 +196,7 @@ setInterval(() =&gt; process.stdout.write(
 <main id="v-loading" hidden>
 <style>
 #lstage{grid-template-rows:1fr auto;min-height:min(60vh,540px)}
-#ldemo{width:min(100%,440px);margin:auto;font-size:16px;padding-block:22px;position:relative}
+#ldemo{width:min(100%,440px);margin:auto;font-size:15px;padding-block:22px;position:relative}
 .pgm{border:.13em solid color-mix(in srgb,currentColor 20%,transparent);border-radius:.7em;padding:1.4em;font-size:inherit}
 :has(>.pgm){transform:translateZ(0)}.pgm~[data-fx-load] .fxl-top{border-radius:.7em .7em 0 0;height:.35em}
 #lmv{display:flex;flex-wrap:wrap;gap:4px;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:24px;padding:4px}#lmv button{background:none;border-radius:99px;padding:0 13px;font-weight:700}#lmv [aria-pressed=true]{background:var(--sc);color:var(--sb)}
@@ -208,28 +208,28 @@ setInterval(() =&gt; process.stdout.write(
 <label for="ltx" id="ltw"><span id="ltn"></span><textarea id="ltx" maxlength="300"></textarea></label>
 <label for="lsp"><span>속도 <span id="lspv">1</span>배</span><input id="lsp" class="rng" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
 <div class="cols"><label for="lc1">글자색<input id="lc1" type="color"></label><label for="lc2">강조색<input id="lc2" type="color"></label><label for="lc3">배경<input id="lc3" type="color"></label></div></div>
-<pre><code id="lcode"></code></pre><div class="acts"><button class="cp" data-cp="lcode">코드 복사</button><button id="lsay">프롬프트 복사</button><button id="lpick" class="pk">담기</button></div></section>
+<pre><code id="lcode"></code></pre><div class="acts"><button class="cp" data-cp="lcode">코드 복사</button><button id="lsay">프롬프트 복사</button><button id="lpick" class="pk">스크랩</button></div></section>
 
 <style>
-.lf{padding-block:clamp(30px,4vw,52px)}.lf h2{font-size:clamp(24px,3vw,32px)}.lf p{margin-top:6px}
+.lf{padding-block:clamp(30px,4vw,52px)}.lf h2{font-size:clamp(23px,calc(3vw - 1px),31px)}.lf p{margin-top:6px}
 .lf .g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
 @media(min-width:860px){.lf .g{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
 .lf .w2{grid-column:span 2}
 .lf button{background:color-mix(in srgb,currentColor 7%,transparent);border-radius:16px;padding:16px;display:grid;grid-template-rows:1fr auto;gap:16px;text-align:left;font-weight:500}
 .lf button:focus-visible{outline-color:currentColor}.lf [aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}
-.lf .bx{display:block;align-self:center;font-size:clamp(8px,1vw,11px);line-height:1.5;height:17.5em;overflow:hidden;display:grid;align-content:center}
+.lf .bx{display:block;align-self:center;font-size:clamp(7px,calc(1vw - 1px),10px);line-height:1.5;height:17.5em;overflow:hidden;display:grid;align-content:center}
 .lf [data-fx-load=write]{font-size:.82em}.lf [data-fx-load=scan]{font-size:.66em}.lf [data-fx-load=doc]{font-size:.76em}.lf [data-fx-load=card]{font-size:.84em}
-.lf .nm{font-size:14px;line-height:1.45}.lf .nm b{display:block;font-size:17px}
+.lf .nm{font-size:15px;line-height:1.45}.lf .nm b{display:block;font-size:17px}
 </style>
 <div id="lfam"></div>
 
 <style>
 #lwhen{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}#lwhen button{border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}#lwhen [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#lans{margin-top:18px;background:#ffd84d;color:#14120f;border-radius:18px;padding:clamp(18px,3vw,30px)}#lans h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:0 0 8px}#lans .acts button{background:#14120f!important;color:#fff}
+#lans{margin-top:18px;background:#ffd84d;color:#14120f;border-radius:18px;padding:clamp(18px,3vw,30px)}#lans h3{font-size:clamp(23px,calc(3.4vw - 1px),33px);font-weight:900;line-height:1.2;margin:0 0 8px}#lans .acts button{background:#14120f!important;color:#fff}
 #conv{background:var(--soft)}
 #conv .g{display:grid;gap:22px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
 #conv label{display:grid;gap:6px;font-weight:700;align-content:start}
-#conv textarea{height:340px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;padding:12px 14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;width:100%;resize:vertical}
+#conv textarea{height:340px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;padding:12px 14px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;width:100%;resize:vertical}
 #lbox{background:#fff;color:#14120f;border-radius:10px;min-height:340px;max-height:520px;overflow:auto;padding:16px}
 #lcm{height:44px;border-radius:99px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;font-weight:700}
 #conv pre{background:var(--bg);max-height:260px;overflow:auto}
@@ -240,7 +240,7 @@ setInterval(() =&gt; process.stdout.write(
 <div class="g"><label for="lin">HTML<textarea id="lin" spellcheck="false" autocapitalize="off"></textarea></label><div><b style="display:block;margin-bottom:6px">스켈레톤</b><div id="lbox"><div id="lres"></div></div></div></div>
 <p id="lcnt" style="margin-top:14px;font-weight:700" aria-live="polite"></p><pre><code id="lout"></code></pre>
 <div class="acts"><button class="cp" id="lcopy">스켈레톤 HTML 복사</button><label for="lcm" class="sr">움직임</label><select id="lcm"></select><button id="lpage" style="background:var(--bg)">조립한 페이지 가져오기</button><button id="lclr" style="background:var(--bg)">비우기</button></div>
-<p style="margin-top:14px;font-size:15px;color:var(--mute)">모양을 정하는 CSS가 따로 있으면 &lt;style&gt; 태그로 함께 넣어야 크기가 맞습니다. 결과에는 CSS가 빠지므로 원래 페이지 안에서 쓰고, textfx-loading.css를 연결하세요. 변환은 이 화면 안에서만 이루어집니다.</p></div></section>
+<p style="margin-top:14px;font-size:14px;color:var(--mute)">모양을 정하는 CSS가 따로 있으면 &lt;style&gt; 태그로 함께 넣어야 크기가 맞습니다. 결과에는 CSS가 빠지므로 원래 페이지 안에서 쓰고, textfx-loading.css를 연결하세요. 변환은 이 화면 안에서만 이루어집니다.</p></div></section>
 
 <section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
 <div><h3>파일 두 개를 연결합니다</h3><pre><code id="lh1">&lt;link rel="stylesheet" href="textfx-loading.css"&gt;
@@ -262,22 +262,22 @@ const html = FXLoad.from(
 #kstage{grid-template-rows:1fr auto;min-height:min(64vh,600px);overflow:hidden}
 #kdemo{width:min(100%,900px);margin:auto;padding-block:20px}
 #kmode{display:flex;gap:4px;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:99px;padding:4px}#kmode button{background:none;border-radius:99px;padding:0 14px;font-weight:700}#kmode [aria-pressed=true]{background:var(--sc);color:var(--sb)}
-#kctl{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr))}#kctl label{font-weight:700;font-size:15px}
+#kctl{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr))}#kctl label{font-weight:700;font-size:14px}
 #kctl input[type=color]{display:block;width:100%;height:44px;padding:0;margin-top:4px;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}#kctl input::-webkit-color-swatch-wrapper{padding:0}#kctl input::-webkit-color-swatch{border:0}
 #kown{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px}#kown label{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}#kown label:focus-within{outline:3px solid #1f3bff;outline-offset:2px}#kown button{border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}
 .kb{display:block;align-self:center;height:min(44vw,210px);overflow:hidden;display:grid;align-items:center}
 @media(min-width:860px){.kb{height:210px}}
 .kb [data-fx-carousel=fade] .fxc-s,.kb [data-fx-carousel=slide] .fxc-s{aspect-ratio:1}.kb [data-fx-carousel=panels]{--fx-h:180px}.kb .panels{gap:4px}
 .wh{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.wh button{border-radius:99px;background:var(--soft);font-weight:700;padding:0 18px}.wh [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.an{margin-top:18px;background:#ffc2d9;color:#14120f;border-radius:18px;padding:clamp(18px,3vw,30px)}.an h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:0 0 8px}.an .acts button{background:#14120f!important;color:#fff}
+.an{margin-top:18px;background:#ffc2d9;color:#14120f;border-radius:18px;padding:clamp(18px,3vw,30px)}.an h3{font-size:clamp(23px,calc(3.4vw - 1px),33px);font-weight:900;line-height:1.2;margin:0 0 8px}.an .acts button{background:#14120f!important;color:#fff}
 </style>
 <div id="kstage" class="stage"><div class="in" style="width:100%;display:grid"><div id="kdemo"></div></div>
 <div class="in row" style="width:100%"><div><b id="knm"></b><span id="kuse"></span></div><div id="kmode" role="group" aria-label="예시 내용"><button data-m="pic">그림</button><button data-m="card">카드</button></div></div></div>
 <section class="in" style="padding-block:20px 48px">
 <div id="kctl"><label for="kn">장 수 <span id="knv"></span><input class="rng" id="kn" type="range" min="3" max="12" step="1" value="8"></label><label for="ka">자동 넘김 <span id="kav"></span><input class="rng" id="ka" type="range" min="0" max="8" step="1" value="3"></label><label for="ks">속도 <span id="ksv"></span><input class="rng" id="ks" type="range" min="0.4" max="2.5" step="0.1" value="1"></label><label for="kr">모서리 <span id="krv"></span><input class="rng" id="kr" type="range" min="0" max="48" step="2" value="16"></label><label for="k1">글자색<input id="k1" type="color"></label><label for="k2">배경<input id="k2" type="color"></label></div>
 <div id="kown"><label for="kfile">내 사진 넣어 보기<input id="kfile" class="sr" type="file" accept="image/*" multiple></label><button id="kclr" hidden>예시 그림으로</button><span id="kmsg" aria-live="polite"></span></div>
-<pre><code id="kcode"></code></pre><div class="acts"><button class="cp" data-cp="kcode">코드 복사</button><button id="ksay">프롬프트 복사</button><button id="kpick" class="pk">담기</button></div>
-<p style="margin-top:16px;font-size:15px;color:var(--mute)">손가락이나 마우스로 끌기, 옆 장 누르기, 키보드 화살표로 넘길 수 있습니다.</p></section>
+<pre><code id="kcode"></code></pre><div class="acts"><button class="cp" data-cp="kcode">코드 복사</button><button id="ksay">프롬프트 복사</button><button id="kpick" class="pk">스크랩</button></div>
+<p style="margin-top:16px;font-size:14px;color:var(--mute)">손가락이나 마우스로 끌기, 옆 장 누르기, 키보드 화살표로 넘길 수 있습니다.</p></section>
 <div id="kfam"></div>
 <section class="in" style="padding-block:clamp(36px,6vw,72px)"><h2>무엇을 보여 줄지에 맞춰 고르기</h2><div id="kwhen" class="wh" role="group" aria-label="보여 줄 내용"></div><div id="kans" class="an" aria-live="polite"></div></section>
 <section class="how"><div class="in"><h2>내 프로젝트에 넣기</h2><div class="g">
@@ -301,91 +301,72 @@ el.addEventListener("fx:change",
 </div></div></section>
 </main>
 
-<style>
-.wtop{background:#ffd84d;color:#14120f;padding-block:clamp(26px,4vw,48px)}
-.wc{display:grid;gap:16px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:18px;font-weight:700}
-.wc textarea,#wout{display:block;width:100%;min-height:150px;margin-top:6px;border:0;border-radius:14px;background:#fff;color:#14120f;font:500 18px/1.65 "Gothic A1",sans-serif;padding:16px 18px;resize:vertical;white-space:pre-wrap}#wout mark{background:#ffc2d9;color:inherit;border-radius:4px;box-shadow:0 2px 0 #ff4b2b}
-.wtop .acts button:not(.cp){background:#14120f1f}
-#wn{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));font-size:15px;line-height:1.5}#wn li{border-top:2px solid #14120f;padding-top:8px}#wn b{font-size:17px}
-.wb{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.wb input{flex:1 1 240px;height:50px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:inherit;font-size:17px;padding:0 14px}
-.seg2{display:flex;background:var(--soft);border-radius:99px;padding:3px}.seg2 button{border-radius:99px;background:none;font-weight:700;padding:0 18px}.seg2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#wl section{padding-top:30px}.wg{display:grid;gap:26px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:14px}
-#wl article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--ink);padding-top:12px}#wl h3{margin:0;font-size:15px;color:var(--mute)}#wl s{color:var(--mute);text-decoration-color:#ff4b2b;text-decoration-thickness:2px}#wl .gd{font-size:20px;font-weight:700;line-height:1.4}#wl .wy{font-size:15px;line-height:1.5}#wl .ab{margin-top:6px}
-.gtop{background:#1f3bff;color:#fff;padding-block:clamp(28px,5vw,60px)}.gtop .in{display:grid;gap:22px clamp(24px,5vw,64px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),auto));justify-content:start}
-#gp{position:relative;width:clamp(170px,44vw,240px)}#gp svg{width:100%;display:block;transform:rotate(-90deg);fill:none;stroke-width:13}#gp circle{stroke:#ffffff38}#gp .v{stroke:#ffd84d;stroke-linecap:round;stroke-dasharray:calc(var(--p,0)*1px) 1px;transition:stroke-dasharray .4s}#gp.zero .v{opacity:0}#gnum{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,7vw,40px);font-weight:900}
-.gtop .acts button{background:#ffffff2b!important;color:#fff}.gtop .acts #gask{background:#ffd84d!important;color:#14120f}.gtop .acts .pk[aria-pressed=true]{background:#fff!important;color:#14120f}
-#gl{padding-block:clamp(20px,4vw,44px)}#gl h3{display:flex;justify-content:space-between;font-size:24px;font-weight:900;margin:26px 0 10px}#gl h3 span{font-size:17px;font-variant-numeric:tabular-nums}
-#gl section>div{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}#gl label{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;font-size:15px;line-height:1.5}#gl b{display:block;font-size:17.5px}#gl i{display:inline-block;vertical-align:2px;line-height:1.3;font-style:normal;font-size:13px;background:#ff4b2b;color:#14120f;border-radius:6px;padding:2px 7px;margin-left:8px}#gl input{width:26px;height:26px;margin:2px 0 0;accent-color:#1f3bff}#gl label:has(:checked) span{opacity:.55}
-.gtag{background:var(--soft);padding-block:clamp(36px,6vw,72px)}.gg{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}.gf{display:grid;gap:12px;align-content:start}.gf label{display:grid;gap:4px;font-weight:700;font-size:15px}.gf>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gf input,.gf textarea{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;font-size:16px;font-weight:500;padding:8px 12px;font-family:inherit}.gf textarea{height:90px;resize:vertical}.gf input[type=color]{padding:3px}
-.gtab{display:flex;gap:10px;align-items:center;width:min(100%,260px);background:var(--bg);border-radius:12px 12px 0 0;padding:10px 14px;margin-top:8px;font-size:14px;white-space:nowrap;overflow:hidden}.gtab span{overflow:hidden;text-overflow:ellipsis}.gcard{margin-top:16px;max-width:380px;background:#fff;color:#14120f;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px #0002}#gpi{aspect-ratio:1200/630;display:grid;place-items:center;font-size:30px;font-weight:900;text-align:center;padding:16px;line-height:1.25}.gcard>div+div{padding:14px 18px 16px;display:grid;gap:3px;line-height:1.45}.gcard span{font-size:15px}.gcard small{color:#625c52;font-size:14px}#gwn{margin-top:12px;font-weight:700;color:light-dark(#a3160b,#ff9d94)}
-.gtag pre{background:var(--bg)}
-</style>
-<main id="v-words" hidden></main>
-<main id="v-launch" hidden></main>
 <main id="v-fonts" hidden>
 <style>
 #fstage .in{width:100%}#fh{margin:0;max-width:15em;text-wrap:balance}#fp{margin-top:18px;max-width:34em}
 #fbtn{display:inline-grid;place-items:center;min-height:48px;padding:0 24px;border-radius:99px;margin-top:24px}
 #fstage{align-content:center;grid-template-rows:auto auto;gap:28px;padding-block:clamp(28px,6vw,64px) 18px}
-.ctl textarea{border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-weight:500;font-size:17px;line-height:1.5;padding:10px 14px;width:100%;height:96px;resize:vertical}
+.ctl textarea{border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-weight:500;font-size:16px;line-height:1.5;padding:10px 14px;width:100%;height:96px;resize:vertical}
 .rng{height:44px;width:100%;accent-color:#ff4b2b;margin:0}
-#fsl{display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}#fsl label{font-weight:700;font-size:15px}
+#fsl{display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}#fsl label{font-weight:700;font-size:14px}
 #finfo{margin:18px 0 0;display:grid;gap:14px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-#finfo>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}#finfo dt{font-weight:700;color:var(--mute)}#finfo dd{margin:0;font-size:15px;line-height:1.5}#finfo b{display:block;font-size:17px}
+#finfo>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}#finfo dt{font-weight:700;color:var(--mute)}#finfo dd{margin:0;font-size:14px;line-height:1.5}#finfo b{display:block;font-size:16px}
 #finfo em{display:block;font-style:normal;font-weight:700;background:#ffd84d;color:#14120f;border-radius:8px;padding:6px 10px;margin-top:6px}
 </style>
+<div class="pd"><div class="hl"><h1>한글 글꼴</h1></div></div>
 <div id="fstage" class="stage"><div class="in"><h2 id="fh"></h2><p id="fp"></p><span id="fbtn">자세히 보기</span></div>
 <div class="in row"><div><b id="fnm"></b><span id="fuse"></span></div></div></div>
 <section class="in" style="padding-block:20px 48px"><div class="ctl" style="align-items:start"><label for="ftt">제목<input id="ftt" maxlength="50" autocomplete="off"></label><label for="fbt">본문<textarea id="fbt" maxlength="300"></textarea></label></div>
 <div id="fsl"></div><dl id="finfo"></dl>
-<pre><code id="fcode"></code></pre><div class="acts"><button class="cp" data-cp="fcode">코드 복사</button><button id="fsay">프롬프트 복사</button><button id="fpick" class="pk">담기</button><button id="freset">추천값으로</button></div></section>
+<pre><code id="fcode"></code></pre><div class="acts"><button class="cp" data-cp="fcode">코드 복사</button><button id="fsay">프롬프트 복사</button><button id="fpick" class="pk">스크랩</button><button id="freset">추천값으로</button></div></section>
 
 <style>
 #ftiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px}
 #ftiles button{display:grid;grid-template-rows:auto 1fr auto;gap:12px;text-align:left;padding:28px max(24px,5vw) 18px;min-height:290px;border-radius:0}
 @media(min-width:700px){#ftiles button{padding-inline:28px}}
-#ftiles .ft{text-wrap:balance}#ftiles .fb2{max-width:30em}#ftiles .fn{font-size:14px;line-height:1.5}#ftiles .fn b{display:block;font-size:17px}
+#ftiles .ft{text-wrap:balance}#ftiles .fb2{max-width:30em}#ftiles .fn{font-size:15px;line-height:1.5}#ftiles .fn b{display:block;font-size:17px}
 #ftiles button:focus-visible{outline-color:currentColor;outline-offset:-5px}
 </style>
-<section><div class="in"><h2>열두 가지를 내 문장으로 비교</h2><p style="margin-top:8px">위에 제목과 본문을 적으면 아래가 모두 그 문장으로 바뀝니다. 누르면 크게 봅니다.</p></div><div id="ftiles"></div></section>
+<section><div id="ftiles"></div></section>
 
 <style>
 .rl{padding-block:clamp(36px,6vw,72px)}
 .rl .g{display:grid;gap:36px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:24px}
-.rl h3{font-size:20px;margin:0 0 4px;line-height:1.35}
+.rl h3{font-size:19px;margin:0 0 4px;line-height:1.35}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.ba div{background:var(--soft);border-radius:12px;padding:14px;font-size:17px;line-height:1.6;overflow:hidden}.ba div+div{background:#a9dcff;color:#14120f}
-.pb{display:inline-block;background:#ff4b2b;color:#14120f;font-weight:700;font-size:15px;border-radius:99px;padding:4px 12px;margin-bottom:4px}.pb.q{background:none;color:inherit;box-shadow:inset 0 0 0 2px #8888}.dt{display:inline-block;width:14px;height:14px;border-radius:50%}
+.ba div{background:var(--soft);border-radius:12px;padding:14px;font-size:16px;line-height:1.6;overflow:hidden}.ba div+div{background:#a9dcff;color:#14120f}
+.pb{display:inline-block;background:#ff4b2b;color:#14120f;font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px;margin-bottom:4px}.pb.q{background:none;color:inherit;box-shadow:inset 0 0 0 2px #8888}.dt{display:inline-block;width:14px;height:14px;border-radius:50%}
 .ba small{display:block;font:700 14px/1.4 "Gothic A1",sans-serif;margin-bottom:8px;opacity:.75;letter-spacing:0}
 </style>
 <section class="rl"><div class="in"><h2>한글 화면에서 먼저 챙길 네 가지</h2><div class="g">
 <div><h3>단어 중간에서 줄을 바꾸지 않기</h3><p>word-break: keep-all 한 줄이면 됩니다.</p><div class="ba"><div style="word-break:break-all"><small>없을 때</small>도서관에서 자원봉사자를 모집합니다</div><div><small>있을 때</small>도서관에서 자원봉사자를 모집합니다</div></div></div>
 <div><h3>본문 행간은 1.6~1.8</h3><p>한글은 글자가 네모꼴이라 영문보다 줄 사이가 넓어야 편합니다.</p><div class="ba"><div style="line-height:1.2"><small>1.2</small>줄이 붙으면 다음 줄의 시작을 찾기 어렵습니다.</div><div style="line-height:1.75"><small>1.75</small>줄이 떨어지면 다음 줄로 눈이 쉽게 갑니다.</div></div></div>
-<div><h3>없는 굵기를 억지로 쓰지 않기</h3><p>굵기가 하나뿐인 글꼴을 굵게 하면 브라우저가 획을 번지게 만듭니다.</p><div class="ba"><div style="font-family:'Gowun Dodum',sans-serif;font-weight:700;font-size:24px;line-height:1.35"><small>가짜 굵기</small>봄맞이 대청소</div><div style="font-family:'Pretendard Variable',sans-serif;font-weight:700;font-size:24px;line-height:1.35"><small>진짜 굵기</small>봄맞이 대청소</div></div></div>
-<div><h3>이름과 외래어로 시험하기</h3><p>꾸밈 글꼴에는 드문 글자가 빠져 있어 그 글자만 다른 모양이 됩니다. 사람 이름이 나오는 곳에는 11,172자를 모두 지원하는 글꼴을 쓰세요.</p><div class="ba"><div style="font-family:'Song Myung',sans-serif;font-size:26px;line-height:1.35"><small>송명 2,350자</small>똠방각하</div><div style="font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:26px;line-height:1.35"><small>나눔명조 11,172자</small>똠방각하</div></div></div>
-</div><p style="margin-top:32px;color:var(--mute);font-size:15px">여기 있는 글꼴은 모두 SIL 오픈 폰트 라이선스 1.1(OFL)입니다. 웹사이트와 상업적 작업에 무료로 쓸 수 있고, 글꼴 파일만 따로 파는 것은 안 됩니다. 라이선스와 글자 수는 2026년 12월 19일에 글꼴 배포 파일에서 확인했습니다.</p></div></section>
+<div><h3>없는 굵기를 억지로 쓰지 않기</h3><p>굵기가 하나뿐인 글꼴을 굵게 하면 브라우저가 획을 번지게 만듭니다.</p><div class="ba"><div style="font-family:'Gowun Dodum',sans-serif;font-weight:700;font-size:23px;line-height:1.35"><small>가짜 굵기</small>봄맞이 대청소</div><div style="font-family:'Pretendard Variable',sans-serif;font-weight:700;font-size:23px;line-height:1.35"><small>진짜 굵기</small>봄맞이 대청소</div></div></div>
+<div><h3>이름과 외래어로 시험하기</h3><p>꾸밈 글꼴에는 드문 글자가 빠져 있어 그 글자만 다른 모양이 됩니다. 사람 이름이 나오는 곳에는 11,172자를 모두 지원하는 글꼴을 쓰세요.</p><div class="ba"><div style="font-family:'Song Myung',sans-serif;font-size:25px;line-height:1.35"><small>송명 2,350자</small>똠방각하</div><div style="font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:25px;line-height:1.35"><small>나눔명조 11,172자</small>똠방각하</div></div></div>
+</div><p style="margin-top:32px;color:var(--mute);font-size:14px">여기 있는 글꼴은 모두 SIL 오픈 폰트 라이선스 1.1(OFL)입니다. 웹사이트와 상업적 작업에 무료로 쓸 수 있고, 글꼴 파일만 따로 파는 것은 안 됩니다. 라이선스와 글자 수는 2026년 12월 19일에 글꼴 배포 파일에서 확인했습니다.</p></div></section>
 </main>
 
 <main id="v-colors" hidden>
 <style>
 #cstage{background:var(--p-bg);color:var(--p-ink);padding-block:14px 18px;transition:background .25s}
 #cstage .in{width:100%}
-#cn{display:flex;align-items:center;gap:18px;font-weight:700;font-size:15px;padding-bottom:14px;border-bottom:1px solid var(--p-line)}#cn span:first-child{flex:1;font-size:17px}#cn span+span{color:var(--p-mute)}
+#cn{display:flex;align-items:center;gap:18px;font-weight:700;font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--p-line)}#cn span:first-child{flex:1;font-size:16px}#cn span+span{color:var(--p-mute)}
 #cm{display:grid;gap:28px 48px;align-items:center;padding-block:clamp(26px,5vw,56px)}
 @media(min-width:800px){#cm{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
 #ch{margin:0;text-wrap:balance}#cp{margin-top:16px;color:var(--p-mute)}
 #cm .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}#cm .bt span{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700}
 #cm .bt span:first-child{background:var(--p-accent);color:var(--p-on)}#cm .bt span+span{border:2px solid var(--p-line)}
 #cc{background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;padding:18px 20px}
-#cc h3{margin:0;font-size:18px}#cc div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--p-line)}#cc h3+div{margin-top:12px}#cc small{font-size:15px;color:var(--p-mute)}#cc a{color:var(--p-accent);font-weight:700;text-underline-offset:4px}
+#cc h3{margin:0;font-size:17px}#cc div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--p-line)}#cc h3+div{margin-top:12px}#cc small{font-size:14px;color:var(--p-mute)}#cc a{color:var(--p-accent);font-weight:700;text-underline-offset:4px}
 #cmode{display:flex;gap:4px;background:color-mix(in srgb,var(--p-ink) 12%,transparent);border-radius:99px;padding:4px}#cmode button{background:none;border-radius:99px;padding:0 16px;font-weight:700}#cmode [aria-pressed=true]{background:var(--p-ink);color:var(--p-bg)}
-#cbw{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 16px;font-weight:700}#cbw span{font-weight:500;font-size:15px;line-height:1.5;display:block}
+#cbw{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 16px;font-weight:700}#cbw span{font-weight:500;font-size:14px;line-height:1.5;display:block}
 #v-colors input[type=color]{width:100%;height:44px;padding:0;border:2px solid var(--ink);border-radius:10px;background:none;overflow:hidden}
 #v-colors input::-webkit-color-swatch-wrapper{padding:0}#v-colors input::-webkit-color-swatch{border:0}
-#ctk{display:grid;gap:12px 10px;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));margin-top:18px}#ctk label{display:grid;gap:4px;font-weight:700;font-size:15px}
+#ctk{display:grid;gap:12px 10px;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));margin-top:18px}#ctk label{display:grid;gap:4px;font-weight:700;font-size:14px}
 #cchk{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-#cchk li{display:grid;grid-template-columns:64px auto minmax(0,1fr);gap:12px;align-items:center}#cchk span{height:48px;border-radius:10px;display:grid;place-items:center;font-weight:700;box-shadow:inset 0 0 0 1px #8884}#cchk b{font-size:22px;font-weight:900}#cchk em{font-style:normal;font-size:14px;line-height:1.4}#cchk .no em{background:#ffd84d;color:#14120f;border-radius:8px;padding:4px 8px;font-weight:700}
+#cchk li{display:grid;grid-template-columns:64px auto minmax(0,1fr);gap:12px;align-items:center}#cchk span{height:48px;border-radius:10px;display:grid;place-items:center;font-weight:700;box-shadow:inset 0 0 0 1px #8884}#cchk b{font-size:21px;font-weight:900}#cchk em{font-style:normal;font-size:14px;line-height:1.4}#cchk .no em{background:#ffd84d;color:#14120f;border-radius:8px;padding:4px 8px;font-weight:700}
 </style>
+<div class="pd"><div class="hl"><h1>색 조합</h1></div></div>
 <div id="cstage"><div class="in"><div id="cn" aria-hidden="true"><span>우리 동네</span><span>소개</span><span>소식</span></div>
 <div id="cm"><div><h2 id="ch"></h2><p id="cp"></p><div class="bt"><span>시작하기</span><span>더 보기</span></div></div>
 <div id="cc"><h3>이번 주 소식</h3><div>도서관 저녁 개방<small>월요일</small></div><div>주말 나눔 장터<small>토요일</small></div><div><a>모두 보기</a><small>예시 화면</small></div></div></div>
@@ -393,19 +374,19 @@ el.addEventListener("fx:change",
 <section class="in" style="padding-block:20px 48px">
 <div id="cbw"><input id="cbrand" type="color" value="#0b7a75" aria-label="대표색"><label for="cbrand">대표색 하나로 만들기<span>로고 색을 고르면 나머지 색과 어두운 화면 짝까지 만들어 줍니다.</span></label></div>
 <div id="ctk"></div><ul id="cchk"></ul>
-<pre><code id="ccode"></code></pre><div class="acts"><button class="cp" data-cp="ccode">코드 복사</button><button id="csay">프롬프트 복사</button><button id="cpick" class="pk">담기</button><button id="cfix" hidden>대비 자동으로 맞추기</button><button id="creset">추천값으로</button></div>
-<p style="margin-top:16px;font-size:15px;color:var(--mute)">숫자는 명암비입니다. 본문 크기 글자는 4.5 이상이면 웹 접근성 지침(WCAG) AA 기준을 통과합니다.</p></section>
+<pre><code id="ccode"></code></pre><div class="acts"><button class="cp" data-cp="ccode">코드 복사</button><button id="csay">프롬프트 복사</button><button id="cpick" class="pk">스크랩</button><button id="cfix" hidden>대비 자동으로 맞추기</button><button id="creset">추천값으로</button></div>
+<p style="margin-top:16px;font-size:14px;color:var(--mute)">숫자는 명암비입니다. 본문 크기 글자는 4.5 이상이면 웹 접근성 지침(WCAG) AA 기준을 통과합니다.</p></section>
 
 <style>
 #ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
 #ctiles button{display:grid;grid-template-columns:3fr 2fr;padding:0;border-radius:0;text-align:left;background:none;overflow:hidden}
 .mi{background:var(--p-bg);color:var(--p-ink);display:grid;align-content:space-between;gap:10px;padding:22px 16px;min-height:200px}
-.mi .l1{font-size:22px;font-weight:900;line-height:1.25}.mi .l2{font-size:14.5px;line-height:1.45;color:var(--p-mute)}.mi+.mi .l1{font-size:15px;font-weight:700}
-.mi .l3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:700;font-size:14.5px}.mi i{font-style:normal;background:var(--p-accent);color:var(--p-on);border-radius:99px;padding:7px 13px}.mi u{color:var(--p-accent);text-underline-offset:4px}
+.mi .l1{font-size:22px;font-weight:900;line-height:1.25}.mi .l2{font-size:15px;line-height:1.45;color:var(--p-mute)}.mi+.mi .l1{font-size:15px;font-weight:700}
+.mi .l3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:700;font-size:15px}.mi i{font-style:normal;background:var(--p-accent);color:var(--p-on);border-radius:99px;padding:7px 13px}.mi u{color:var(--p-accent);text-underline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #ctiles button:focus-visible{outline-offset:-5px}
 </style>
-<section><div class="in"><h2>색 조합 열두 가지</h2><p style="margin-top:8px">왼쪽이 밝은 화면, 오른쪽이 어두운 화면입니다. 누르면 위 화면에 입혀 봅니다.</p></div><div id="ctiles"></div></section>
+<section><div id="ctiles"></div></section>
 
 <section class="rl"><div class="in"><h2>색을 쓸 때 먼저 챙길 네 가지</h2><div class="g">
 <div><h3>넓은 색 하나, 받치는 색 하나, 포인트 하나</h3><p>대략 6 : 3 : 1로 나누면 안정되어 보입니다.</p><div style="display:flex;height:84px;border-radius:12px;overflow:hidden;margin-top:12px;font-weight:700"><span style="flex:6;background:#a9dcff;color:#14120f;padding:12px">배경</span><span style="flex:3;background:#14120f;color:#fff;padding:12px">글자와 면</span><span style="flex:1;background:#ff4b2b"></span></div></div>
@@ -415,61 +396,25 @@ el.addEventListener("fx:change",
 </div></div></section>
 </main>
 
-<main id="v-page" hidden>
-<style>
-#v-page{background:#14120f;color:#fff}
-#pg{display:grid;gap:18px 28px;padding-block:18px 28px;max-width:1500px}
-#pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#pbar>span{flex:1 1 180px;font-size:15px}
-#pbar button,#psets button,#stack button{border-radius:99px;background:#ffffff24;font-weight:700;padding:0 16px}
-.seg{display:flex;background:#ffffff24;border-radius:99px;padding:3px}.seg button{background:none!important;min-height:44px}.seg [aria-pressed=true]{background:#fff!important;color:#14120f}
-#pbar button:disabled,#stack button:disabled{opacity:.3;cursor:default}
-#pw{height:min(68vh,760px);overflow:auto;border-radius:12px;background:#2a2721}
-#psets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#stack{list-style:none;margin:10px 0 0;padding:0}#stack li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border-top:1px solid #ffffff2e;padding:6px 0}
-#stack .go{flex:1 1 120px;background:none;border-radius:8px;text-align:left;padding:4px 0;font-weight:500;font-size:14px;line-height:1.35}#stack .go b{display:block;font-size:16px}
-#stack span{display:flex;gap:4px}#stack span button{width:44px;padding:0;font-size:18px}
-#v-page .acts{margin-top:18px}#v-page .acts button:not(.cp){background:#ffffff24}#v-page .acts .pk{background:#fff!important;color:#14120f}#v-page .acts .pk[aria-pressed=true]{background:#ffd84d!important}
-#v-page h3{font-size:18px;margin:0}
-@media(min-width:960px){#pg{grid-template-columns:minmax(0,1fr) 340px}#pbar{grid-column:1/-1}#pw{height:min(78vh,900px)}}
-</style>
-<div id="pg" class="in"><div id="pbar"><span id="puse"></span><div class="seg" role="group" aria-label="화면 너비"><button data-w="0">휴대폰</button><button data-w="1">PC</button></div><div class="seg" role="group" aria-label="화면 밝기"><button data-d="0">밝게</button><button data-d="1">어둡게</button></div><button id="pundo">되돌리기</button></div>
-<div id="pw"><div id="pv"></div></div>
-<div><h3>처음부터 시작하기</h3><div id="psets"></div>
-<h3 style="margin-top:24px">쌓은 순서</h3><p id="pwarn" hidden style="background:#ffd84d;color:#14120f;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px;line-height:1.5">버튼을 눌러도 갈 곳이 없습니다. 아래에서 ‘문의 양식’을 추가하거나, 복사한 뒤 버튼 주소를 넣어 주세요.</p><ol id="stack"></ol>
-<div class="acts"><button class="cp" id="phtml">전체 HTML 복사</button><button id="psay">프롬프트 복사</button><button id="ppick" class="pk">담기</button></div>
-<p style="margin-top:14px;font-size:15px;line-height:1.55;color:#d8d2c6">미리보기의 글자를 누르면 바로 고칠 수 있습니다. 복사한 내용을 index.html로 저장하면 그대로 열립니다. 글꼴과 색은 ‘디자인’ 묶음에서 바꿉니다.</p></div></div>
-
-<style>
-#pal{background:var(--bg);color:var(--ink);padding-block:clamp(32px,5vw,60px)}
-#pal h3{font-size:22px!important;font-weight:900;margin:28px 0 12px!important}
-#pal section>div{display:grid;gap:22px 16px;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
-@media(min-width:700px){#pal section>div{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
-#pal article{display:grid;gap:8px;align-content:start}#pal article p{font-weight:700;line-height:1.35}
-.th{background:var(--soft);height:130px;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
-#pal article button{border-radius:99px;background:var(--soft);font-weight:700;justify-self:start;padding:0 18px}
-</style>
-<div style="background:var(--bg);color:var(--ink)"><div class="in" style="padding-top:clamp(32px,5vw,60px)"><h2>섹션 스무 가지</h2><p style="margin-top:8px">추가를 누르면 위 페이지에 쌓입니다. 사진과 숫자, 후기 자리는 실제 내용으로 바꿔 주세요.</p></div><div id="pal" class="in" style="padding-top:0"></div></div>
-</main>
-
 <main id="v-terms" hidden>
 <style>
 #anat{background:#a9dcff;color:#14120f;padding-block:clamp(24px,4vw,52px)}
 #anat .in{display:grid;gap:22px 48px;align-items:center}
 @media(min-width:860px){#anat .in{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
 #anat p{margin-top:10px}
-#anatomy{background:#fff;border-radius:14px;padding:8px;display:grid;gap:8px;grid-template-columns:repeat(3,1fr);position:relative;font-weight:700;font-size:clamp(13px,1.6vw,16px)}
+#anatomy{background:#fff;border-radius:14px;padding:8px;display:grid;gap:8px;grid-template-columns:repeat(3,1fr);position:relative;font-weight:700;font-size:clamp(12px,calc(1.6vw - 1px),15px)}
 #anatomy button{border-radius:8px;background:#e9e4db;color:#14120f;padding:0 12px;min-height:44px;line-height:1.25}
 #anatomy button:hover{background:#ffd84d}
 #anatomy .x3{grid-column:1/-1}
 #anatomy .nv{display:flex;gap:8px}#anatomy .nv :first-child{flex:1;text-align:left}
 #anatomy .hr{background:#ff4b2b;border-radius:8px;min-height:170px;display:grid;align-content:space-between;justify-items:start;padding:14px}
-#anatomy .hr button{background:none;padding:0;font-size:clamp(26px,4vw,42px);font-weight:900}
+#anatomy .hr button{background:none;padding:0;font-size:clamp(25px,calc(4vw - 1px),41px);font-weight:900}
 #anatomy .hr button+button{background:#14120f;color:#fff;font-size:inherit;font-weight:700;border-radius:99px;padding:0 18px}
 #anatomy .cd{min-height:84px}
 #anatomy .ft{background:#14120f;color:#fff}#anatomy .ft:hover{color:#14120f}
 #anatomy .fb{position:absolute;right:16px;bottom:64px;border-radius:99px;background:#1f3bff;color:#fff;box-shadow:0 4px 14px #0005}#anatomy .fb:hover{color:#14120f}
 </style>
-<section id="anat"><div class="in"><div><h2>디자인 용어 사전</h2><p>웹페이지에서 궁금한 부분을 누르면 뜻과 프롬프트 문장으로 이동합니다. 용어를 여러 개 담으면 프롬프트 하나로 합쳐 줍니다. 그림에서는 주황색이 그 용어가 가리키는 부분입니다.</p></div>
+<section id="anat"><div class="in"><div><h1>디자인 용어 사전</h1><p>용어를 골라 프롬프트 문장을 바로 복사하거나 담습니다.</p></div>
 <div id="anatomy"><div class="x3 nv"><button data-go="내비게이션 바">내비게이션 바</button><button data-go="햄버거 메뉴">햄버거</button></div>
 <div class="x3 hr"><button data-go="히어로">히어로</button><button data-go="CTA 버튼">CTA 버튼</button></div>
 <button data-go="탭">탭</button><button data-go="칩">칩</button><button data-go="드롭다운">드롭다운</button>
@@ -486,7 +431,7 @@ el.addEventListener("fx:change",
 #tchips{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
 #tchips button{flex:none;border-radius:99px;padding:0 16px;background:var(--soft);font-weight:700}
 #tchips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#tq,#tw,#ftt{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:17px;width:100%}
+#tq,#tw,#ftt{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:16px;width:100%}
 </style>
 <section class="in" style="padding-block:clamp(32px,5vw,60px)"><h2>막연한 말은 이렇게 바꿔 보세요</h2><div id="swap"></div></section>
 <div class="in" style="padding-bottom:6px"><label for="tq" style="display:grid;gap:6px;font-weight:700">용어 찾기<input id="tq" type="search" placeholder="예: 접히는 목록은 ‘접기’, 떠 있는 창은 ‘팝업’" autocomplete="off"></label></div>
@@ -502,8 +447,8 @@ article.hit{outline:3px solid #ff4b2b;outline-offset:8px}
 .d i{display:flex;align-items:center;justify-content:center;border-radius:1.2cqw;font-weight:700;font-size:5.4cqw;white-space:nowrap}
 .d .g{background:#d5cfc4}.d .m{background:#a79f92}.d .k{background:#14120f;color:#fff}.d .w{background:#fff}.d .a{background:#ff4b2b}
 .d u{text-decoration-color:#ff4b2b;text-decoration-thickness:.8cqw;text-underline-offset:1.4cqw}
-.nm h3{margin:0;font-size:19px;font-weight:900;line-height:1.3}.nm span{font-size:14px;color:var(--mute)}.nm p{margin-top:4px;font-size:15.500px;line-height:1.5}
-.say{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15.500px;line-height:1.55}
+.nm h3{margin:0;font-size:19px;font-weight:900;line-height:1.3}.nm span{font-size:15px;color:var(--mute)}.nm p{margin-top:4px;font-size:15px;line-height:1.5}
+.say{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.55}
 .ab{display:flex;gap:8px;align-self:end}.ab [data-cart]{background:var(--ink);color:var(--bg)}.ab [aria-pressed=true]{background:#ffd84d;color:#14120f}
 @media(max-width:599px){article{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.say,.ab{grid-column:1/-1}.tg{gap:34px}}
 @media(prefers-reduced-motion:no-preference){
@@ -543,7 +488,6 @@ article.hit{outline:3px solid #ff4b2b;outline-offset:8px}
 <script src="terms.js"></script>
 <script src="fonts.js"></script>
 <script src="colors.js"></script>
-<script src="sections.js"></script>
 <script src="textfx-loading.js"></script>
 <script src="loading.js"></script>
 <script src="textfx-carousel.js"></script>
@@ -559,8 +503,7 @@ article.hit{outline:3px solid #ff4b2b;outline-offset:8px}
 <script src="popups.js"></script>
 <script src="charts.js"></script>
 <script src="states.js"></script>
-<script src="words.js"></script>
-<script src="launch.js"></script>
+<script src="start.js"></script>
 <script src="names.js"></script>
 <script src="specs.js"></script>
 <script src="app.js"></script>
@@ -588,13 +531,38 @@ const FX=[
 ["glitch","글리치","오류, 게임","신호 이상",T,K,W],
 ["pulse","숨쉬기","녹음 중, 대기","듣고 있어요",S,K,K],
 ["flip","뒤집기","점수, 안내판","다음 차례",B,Y,Y,1],
-["jelly","젤리","버튼, 칭찬","참 잘했어요",Y,K,T,1]];
+["jelly","젤리","버튼, 칭찬","참 잘했어요",Y,K,T,1],
+["blur","흐림에서 또렷이","첫 화면 제목","천천히 선명하게",W,K,T,1],
+["stretch","늘었다 줄었다","놀이, 음료","말랑말랑",Y,K,K],
+["outline","테두리 채우기","포스터 제목","빈칸 채우기",K,W,W],
+["odometer","계기판 굴리기","점수, 통계, 연도","2026년",W,K,T,1],
+["gooey","녹아 바뀌기","브랜드 문구","생각|실행",W,K,K,1],
+["pop","뽕 나타나기","알림, 축하","좋아요",P,K,K],
+["fold","펼쳐지기","안내판, 소개","펼쳐 보기",B,W,W,1],
+["tracking","자간 모이기","고급 브랜드 제목","여백의 미",T,W,W],
+["squiggle","물결 밑줄","강조 낱말","여기 주목",W,K,T],
+["reveal","가림막 걷기","섹션 제목","새 소식",W,K,T],
+["shuffle","자리 찾기","퀴즈, 게임","순서를 맞춰요",S,K,T,1],
+["boil","손그림 떨림","어린이, 낙서풍","꿈틀꿈틀",Y,K,K,1],
+["fall","와르르","오류, 장난","무너진다",K,W,Y,1],
+["converge","모여들기","행사 첫 화면","모두 모여",B,W,Y,1],
+["particles","점이 모이기","과학, 기술 소개","미래 연구",K,W,W,1],
+["swing","매달려 흔들","공방, 축제 간판","흔들 간판",P,K,T,1],
+["weight","굵기 물결","글꼴 소개","굵기가 흐른다",W,K,T,1],
+["skew","비스듬히 달려오기","운동, 속보","빠른 소식",T,W,W],
+["pixelate","모자이크 풀기","게임, 공개 예고","정체 공개",K,Y,Y,1],
+["retype","지우고 다시 쓰기","문구 고치기, 소개","초안|완성본",W,K,T,1],
+["hop","한 자씩 폴짝","어린이, 게임","폴짝폴짝",Y,K,T,1],
+["split","반 갈라지기","전시, 실험적인 제목","두 갈래",K,W,W,1],
+["echo","잔상","음악, 공연","메아리",W,K,T,1],
+["ring","빙글 고리","행사, 배지","봄·전시·안내·",W,K,T,1],
+["splitflap","넘기는 안내판","시간표, 순서 안내","출발 안내",S,K,K,1]];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const ONCE=["stream","count","type","rise","drop","scramble","flip","marker","underline"];
+const ONCE=["stream","count","type","rise","drop","scramble","flip","marker","underline","blur","odometer","pop","fold","tracking","reveal","shuffle","converge","particles","skew","pixelate","retype","splitflap"];
 let cur=FX[0],own=false;
 $("chips").innerHTML=FX.map(f=>`<button data-k="${f[0]}" aria-pressed="false">${f[1]}</button>`).join("");
 const ORD=[FX[1],FX[2],FX[3],FX[0],...FX.slice(4)];
-const TIP={swap:"낱말 사이에 | 를 넣으면 차례로 바뀝니다",count:"글자 안의 첫 숫자가 올라갑니다"};
+const TIP={swap:"낱말 사이에 | 를 넣으면 차례로 바뀝니다",gooey:"낱말 사이에 | 를 넣으면 차례로 바뀝니다",retype:"처음 쓸 말과 고쳐 쓸 말을 | 로 나눕니다",count:"글자 안의 첫 숫자가 올라갑니다"};
 $("all").innerHTML=ORD.map(f=>`<button data-k="${f[0]}"${f[0]==="stream"?' class="wide"':""} style="--b:${f[4]};--c:${f[5]};--fx-accent:${f[6]}"><span class="t"><span data-fx="${f[0]}" data-fx-loop="1.6">${f[3]}</span></span><span class="n"><b>${f[1]}</b>${f[2]}</span></button>`).join("");
 TextFX.scan($("all"));
 function code(){

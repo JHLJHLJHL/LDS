@@ -1,11 +1,10 @@
 /* 도구함: 효과 목록, 상세, 찾기, 프롬프트 만들기 */
 const GROUPS = [
-  { n: "디자인", m: [["fonts", "한글 글꼴"], ["colors", "색 조합"], ["terms", "디자인 용어"]] },
-  { n: "페이지 조립", m: [["page", "페이지 구성"], ["buttons", "버튼·입력칸"], ["popups", "팝업·메뉴"], ["carousel", "캐러셀"], ["charts", "움직이는 그래프"], ["states", "상태 화면"]] },
   { n: "움직임", m: [["text", "글자 효과"], ["cursor", "마우스 효과"], ["scroll", "스크롤 효과"], ["backdrop", "배경 효과"], ["cards", "카드 효과"], ["party", "축하·알림"], ["icons", "로딩 아이콘"], ["loading", "로딩 화면"]] },
-  { n: "문구와 점검", m: [["words", "UI 문구"], ["launch", "공개 전 점검"]] }];
+  { n: "구성 요소", m: [["buttons", "버튼·입력칸"], ["popups", "팝업·메뉴"], ["carousel", "캐러셀"], ["charts", "움직이는 그래프"], ["states", "상태 화면"], ["start", "시작과 로그인"]] },
+  { n: "디자인", m: [["fonts", "한글 글꼴"], ["colors", "색 조합"], ["terms", "디자인 용어"]] }];
 const MENU = Object.fromEntries(GROUPS.flatMap(g => g.m.map(x => [x[0], { n: x[1], g: g.n }])));
-const FXM = ["text", "cursor", "buttons", "cards", "popups", "charts", "party", "scroll", "loading", "carousel", "backdrop", "icons", "states"];
+const FXM = ["text", "cursor", "buttons", "cards", "popups", "charts", "party", "scroll", "loading", "carousel", "backdrop", "icons", "states", "start"];
 
 const App = (() => {
   const $ = i => document.getElementById(i), esc = Catalog.esc, calm = matchMedia("(prefers-reduced-motion:reduce)");
@@ -47,19 +46,18 @@ const App = (() => {
   const MIX = [], get = k => ALL.find(x => x.key === k);
 
   /* ── 프롬프트 ── */
-  const set = Object.assign({ who: "claude", stack: "auto", code: false }, Cart.store("ask") || {});
+  const set = Object.assign({ stack: "auto", code: false }, Cart.store("ask") || {});
   const keep = () => Cart.store("ask", set);
   function rules(x) {
     const c = CARE[x.m];
     return { care: [...c[0], "움직임 줄이기(prefers-reduced-motion)를 켠 사람에게는 움직임 없이 끝 상태만 보여 준다"], check: [...c[1], "390px 휴대폰 너비에서 옆으로 밀리지 않는다", "콘솔에 오류가 없다"] };
   }
-  function prompt(x, who = set.who, o = {}) {
-    const { care, check } = rules(x), li = (a, b = "- ") => a.map(t => b + t).join("\n"), cx = who === "codex";
+  function prompt(x, o = {}) {
+    const { care, check } = rules(x), li = (a, b = "- ") => a.map(t => b + t).join("\n");
     const aim = [x.p, `넣을 곳: ${o.place || `내가 말하는 자리. 말하지 않았다면 어울리는 자리(${x.u})를 찾아 먼저 물어본다`}`]; if (o.word) aim.push(`들어갈 글: “${o.word}”`);
     const fit = [STACK[set.stack], o.cols ? `색: ${VARS.map(([k, n]) => `${n} ${o.cols[k]}`).join(", ")}` : "색, 글꼴, 모서리 둥글기는 프로젝트에서 이미 쓰는 값을 따른다", "시간, 거리, 색은 나중에 바꾸기 쉽게 CSS 변수로 한곳에 모은다", "새 라이브러리는 꼭 필요할 때만 쓰고, 쓰기 전에 먼저 물어본다"];
     const code = set.code ? codeOf(x, o.cols || LIGHT) : "";
-    if (cx) return `# ‘${x.n}(${x.en})’ 효과 넣기\n\n## 할 일\n${li(aim)}\n\n## 움직임\n${li(x.how)}\n\n## 만드는 방법\n- AGENTS.md가 있으면 그 규칙을 먼저 따른다\n${li(fit)}\n- 이 효과에 필요한 파일만 고치고, 상관없는 코드는 그대로 둔다\n\n## 지킬 것\n${li(care)}\n\n## 완료 조건\n${li(check, "- [ ] ")}\n- [ ] 빌드와 기존 검사를 실행해 통과한다\n\n끝나면 바꾼 파일과 시간·거리를 조절하는 곳을 짧게 알려 준다.${code ? `\n\n## 참고 코드\n이 코드의 움직임을 기준으로 하되 프로젝트 방식에 맞게 고쳐 쓴다.\n\n\`\`\`html\n${code}\n\`\`\`` : ""}`;
-    return `내 프로젝트에 ‘${x.n}(${x.en})’ 효과를 넣어 줘.\n\n<목표>\n${aim.join("\n")}\n</목표>\n\n<움직임>\n${li(x.how)}\n</움직임>\n\n<만드는_방법>\n${li(fit)}\n</만드는_방법>\n\n<지킬_것>\n${li(care)}\n</지킬_것>\n\n<마치기_전에_확인>\n${li(check)}\n</마치기_전에_확인>${code ? `\n\n<참고_코드>\n이 코드의 움직임을 기준으로 하되 프로젝트 방식에 맞게 고쳐 써 줘.\n${code}\n</참고_코드>` : ""}\n\n다 만들면 고친 파일과, 시간과 거리를 조절하려면 어디를 바꾸면 되는지 짧게 알려 줘.`;
+    return `# ‘${x.n}(${x.en})’ 효과 넣기\n\n## 할 일\n${li(aim)}\n\n## 움직임\n${li(x.how)}\n\n## 만드는 방법\n- AGENTS.md나 CLAUDE.md가 있으면 그 규칙을 먼저 따른다\n${li(fit)}\n- 이 효과에 필요한 파일만 고치고, 상관없는 코드는 그대로 둔다\n\n## 지킬 것\n${li(care)}\n\n## 완료 조건\n${li(check, "- [ ] ")}\n- [ ] 빌드와 기존 검사를 실행해 통과한다\n\n끝나면 바꾼 파일과 시간·거리를 조절하는 곳을 짧게 알려 준다.${code ? `\n\n## 참고 코드\n이 코드의 움직임을 기준으로 하되 프로젝트 방식에 맞게 고쳐 쓴다.\n\n\`\`\`html\n${code}\n\`\`\`` : ""}`;
   }
   function codeOf(x, pal) {
     if (Catalog.views[x.m]) return Catalog.code(x.m, x.id, pal);
@@ -85,13 +83,13 @@ const App = (() => {
     else { const n = x.id === "panels" ? 4 : 6; e.innerHTML = `<div data-fx-carousel="${x.id}" data-fx-auto="${["ring", "wheel", "marquee"].includes(x.id) ? 2.6 : 2}"${big ? "" : ' data-fx-controls="none"'} aria-label="${x.n}" style="--fx-round:10px">${Array.from({ length: n }, (_, i) => `<div>${CarouselPic(i)}</div>`).join("")}</div>`; FXCarousel.scan(e); }
   }
   function unmount(box) { box.querySelector(":scope>.hs")?.remove(); }
-  /* 밝은 바탕에서 더 잘 보이는 것 */
-  const light = new Set(["buttons/neo", "buttons/shake", "buttons/pass", "party/undo", "party/check", "party/pill", "text/marker", ...["flow", "blob", "mesh", "stripe", "ray", "wave", "paper", "shape"].map(k => "backdrop/" + k), ...Object.keys(HOW.states).map(k => "states/" + k)]);
+  /* 처음에는 모두 어두운 바탕이고, 해 모양 단추를 누른 카드만 밝게 봅니다 */
+  const light = new Set();
   const io = new IntersectionObserver(l => l.forEach(({ target: t, isIntersecting: on }) => {
     if (on && !t.live) { t.live = true; mount(t, get(t.dataset.k), light.has(t.dataset.k) ? LIGHT : DARK); }
     else if (!on && t.live) { t.live = false; unmount(t); }
   }), { rootMargin: "120px" });
-  const card = x => `<li class="card"><div class="pv" data-k="${x.key}"><button class="sun" aria-label="${x.n} 밝은 바탕으로 보기" aria-pressed="${light.has(x.key)}">${SUN}</button></div><div class="ct"><a href="#${x.key}">${x.n}<small lang="en">${x.en}</small></a><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 담기" aria-pressed="false">${MARK}</button></div><div class="cb"><button data-copy="claude" aria-label="${x.n} Claude용 프롬프트 복사">${COPY}<span>Claude</span></button><button data-copy="codex" aria-label="${x.n} Codex용 프롬프트 복사">${COPY}<span>Codex</span></button></div></li>`;
+  const card = x => `<li class="card"><div class="pv" data-k="${x.key}"><button class="sun" aria-label="${x.n} 밝은 바탕으로 보기" aria-pressed="${light.has(x.key)}">${SUN}</button></div><div class="ct"><a href="#${x.key}"><span lang="en">${x.en}</span><small>${x.n}</small></a><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 스크랩" aria-pressed="false">${MARK}</button></div><div class="cb"><a href="#${x.key}" aria-label="${x.n} 상세보기">상세보기</a><button data-copy aria-label="Copy prompt: ${x.n}">${COPY}<span>Copy prompt</span></button></div></li>`;
   function cards(ul, list) { ul.querySelectorAll(".pv").forEach(p => io.unobserve(p)); ul.innerHTML = list.map(card).join(""); ul.querySelectorAll(".pv").forEach(p => io.observe(p)); Cart.refresh(); }
 
   /* ── 목록 ── */
@@ -105,7 +103,7 @@ const App = (() => {
     at = m; fam = "";
     if (m === "all") return head("전체 효과", ALL.length, `<button aria-pressed="true">전체</button>` + FXM.map(k => `<a href="#${k}">${MENU[k].n}</a>`).join(""), MIX);
     const l = ALL.filter(x => x.m === m), fs = [...new Set(l.map(x => x.f))];
-    head(MENU[m].n, l.length, fs.length > 1 ? ["전체", ...fs].map((f, i) => `<button data-f="${i ? f : ""}" aria-pressed="${!i}">${f}</button>`).join("") : "", l, LIB[m] ? m : "");
+    head(MENU[m].n, l.length, fs.length > 1 ? ["전체", ...fs].map((f, i) => `<button data-f="${i ? f : ""}" aria-pressed="${!i}">${f}</button>`).join("") : "", l, "");
   }
 
   /* ── 상세 ── */
@@ -113,14 +111,14 @@ const App = (() => {
     const same = ALL.filter(y => y.m === x.m && y.f === x.f && y !== x).concat(ALL.filter(y => y.m === x.m && y.f !== x.f)).slice(0, 4), words = x.m === "text" || x.m === "icons";
     const o = { place: "", word: "", cols: null }; let lt = light.has(x.key), pal = lt ? LIGHT : DARK;
     const row = ALL.filter(y => y.m === x.m), i = row.indexOf(x), go = d => row[(i + d + row.length) % row.length];
-    $("v-item").innerHTML = `<div class="pd"><div class="it"><a class="rb" href="#${x.m}" aria-label="${MENU[x.m].n} 갤러리로 돌아가기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1>${x.n}</h1><span lang="en">${x.en}</span></div><span class="no">${i + 1} / ${row.length}</span></div>
-<div class="stg big"><div class="pv"><button class="sun" aria-label="밝은 바탕으로 보기" aria-pressed="${lt}">${SUN}</button><a class="rb pn1" href="#${go(-1).key}" aria-label="이전 효과: ${go(-1).n}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="rb pn2" href="#${go(1).key}" aria-label="다음 효과: ${go(1).n}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div><div class="cb"><button class="go" data-who2="claude">Claude용 복사</button><button data-who2="codex">Codex용 복사</button><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 담기" aria-pressed="false">${MARK}</button></div></div>
+    $("v-item").innerHTML = `<div class="pd"><div class="it"><a class="rb" href="#${x.m}" aria-label="${MENU[x.m].n} 갤러리로 돌아가기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1 lang="en">${x.en}</h1><span>${x.n}</span></div><span class="no">${i + 1} / ${row.length}</span></div>
+<div class="stg big"><div class="pv"><button class="sun" aria-label="밝은 바탕으로 보기" aria-pressed="${lt}">${SUN}</button><a class="rb pn1" href="#${go(-1).key}" aria-label="이전 효과: ${go(-1).n}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="rb pn2" href="#${go(1).key}" aria-label="다음 효과: ${go(1).n}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div><div class="cb"><button class="go" data-go>Copy prompt</button><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 스크랩" aria-pressed="false">${MARK}</button></div></div>
 <div class="pr"><div><h2>프롬프트 맞추기</h2><div class="op"><label>넣을 곳<input type="text" id="ipl" placeholder="예: 첫 화면의 신청하기 단추" maxlength="80"></label>${words ? `<label>들어갈 글<input type="text" id="iwd" placeholder="${esc(x.s || "답을 준비하는 중")}" maxlength="60"></label>` : ""}<label>내 프로젝트<select id="ist">${stacks()}</select></label></div>
 <div class="cols">${VARS.map(([k, n]) => `<label>${n}<input type="color" data-v="${k}" value="${pal[k]}"></label>`).join("")}</div><label class="ck"><input type="checkbox" id="icd"${set.code ? " checked" : ""}>참고 코드도 함께 넣기</label></div>
-<div><div class="who" role="group" aria-label="어디에 붙여 넣나요"><button data-w="claude">Claude용</button><button data-w="codex">Codex용</button></div><pre class="ptx" id="ipt" tabindex="0"></pre><button class="wide" id="icp">프롬프트 복사</button></div></div>
+<div><pre class="ptx" id="ipt" tabindex="0"></pre><button class="wide" id="icp">Copy prompt</button></div></div>
 <section class="sec"><h2>${MENU[x.m].n} 더 보기</h2><ul class="grid" id="isame"></ul></section></div>`;
     const v = $("v-item"), box = v.querySelector(".stg .pv"), q = s => v.querySelector(s);
-    const text = () => { $("ipt").textContent = prompt(x, set.who, o); v.querySelectorAll(".who button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === set.who)); };
+    const text = () => { $("ipt").textContent = prompt(x, o); };
     const show = () => mount(box, x, pal, true, o.word);
     show(); text(); cards($("isame"), same);
     $("ipl").oninput = e => { o.place = e.target.value.trim(); text(); };
@@ -128,9 +126,8 @@ const App = (() => {
     $("ist").onchange = e => { set.stack = e.target.value; keep(); text(); };
     $("icd").onchange = e => { set.code = e.target.checked; keep(); text(); };
     q(".cols").oninput = e => { pal = { ...pal, [e.target.dataset.v]: e.target.value }; o.cols = pal; text(); show(); };
-    q(".who").onclick = e => { const b = e.target.closest("button"); if (b) { set.who = b.dataset.w; keep(); text(); } };
-    $("icp").onclick = e => Cart.copy(e.currentTarget, prompt(x, set.who, o));
-    v.querySelectorAll("[data-who2]").forEach(b => { b.onclick = () => Cart.copy(b, prompt(x, b.dataset.who2, o)); });
+    $("icp").onclick = e => Cart.copy(e.currentTarget, prompt(x, o));
+    v.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => Cart.copy(b, prompt(x, o)); });
     box.querySelector(".sun").onclick = e => { lt = !lt; pal = lt ? LIGHT : DARK; e.currentTarget.setAttribute("aria-pressed", lt); if (o.cols) { o.cols = null; } v.querySelectorAll(".cols input").forEach(i => { i.value = pal[i.dataset.v]; }); text(); show(); };
   }
 
@@ -154,11 +151,12 @@ const App = (() => {
   }
 
   /* ── 주소에 맞는 화면 ── */
-  const OLD = ["fonts", "colors", "terms", "page", "words", "launch"];
+  const OLD = ["fonts", "colors", "terms"];
   let y0 = {}, was = "";
   function view(first) {
     let h = location.hash.slice(1), lab = "", x;
-    if (h.startsWith("lab/") && LIB[h.slice(4)]) lab = h.slice(4); else if (h.includes("/")) x = get(h);
+    if (h.startsWith("lab/")) h = h.slice(4);
+    if (h.includes("/")) x = get(h);
     if (!lab && !x && h !== "saved" && h !== "find" && !MENU[h]) h = "all";
     if (h === "find" && !$("aq").value.trim()) h = "all";
     if (h !== "find" && !x) $("aq").value = "";
@@ -167,12 +165,12 @@ const App = (() => {
     $("labbar").hidden = !lab; if (lab) $("labback").href = "#" + lab;
     if (show !== "item") { const b = document.querySelector(".stg .pv"); if (b) $("v-item").textContent = ""; }
     if (x) detail(x); else if (h === "find") results(); else if (show === "list" && at !== h) list(h); else if (h === "saved") saved();
-    if (["fonts", "colors", "page"].includes(h)) loadPairFonts();
-    ({ colors: () => drawColors(), page: () => drawPage(), words: () => drawWords(), launch: () => drawLaunch() })[h]?.();
+    if (["fonts", "colors"].includes(h)) loadPairFonts();
+    ({ colors: () => drawColors(), })[h]?.();
     if (lab === "loading") drawLoading(); if (lab === "carousel") drawCarousel();
     const on = x ? x.m : lab || h;
     document.querySelectorAll("#side a").forEach(a => { a.hash === "#" + on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
-    document.title = (x ? x.n + " | " : MENU[on] ? MENU[on].n + " | " : "") + "바이브코딩 디자인 도구함";
+    document.title = (x ? x.n + " | " : MENU[on] ? MENU[on].n + " | " : "") + "LJH's Design Stuff";
     side(false);
     if (!first) scrollTo(0, show === "list" && h !== "find" ? y0[h] || 0 : 0);
     was = h; const f = next; next = null; if (f) f();
@@ -185,7 +183,7 @@ const App = (() => {
     collect();
     /* 예전에 담은 효과의 글을 새 설명으로 바꿉니다 */
     for (const i of Cart.items) { const x = ALL.find(y => y.cart === i.id); if (x) Cart.update(item(x)); }
-    $("side").innerHTML = `<a class="brand" href="#all">바이브코딩<br>디자인 도구함</a><nav aria-label="둘러보기"><h2>둘러보기</h2><a href="#all">전체 효과<i>${ALL.length}</i></a><a href="#saved">담은 것<i data-n></i></a></nav>` + GROUPS.map(g => `<nav aria-label="${g.n}"><h2>${g.n}</h2>${g.m.map(([k, n]) => `<a href="#${k}">${n}<i>${ALL.filter(x => x.m === k).length || ""}</i></a>`).join("")}</nav>`).join("");
+    $("side").innerHTML = `<a class="brand" href="#all">LJH's<br>Design Stuff</a><nav aria-label="둘러보기"><a href="#saved">스크랩<i data-n></i></a><a href="#all">전체 효과<i>${ALL.length}</i></a></nav>` + GROUPS.map(g => `<nav aria-label="${g.n}"><h2>${g.n}</h2>${g.m.map(([k, n]) => `<a href="#${k}">${n}<i>${ALL.filter(x => x.m === k).length || ""}</i></a>`).join("")}</nav>`).join("");
     /* 글꼴, 색, 조절 화면: 프롬프트를 앞에 두고 코드는 접어 둡니다 */
     for (const [c, p] of [["fcode", "fsay"], ["ccode", "csay"], ["code", "fxsay"], ["icode", "icsay"], ["lcode", "lsay"], ["kcode", "ksay"]]) {
       const pre = $(c)?.closest("pre"), say = $(p); if (!pre || !say) continue;
@@ -203,7 +201,7 @@ const App = (() => {
       if (!b && c && e.target.closest(".pv")) {
         /* 빈 바탕이나 만질 것이 없는 미리보기를 누르면 크게 봅니다 */
         const k = c.querySelector(".pv").dataset.k, f = e.composedPath()[0];
-        if (["text", "icons", "loading", "carousel", "scroll", "charts", "states"].some(m => k.startsWith(m + "/")) || f.matches?.(".fx-mid,.fx-full,.fx-view,.hs,.bg,canvas")) location.hash = k;
+        if (["text", "icons", "loading", "carousel", "scroll", "charts", "states", "start"].some(m => k.startsWith(m + "/")) || f.matches?.(".fx-mid,.fx-full,.fx-view,.hs,.bg,canvas")) location.hash = k;
         return;
       }
       if (!b) return;
@@ -211,7 +209,7 @@ const App = (() => {
       if (b.classList.contains("bk")) { const x = ALL.find(y => y.cart === b.dataset.cart); Cart.toggle(item(x)); if (!$("v-saved").hidden) saved(); return; }
       if (!c) return;
       const p = c.querySelector(".pv"), x = get(p.dataset.k);
-      if (b.dataset.copy) Cart.copy(b.querySelector("span"), prompt(x, b.dataset.copy));
+      if (b.dataset.copy !== undefined) Cart.copy(b.querySelector("span"), prompt(x));
       else if (b.classList.contains("sun")) { light.has(x.key) ? light.delete(x.key) : light.add(x.key); b.setAttribute("aria-pressed", light.has(x.key)); mount(p, x, light.has(x.key) ? LIGHT : DARK); }
     });
     addEventListener("scroll", () => { if (!$("v-list").hidden && at !== "find") y0[at] = scrollY; }, { passive: true });
