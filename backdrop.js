@@ -15,7 +15,9 @@ const TITLE = {
   fire: ["반딧불이 숲의 밤", "숨죽이고 걸어 보세요"], light: ["어둠 속의 전시", "비추는 만큼 보입니다"],
   net: ["사람과 사람을 잇다", "점 하나에서 시작된 연결"], dotwave: ["손끝에 반응하는 화면", "가까이 갈수록 커집니다"],
   tile: ["톡, 눌러 보세요", "색이 물결처럼 번집니다"], depth: ["한 걸음 더 깊이", "움직이면 겹이 살아납니다"],
-  trail: ["발자국을 남겨요", "지나간 자리마다 색"]
+  trail: ["발자국을 남겨요", "지나간 자리마다 색"],
+  dither: ["밤에도 지켜보는 눈", "점 하나로 그린 도시"], cells: ["0과 1의 정원", "켜지고 꺼지며 자라는 무늬"],
+  vortex: ["한 문장의 소용돌이", "가운데로 빨려 듭니다"]
 };
 const T = id => `<div class="tx"><h2>${TITLE[id][0]}</h2><p>${TITLE[id][1]}</p></div>`;
 const TC = `.bg{position:relative;overflow:hidden;isolation:isolate;min-height:var(--vh,100vh);display:grid;place-items:center;background:var(--bg);color:var(--ink)}.tx{position:relative;z-index:2;text-align:center;padding:1em}.tx h2{margin:0;text-wrap:balance;word-break:keep-all;font-size:clamp(1.5em,6vw,3.4em);line-height:1.2;font-weight:900}.tx p{margin:.5em 0 0}`;
@@ -69,6 +71,72 @@ fams: [
   g("cloud", "흘러가는 구름", "하늘, 여행", "파란 하늘에 구름이 크기와 빠르기를 달리하며 흘러가게 해 줘.", `.cloud{background:linear-gradient(#5aa9ff,#cfe9ff);color:#14120f}.cloud i{position:absolute;top:var(--y);left:-40%;width:var(--w);aspect-ratio:3;border-radius:99px;background:#fff;opacity:var(--o);animation:cd var(--t) linear var(--d) infinite}.cloud i::before,.cloud i::after{content:"";position:absolute;bottom:20%;border-radius:50%;background:#fff;aspect-ratio:1}.cloud i::before{left:16%;width:38%}.cloud i::after{left:42%;width:46%}@keyframes cd{to{left:120%}}`, [["14%", "150px", .95, 26, 4], ["58%", "200px", .8, 34, 20], ["30%", "96px", .7, 20, 13], ["76%", "120px", .9, 30, 6]].map(([y, w, o, t, d]) => `<i style="--y:${y};--w:${w};--o:${o};--t:${t}s;--d:-${d}s"></i>`).join("")),
   g("bubble", "올라오는 물방울", "바닷속, 음료", "아래에서 투명한 물방울이 보글보글 올라오게 해 줘.", `.bubble{background:linear-gradient(#1f3bff,#0b1a6b);color:#fff}.bubble i{position:absolute;bottom:-18%;left:var(--x);width:var(--s);aspect-ratio:1;border-radius:50%;border:2px solid #fff9;background:radial-gradient(circle at 32% 30%,#fff9 0 12%,transparent 14%);animation:bu var(--t) ease-in var(--d) infinite}@keyframes bu{40%{margin-left:18px}to{margin-left:-12px;transform:translateY(calc(var(--vh,100vh)*-1.4))}}`, Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 43) % 98}%;--s:${12 + (i * 11) % 34}px;--t:${5 + (i * 5) % 6}s;--d:-${(i * 7) % 9}s"></i>`).join("")),
   g("fire", "반딧불이", "여름밤, 숲", "어두운 숲에서 반딧불이가 떠다니며 켜졌다 꺼지게 해 줘.", `.fire{background:linear-gradient(#0c1f17,#1b4030);color:#fff}.fire i{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;border-radius:50%;background:#eaff8f;box-shadow:0 0 16px 5px #d6f75b99;animation:ff var(--t) ease-in-out var(--d) infinite alternate,fg 2.4s ease-in-out var(--d) infinite alternate}@keyframes ff{to{transform:translate(70px,-50px)}}@keyframes fg{to{opacity:.1}}`, Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 31) % 92 + 3}%;--y:${(i * 47) % 84 + 8}%;--t:${4 + i % 5}s;--d:-${(i * 7) % 8}s"></i>`).join(""))
+]},
+{ n: "점과 글자로 그리기", d: "작은 점과 글자만으로 화면을 채웁니다.", ...PAL.ink, items: [
+  cv("dither", "초록 점묘 풍경", "기술, 보안", "밤 풍경을 초록 한 가지 색의 작은 점으로만 그린 디더링 배경을 만들고 풍경이 옆으로 천천히 흘러가게 해 줘.", `.dither{background:#07130d;color:#d9ffe4}.dither canvas{image-rendering:pixelated}.dither .tx{background:#07130dd9;border-radius:12px}`, root => {
+    const c = root.querySelector("canvas"), x = c.getContext("2d"), s = document.createElement("canvas"), y = s.getContext("2d", { willReadFrequently: true });
+    const P = 3, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    let w, h, on = true, last = -99, town = [];
+    const size = () => { w = s.width = c.width = Math.max(1, Math.ceil(c.clientWidth / P)); h = s.height = c.height = Math.max(1, Math.ceil(c.clientHeight / P)); town = []; for (let a = 0; a < w * 2; a += 7 + Math.random() * 12) town.push([a, 8 + Math.random() * 14, h * (.25 + Math.random() * .5)]); };
+    const draw = t => {
+      if (!w || !h) return;
+      const off = t / 70 % (w * 2), g = y.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#000"); g.addColorStop(1, "#8a8a8a"); y.fillStyle = g; y.fillRect(0, 0, w, h);
+      y.fillStyle = "#fff"; y.beginPath(); y.arc(w * .78, h * .2, h * .08, 0, 7); y.fill();
+      for (const [a, bw, bh] of town) for (const k of [0, w * 2]) {
+        const bx = Math.round(a - off + k); if (bx > w || bx + bw < 0) continue;
+        y.fillStyle = "#2a2a2a"; y.fillRect(bx, h - bh, bw, bh); y.fillStyle = "#d8d8d8";
+        for (let wy = Math.round(h - bh) + 3; wy < h - 2; wy += 4) for (let wx = 2; wx < bw - 2; wx += 3) if ((Math.round(a) * 7 + wx * 13 + wy * 3) % 5 < 2) y.fillRect(bx + wx, wy, 1, 2);
+      }
+      const d = y.getImageData(0, 0, w, h), p = d.data;
+      for (let i = 0; i < w * h; i++) { const o = i * 4, lit = (p[o] * .3 + p[o + 1] * .59 + p[o + 2] * .11) / 16 > B[(i % w & 3) + ((i / w | 0) & 3) * 4]; p[o] = lit ? 125 : 7; p[o + 1] = lit ? 255 : 19; p[o + 2] = lit ? 154 : 13; p[o + 3] = 255; }
+      x.putImageData(d, 0, 0);
+    };
+    new ResizeObserver(() => { size(); draw(0); }).observe(c);
+    new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(c);
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    (function loop(t = 0) { if (!c.isConnected) return; if (on && t - last > 66) { last = t; draw(t); } requestAnimationFrame(loop); })();
+  }),
+  cv("cells", "켜지고 꺼지는 칸", "실험, 예술", "빨강과 검정 네모 칸이 이웃 칸에 따라 켜지고 꺼지며 무늬가 계속 바뀌는 배경을 만들어 줘. 꺼진 칸에는 작은 + 표시를 둬.", `.cells{background:#0d0d0d;color:#fff}.cells .tx{background:#0d0d0de0;border-radius:12px}`, root => {
+    const c = root.querySelector("canvas"), x = c.getContext("2d"), S = 22;
+    let w, h, W, H, on = true, last = 0, a = [];
+    const seed = () => { a = Array.from({ length: W * H }, () => Math.random() < .3 ? 1 : 0); };
+    const size = () => { const d = Math.min(2, devicePixelRatio); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); W = Math.ceil(w / S); H = Math.ceil(h / S); seed(); };
+    const step = () => {
+      const b = a.map((v, i) => { const cx = i % W, cy = i / W | 0; let n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) n += a[(cy + dy + H) % H * W + (cx + dx + W) % W]; return n === 3 || (v && n === 2) ? 1 : 0; });
+      for (let k = 0; k < W * H / 60; k++) b[Math.random() * W * H | 0] = 1;
+      a = b;
+    };
+    const draw = () => {
+      x.clearRect(0, 0, w, h);
+      for (let i = 0; i < W * H; i++) { const px = i % W * S, py = (i / W | 0) * S; if (a[i]) { x.fillStyle = "#ff2a1a"; x.fillRect(px, py, S, S); } else { x.fillStyle = "#ff2a1a55"; x.fillRect(px + S / 2 - 3, py + S / 2 - .5, 6, 1); x.fillRect(px + S / 2 - .5, py + S / 2 - 3, 1, 6); } }
+    };
+    new ResizeObserver(() => { size(); draw(); }).observe(c);
+    new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(c);
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    (function loop(t = 0) { if (!c.isConnected) return; if (on && t - last > 180) { last = t; step(); draw(); } requestAnimationFrame(loop); })();
+  }),
+  cv("vortex", "글자 소용돌이", "첫 화면, 소개", "한 문장을 겹겹의 동그라미를 따라 늘어놓고, 동그라미가 번갈아 반대로 돌면서 가운데로 빨려 들어가게 해 줘.", `.vortex{background:#151515;color:#f2f2f2}.vortex .tx{background:#151515e0;border-radius:50%;padding:1.4em}`, root => {
+    const c = root.querySelector("canvas"), x = c.getContext("2d"), TEXT = "끝없이 이어지는 이야기 · ", Q = 1.32;
+    let w, h, on = true;
+    const size = () => { const d = Math.min(2, devicePixelRatio); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); };
+    const draw = t => {
+      if (!w || !h) return;
+      x.clearRect(0, 0, w, h); x.fillStyle = "#f2f2f2"; x.textAlign = "center"; x.textBaseline = "middle";
+      const s = t / 2600, R = Math.hypot(w, h) / 2, r0 = 22;
+      for (let n = Math.floor(s) - 1; n < Math.floor(s) + 40; n++) {
+        const r = r0 * Q ** (n - s); if (r > R + 40) break; if (r < 14) continue;
+        const fs = r * .13, k = Math.floor(Math.PI * 2 * r / (fs * 1.05)), dir = n % 2 ? 1 : -1;
+        x.font = `700 ${fs}px sans-serif`; x.globalAlpha = Math.min(1, (r - 14) / 40);
+        for (let i = 0; i < k; i++) { const a = i / k * Math.PI * 2 + dir * t / 5200; x.save(); x.translate(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r); x.rotate(a + Math.PI / 2); x.fillText(TEXT[(i + n * 3 & 0xffff) % TEXT.length], 0, 0); x.restore(); }
+      }
+      x.globalAlpha = 1;
+    };
+    new ResizeObserver(() => { size(); draw(0); }).observe(c);
+    new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(c);
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    (function loop(t = 0) { if (!c.isConnected) return; if (on) draw(t); requestAnimationFrame(loop); })();
+  })
 ]},
 { n: "손을 따라 반응하기", d: "마우스나 손가락을 따라 움직입니다.", ...PAL.blue, items: [
   g("light", "손전등", "전시, 예고", "어두운 화면에서 마우스를 따라 동그란 빛이 비치며 아래 무늬가 보이게 해 줘.", `.light{background:#14120f;color:#fff}.light::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#ffd84d 0 25%,#ff4b2b 0 50%) 0/64px 64px;-webkit-mask:radial-gradient(130px circle at var(--x,50%) var(--y,40%),#000,transparent);mask:radial-gradient(130px circle at var(--x,50%) var(--y,40%),#000,transparent)}`, "", root => {

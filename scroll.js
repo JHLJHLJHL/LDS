@@ -109,6 +109,31 @@ fams: [
       const s = root.querySelector(".sp svg"), view = s.closest(".fx-view");
       root.addEventListener("scroll", () => { s.style.transform = `rotate(${(view ? view.scrollTop : scrollY) * .5}deg)`; }, { capture: true, passive: true });
     } },
+  { id: "halftone", n: "망점에서 사진으로", u: "대표 사진, 인물", p: "사진이 처음에는 흰 망점으로만 보이다가 스크롤할수록 점이 커지고 색이 돌아오며 원래 사진으로 바뀌게 해 줘.",
+    h: `<h2>천천히 내려 보세요</h2>\n<div class="ht">\n  <figure>${IMG(3)}<canvas aria-hidden="true"></canvas></figure>\n</div>`,
+    c: `h2{font-size:1.7em;line-height:1.3;margin:0;padding:1.2em 1em 1em}.ht{height:240%}.ht figure{position:sticky;top:10%;margin:0 auto;width:min(84%,420px);aspect-ratio:400/260;border-radius:14px;overflow:hidden;background:#0b0b0b}.ht .im{width:100%;height:100%;display:block}.ht canvas{position:absolute;inset:0;width:100%;height:100%}`,
+    j: root => {
+      const box = root.querySelector(".ht"), f = box.querySelector("figure"), svg = f.querySelector("svg"), c = f.querySelector("canvas"), x = c.getContext("2d"), view = f.closest(".fx-view"), img = new Image();
+      let px = null, W, H;
+      const draw = () => {
+        if (!px) return;
+        const r = box.getBoundingClientRect(), v = view ? view.getBoundingClientRect() : { top: 0, height: innerHeight }, p = Math.min(1, Math.max(0, (v.top - r.top + v.height * .25) / (r.height - v.height * .5)));
+        x.fillStyle = "#0b0b0b"; x.fillRect(0, 0, W, H); c.style.opacity = 1 - Math.max(0, (p - .65) / .35);
+        for (let j = 0; j < px.h; j++) for (let i = 0; i < px.w; i++) {
+          const o = (j * px.w + i) * 4, R = px.d[o], G = px.d[o + 1], B = px.d[o + 2], l = (R * .3 + G * .59 + B * .11) / 255;
+          x.fillStyle = `rgb(${255 + (R - 255) * p},${255 + (G - 255) * p},${255 + (B - 255) * p})`;
+          x.beginPath(); x.arc((i + .5) * px.k, (j + .5) * px.k, px.k * .5 * (.12 + .88 * Math.sqrt(l)) * (1 + p * .7), 0, 7); x.fill();
+        }
+      };
+      const size = () => {
+        const d = Math.min(2, devicePixelRatio), k = 8 * d, s = document.createElement("canvas"), y = s.getContext("2d");
+        W = c.width = f.clientWidth * d; H = c.height = f.clientHeight * d; s.width = Math.ceil(W / k); s.height = Math.ceil(H / k);
+        y.drawImage(img, 0, 0, s.width, s.height); px = { w: s.width, h: s.height, k, d: y.getImageData(0, 0, s.width, s.height).data }; draw();
+      };
+      img.onload = () => new ResizeObserver(size).observe(f);
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.outerHTML.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260"'));
+      root.addEventListener("scroll", draw, { capture: true, passive: true });
+    } },
   { id: "tint", n: "배경색이 바뀌기", u: "이야기 흐름 나누기", p: "섹션이 바뀔 때마다 화면 전체 배경색이 부드럽게 바뀌게 해 줘.",
     h: `<div class="tint">\n${[["#a9dcff", "아침", 0], ["#ffd84d", "한낮", 1], ["#ffc2d9", "저녁", 2], ["#141a4a", "밤", 3]].map(([c, t, i]) => `  <section data-bg="${c}"${i === 3 ? ' data-ink="#fff"' : ""}><h2>${t}</h2><p>이 시간의 이야기를 적습니다.</p></section>`).join("\n")}\n</div>`,
     c: `.tint{transition:background .6s,color .6s}section{min-height:calc(var(--vh,100vh)*.9);display:grid;align-content:center;padding:0 1.4em}h2{margin:0;font-size:clamp(2.4em,12vw,5em);line-height:1.2;font-weight:900}p{margin:0}`,

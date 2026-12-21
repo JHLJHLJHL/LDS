@@ -107,6 +107,27 @@ fams: [
       p.innerHTML = data.map((v, i) => `<i title="${i + 1}일째 ${v}쪽" style="--v:${v / max};--w:${i / 7 | 0}"></i>`).join("");
       p.insertAdjacentHTML("afterend", `<p>적음${[0, .25, .5, .75, 1].map(v => `<i style="--v:${v}"></i>`).join("")}많음</p>`);
     });
+  }),
+  g("dial", "부채꼴 시계", "개인 사이트, 시간", "0부터 59까지 숫자를 동그랗게 둘러 세우고 가운데에서 숫자마다 가는 선을 뻗어, 지금 초의 선과 숫자만 밝게 하고 가운데에 시와 분을 크게 적어 줘.", "지금 시각", `.dial svg{max-width:300px;margin:auto}.dial line{stroke:currentColor;stroke-width:.6;transition:opacity .5s,stroke .5s}.dial .n{font-size:7px;font-weight:700;transition:opacity .5s,fill .5s}.dial line.on{stroke:var(--a);stroke-width:1.4}.dial .n.on{fill:var(--a);font-size:9px}.dial .t{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}`, root => {
+    root.querySelectorAll(".dial .plot").forEach(p => {
+      const L = [], N = [];
+      let svg = `<svg viewBox="-130 -130 260 260" role="img" aria-label="지금 시각">`;
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60 - .25) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+        svg += `<line x1="${(c * 46).toFixed(1)}" y1="${(s * 46).toFixed(1)}" x2="${(c * 104).toFixed(1)}" y2="${(s * 104).toFixed(1)}"/><text class="n" x="${(c * 116).toFixed(1)}" y="${(s * 116).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${String(i).padStart(2, "0")}</text>`;
+      }
+      p.innerHTML = svg + `<text class="t" text-anchor="middle" dominant-baseline="central"></text></svg>`;
+      p.querySelectorAll("line").forEach(e => L.push(e)); p.querySelectorAll(".n").forEach(e => N.push(e));
+      const t = p.querySelector(".t"), box = p.querySelector("svg");
+      const tick = () => {
+        if (!p.isConnected) return;
+        const d = new Date(), s = d.getSeconds(), hm = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+        t.textContent = hm; box.setAttribute("aria-label", `지금 시각 ${hm}`);
+        for (let i = 0; i < 60; i++) { const k = Math.min(Math.abs(i - s), 60 - Math.abs(i - s)), o = Math.max(.14, 1 - k / 7); L[i].style.opacity = N[i].style.opacity = o; L[i].classList.toggle("on", !k); N[i].classList.toggle("on", !k); }
+        setTimeout(tick, 1000 - d.getMilliseconds());
+      };
+      tick();
+    });
   })
 ]},
 { n: "비율과 달성", d: "전체에서 얼마만큼인지, 얼마나 왔는지 보여 줍니다.", ...ink, items: [

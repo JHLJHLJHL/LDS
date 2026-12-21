@@ -21,7 +21,7 @@
 | `names.js` | `EN`: 영문명 |
 | `play.js` | 미리보기 자동 재생(화살표가 올리고, 누르고, 적는 동작) |
 | `catalog.js` | 효과를 Shadow DOM에 그리는 틀. `PAL` 색 묶음, `IMG` 예시 그림 |
-| `scroll` `buttons` `backdrop` `cards` `party` `popups` `charts` `states` `cursor` `start` `.js` | 효과 자료 234개 |
+| `scroll` `buttons` `backdrop` `cards` `party` `popups` `charts` `states` `cursor` `start` `.js` | 효과 자료 242개 |
 | `textfx*.js/css` | 글자, 아이콘, 로딩, 캐러셀 라이브러리(효과 100개) |
 | `loading.js` `carousel.js` | 위 라이브러리의 자료와 직접 조절 화면(`#lab/…`) |
 | `fonts` `colors` `terms` `.js` | 글꼴, 색, 용어 |

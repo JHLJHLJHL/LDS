@@ -38,7 +38,37 @@ fams: [
   c("holo", "무지개 카드", "배지, 수집 카드", "보는 각도에 따라 무지개빛이 도는 홀로그램 카드를 만들어 줘.", `.cd{transition:transform .18s ease-out}.cd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ff4b2b 0 8%,#ffd84d 12%,#7fd195 20%,#5aa9ff 28%,#ff8fab 36%,#ff4b2b 40%) var(--x,40%) var(--y,30%)/300% 300%;mix-blend-mode:color-dodge;opacity:.38;transition:opacity .25s}.cd:hover::after{opacity:.65}`, `<article class="cd">${body(1)}</article>`, tilt),
   c("spot", "빛이 따라오기", "어두운 화면", "어두운 카드 위에서 마우스를 따라 은은한 빛이 움직이게 해 줘.", `.cd{background:#26231e;color:#fff;box-shadow:none;padding:1.5em;min-height:11em;display:grid;align-content:end}.cd::before{content:"";position:absolute;inset:0;background:radial-gradient(150px circle at var(--x,70%) var(--y,10%),color-mix(in srgb,var(--a) 45%,transparent),transparent)}.cd>*{position:relative}`, `<article class="cd"><h3>조용한 열람실</h3><p>밤 열 시까지 엽니다</p></article>`, follow),
   c("edge", "테두리만 밝아지기", "기능 소개 여러 칸", "마우스가 가까운 쪽 테두리만 밝게 빛나게 해 줘.", `.cd{background:radial-gradient(180px circle at var(--x,80%) var(--y,0%),var(--a),#4a453c 70%);padding:2.5px;box-shadow:none;color:#fff}.cd>div{background:#1d1b17;border-radius:16px;padding:1.5em;min-height:11em;display:grid;align-content:end}`, `<article class="cd"><div><h3>함께 쓰는 달력</h3><p>일정을 나눠 봅니다</p></div></article>`, follow),
-  c("beam", "테두리에 빛 돌기", "추천 요금제, 새 소식", "카드 테두리를 따라 빛줄기가 계속 돌게 해 줘.", `@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}.cd{background:linear-gradient(#1d1b17 0 0) padding-box,conic-gradient(from var(--r),transparent 60%,var(--a) 85%,#fff 92%,transparent) border-box;border:3px solid transparent;color:#fff;padding:1.5em;min-height:12em;display:grid;align-content:end;box-shadow:inset 0 0 0 1px #4a453c;animation:bm 3.2s linear infinite}@keyframes bm{to{--r:360deg}}`, `<article class="cd"><h3>가장 많이 고른 모임권</h3><p>다섯 명까지 함께</p></article>`)
+  c("beam", "테두리에 빛 돌기", "추천 요금제, 새 소식", "카드 테두리를 따라 빛줄기가 계속 돌게 해 줘.", `@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}.cd{background:linear-gradient(#1d1b17 0 0) padding-box,conic-gradient(from var(--r),transparent 60%,var(--a) 85%,#fff 92%,transparent) border-box;border:3px solid transparent;color:#fff;padding:1.5em;min-height:12em;display:grid;align-content:end;box-shadow:inset 0 0 0 1px #4a453c;animation:bm 3.2s linear infinite}@keyframes bm{to{--r:360deg}}`, `<article class="cd"><h3>가장 많이 고른 모임권</h3><p>다섯 명까지 함께</p></article>`),
+  c("bowl", "휘어진 무한 판", "작품 모음, 포트폴리오", "작품 카드를 오목하게 휘어진 판 위에 바둑판처럼 깔고, 끌면 사방으로 끝없이 이어지며 둘러보게 해 줘.", `.ig{position:relative;width:min(100%,440px);height:300px;overflow:hidden;border-radius:16px;background:#121212 linear-gradient(#ffffff10 1px,transparent 0) 0 0/100% 26px;perspective:420px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.ig.dn{cursor:grabbing}.ig .pl{position:absolute;inset:0;transform-style:preserve-3d}.ig .tl{position:absolute;left:50%;top:50%;width:118px;margin:-40px 0 0 -59px;border-radius:8px;overflow:hidden;background:#242424;color:#fff;font-size:11px;font-weight:700;backface-visibility:hidden}.ig .im{display:block;width:100%;aspect-ratio:16/10;height:auto;pointer-events:none}.ig .tl b{display:block;padding:3px 7px}.ig .xy{position:absolute;left:10px;bottom:8px;font:600 11px/1 ui-monospace,monospace;color:#fff9;font-style:normal}`,
+    `<div class="ig" role="region" aria-label="작품 모음, 끌어서 둘러보기">\n  <div class="pl">\n${Array.from({ length: 16 }, (_, i) => `    <div class="tl">${IMG(i)}<b>작품 ${String(i + 1).padStart(2, "0")}</b></div>`).join("\n")}\n  </div>\n  <i class="xy" aria-hidden="true"></i>\n</div>`, root => {
+    root.querySelectorAll(".ig").forEach(g => {
+      const tl = [...g.querySelectorAll(".tl")], xy = g.querySelector(".xy"), C = 4, SX = 136, SY = 100, W = C * SX, H = Math.ceil(tl.length / C) * SY;
+      let ox = 0, oy = 0, vx = .45, vy = .25, drag = null, t = 0;
+      const wrap = (v, m) => ((v % m) + m * 1.5) % m - m / 2;
+      const put = () => {
+        tl.forEach((e, i) => {
+          const x = wrap(i % C * SX + ox, W), y = wrap((i / C | 0) * SY + oy, H), z = -(x * x + y * y) / 520;
+          e.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${x * .11}deg) rotateX(${-y * .11}deg)`;
+        });
+        xy.textContent = `X ${Math.round(-ox)} · Y ${Math.round(oy)}`;
+      };
+      g.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; g.classList.add("dn"); g.setPointerCapture(e.pointerId); });
+      g.addEventListener("pointermove", e => { if (!drag) return; vx = e.clientX - drag.x; vy = e.clientY - drag.y; ox += vx; oy += vy; drag = { x: e.clientX, y: e.clientY }; t = performance.now(); put(); });
+      const up = () => { drag = null; g.classList.remove("dn"); };
+      g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
+      put();
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+      (function loop() {
+        if (!g.isConnected) return;
+        if (!drag) {
+          const idle = performance.now() - t > 1800;
+          vx = idle ? vx + (.45 - vx) * .02 : vx * .94; vy = idle ? vy + (.25 - vy) * .02 : vy * .94;
+          ox += vx; oy += vy; put();
+        }
+        requestAnimationFrame(loop);
+      })();
+    });
+  })
 ]},
 { n: "숨은 내용 보여 주기", d: "좁은 자리에 두 가지 내용을 담습니다.", ...PAL.sun, items: [
   c("flip", "뒤집어 뒷면 보기", "낱말 카드, 사람 소개", "누르면 카드가 뒤집혀 뒷면의 설명이 보이게 해 줘.", `.fp{display:block;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:min(100%,230px);perspective:900px}.fp>span{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}.fp[aria-pressed=true]>span{transform:rotateY(180deg)}.fp .cd{grid-area:1/1;width:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fp .bk{transform:rotateY(180deg);background:var(--b);color:#fff;display:grid;place-content:center;text-align:center;padding:1em}`, `<button class="fp" aria-pressed="false"><span><span class="cd">${body(0)}</span><span class="cd bk"><h3>바다 건너 세 시간</h3><p>배는 하루에 한 번 뜹니다. 날씨에 따라 달라집니다.</p></span></span></button>`, root => {
