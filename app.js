@@ -2,7 +2,7 @@
 const GROUPS = [
   { n: "움직임", m: [["text", "글자 효과"], ["cursor", "마우스 효과"], ["scroll", "스크롤 효과"], ["backdrop", "배경 효과"], ["cards", "카드 효과"], ["party", "축하·알림"], ["icons", "로딩 아이콘"], ["loading", "로딩 화면"]] },
   { n: "구성 요소", m: [["buttons", "버튼·입력칸"], ["popups", "팝업·메뉴"], ["carousel", "캐러셀"], ["charts", "움직이는 그래프"], ["states", "상태 화면"], ["start", "시작과 로그인"]] },
-  { n: "디자인", m: [["fonts", "한글 글꼴"], ["colors", "색 조합"], ["terms", "디자인 용어"]] }];
+  { n: "디자인", m: [["fonts", "한글 글꼴"], ["colors", "색 조합"], ["terms", "용어 사전"]] }];
 const MENU = Object.fromEntries(GROUPS.flatMap(g => g.m.map(x => [x[0], { n: x[1], g: g.n }])));
 const FXM = ["text", "cursor", "buttons", "cards", "popups", "charts", "party", "scroll", "loading", "carousel", "backdrop", "icons", "states", "start"];
 
