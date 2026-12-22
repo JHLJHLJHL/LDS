@@ -120,7 +120,10 @@ const find = ko => all.find(x => x.ko === ko);
 let cat = "";
 
 $("tchips").innerHTML = ["전체", ...Object.keys(CATS)].map((c, i) => `<button data-c="${i ? c : ""}" aria-pressed="${!i}">${c}</button>`).join("");
-$("tlist").innerHTML = Object.keys(CATS).map(c => `<section data-c="${c}"><h2>${c}</h2><div class="tg">${all.filter(x => x.cat === c).map(x => `<article id="${x.id}"><div class="d" aria-hidden="true">${x.pic}</div><div class="nm"><h3 lang="en">${x.en}</h3><span>${x.ko}</span><p>${x.mean}</p></div><p class="say">${x.say}</p><div class="ab"><button data-copy="${x.id}">복사</button><button data-cart="term:${x.ko}" aria-pressed="false">스크랩</button></div></article>`).join("")}</div></section>`).join("");
+/* 갤러리 카드와 같은 스크랩, 복사 그림 */
+const MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v15.5L12 16l-6.5 4.5V5a1 1 0 0 1 1-1z"/></svg>';
+const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+$("tlist").innerHTML = Object.keys(CATS).map(c => `<section data-c="${c}"><h2>${c}</h2><div class="tg">${all.filter(x => x.cat === c).map(x => `<article id="${x.id}" class="tc"><div class="d" aria-hidden="true">${x.pic}</div><div><div class="ct"><h3><span lang="en">${x.en}</span><small>${x.ko}</small></h3><button class="bk" data-cart="term:${x.ko}" aria-label="${x.ko} 스크랩" aria-pressed="false">${MARK}</button></div><div class="tx"><p>${x.mean}</p><p class="say">${x.say}</p></div></div><div class="cb"><button data-copy="${x.id}">${COPY}<span>Copy prompt</span></button></div></article>`).join("")}</div></section>`).join("");
 
 function filter() {
   const q = $("tq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);

@@ -206,7 +206,7 @@ const App = (() => {
       }
       if (!b) return;
       if (b.dataset.f !== undefined) { fam = b.dataset.f; b.parentNode.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === b)); cards($("lg"), ALL.filter(x => x.m === at && (!fam || x.f === fam))); return; }
-      if (b.classList.contains("bk")) { const x = ALL.find(y => y.cart === b.dataset.cart); Cart.toggle(item(x)); if (!$("v-saved").hidden) saved(); return; }
+      if (b.classList.contains("bk")) { const x = ALL.find(y => y.cart === b.dataset.cart); if (x) { Cart.toggle(item(x)); if (!$("v-saved").hidden) saved(); } return; }
       if (!c) return;
       const p = c.querySelector(".pv"), x = get(p.dataset.k);
       if (b.dataset.copy !== undefined) Cart.copy(b.querySelector("span"), prompt(x));
