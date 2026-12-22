@@ -423,17 +423,13 @@ el.addEventListener("fx:change",
 <button class="fb" data-go="플로팅 버튼">플로팅 버튼</button></div></div></section>
 
 <style>
-#swap{display:grid;gap:0 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:14px}
-#swap>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:16px 0;border-top:2px solid var(--ink)}
-#swap s{grid-column:1/-1;color:var(--mute);font-weight:700}
-#v-terms .sm,#swap button,.ab button{border-radius:99px;background:var(--soft);font-weight:700;font-size:15px;padding:0 16px;white-space:nowrap}
+#v-terms .sm,.ab button{border-radius:99px;background:var(--soft);font-weight:700;font-size:15px;padding:0 16px;white-space:nowrap}
 #find{position:sticky;top:0;z-index:3;background:var(--bg)}
 #tchips{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
 #tchips button{flex:none;border-radius:99px;padding:0 16px;background:var(--soft);font-weight:700}
 #tchips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #tq,#tw,#ftt{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px;font-size:16px;width:100%}
 </style>
-<section class="in" style="padding-block:clamp(32px,5vw,60px)"><h2>막연한 말은 이렇게 바꿔 보세요</h2><div id="swap"></div></section>
 <div class="in" style="padding-bottom:6px"><label for="tq" style="display:grid;gap:6px;font-weight:700">용어 찾기<input id="tq" type="search" placeholder="예: 접히는 목록은 ‘접기’, 떠 있는 창은 ‘팝업’" autocomplete="off"></label></div>
 <nav id="find" aria-label="분류"><div id="tchips"></div></nav>
 

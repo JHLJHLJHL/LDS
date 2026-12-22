@@ -93,15 +93,31 @@ fams: [
       });
     });
   }),
-  b("hold", "길게 눌러 확인", "삭제, 되돌릴 수 없는 일", "실수로 누르지 않게 1초 동안 길게 눌러야 실행되고, 누르는 동안 색이 차오르게 해 줘.", `.bt{overflow:hidden;isolation:isolate;background:none;color:inherit;box-shadow:inset 0 0 0 2.5px var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}.bt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}.bt.on::before{transform:none;transition:transform 1s linear}`, `<button class="bt">길게 눌러 삭제</button>`, root => {
+  b("hold", "길게 눌러 확인", "삭제, 되돌릴 수 없는 일", "실수로 누르지 않게 1초 동안 길게 눌러야 실행되고, 누르는 동안 색이 차오르게 해 줘.", `.bt{overflow:hidden;isolation:isolate;background:none;color:inherit;box-shadow:inset 0 0 0 2.5px var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}.bt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}.bt.on::before{transform:none;transition:transform 1s linear}@media (prefers-reduced-motion:reduce){.bt.on::before{transform:scaleX(0)}}.bt.done::before{transform:none}`, `<button class="bt">길게 눌러 삭제</button>`, root => {
     root.querySelectorAll(".bt").forEach(b => {
-      const name = b.textContent;
-      let t;
-      const start = e => { if (e.type === "keydown" && (e.key !== "Enter" && e.key !== " " || e.repeat)) return; b.classList.add("on"); t = setTimeout(() => { b.textContent = "삭제했습니다"; setTimeout(() => { b.textContent = name; }, 1500); stop(); }, 1000); };
+      const name = b.textContent, form = b.closest("form");
+      let t, done = false;
+      /* 양식 안의 제출 단추라면 짧게 누르기와 입력칸의 Enter로는 제출되지 않게 막습니다 */
+      if (form && b.type === "submit") {
+        b.type = "button";
+        form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input")) e.preventDefault(); });
+      }
       const stop = () => { clearTimeout(t); b.classList.remove("on"); };
-      b.addEventListener("pointerdown", start);
-      b.addEventListener("keydown", start);
-      for (const n of ["pointerup", "pointerleave", "pointercancel", "keyup", "blur"]) b.addEventListener(n, stop);
+      const run = () => {
+        stop();
+        if (form && !form.reportValidity()) return;
+        done = true; b.classList.add("done"); b.textContent = "삭제했습니다";
+        if (form) form.requestSubmit();
+        setTimeout(() => { done = false; b.classList.remove("done"); b.textContent = name; }, 1500);
+      };
+      const start = () => { if (done) return; stop(); b.classList.add("on"); t = setTimeout(run, 1000); };
+      const key = e => e.key === "Enter" || e.key === " ";
+      b.addEventListener("pointerdown", e => { if (!e.button) start(); });
+      b.addEventListener("keydown", e => { if (!key(e)) return; e.preventDefault(); if (!e.repeat) start(); });
+      b.addEventListener("keyup", e => { if (key(e)) { e.preventDefault(); stop(); } });
+      for (const n of ["pointerup", "pointerleave", "pointercancel", "blur"]) b.addEventListener(n, stop);
+      /* 화면낭독기처럼 누름 없이 클릭만 보내면(detail 0) 확인 창으로 묻습니다 */
+      b.addEventListener("click", e => { e.preventDefault(); if (!e.detail && !done && confirm("실행할까요?")) run(); });
       b.addEventListener("contextmenu", e => e.preventDefault());
     });
   }),

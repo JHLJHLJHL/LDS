@@ -112,15 +112,6 @@ const CATS = {
 ]
 };
 
-const SWAP = [
-["세련되게 해 줘", "여백을 넓히고, 색은 흑백에 포인트 색 하나만, 제목은 굵고 크게 해서 위계를 뚜렷하게 해 줘."],
-["답답해 보여", "섹션 사이 여백을 두 배로 늘리고, 카드 패딩은 24px, 본문 행간은 1.7로 해 줘."],
-["너무 밋밋해", "히어로 배경을 포인트 색으로 꽉 채우고, 제목을 지금의 1.5배로 키우고, 기능 소개는 벤토 그리드로 바꿔 줘."],
-["AI가 만든 티가 나", "보라색 그라데이션, 이모지 아이콘, 똑같은 카드 세 개 배치는 빼고, 이 주제에 어울리는 색과 실제 화면 그림을 써 줘."],
-["휴대폰에서 깨져", "390px 너비에서 가로 스크롤이 생기지 않게 하고, 카드 그리드는 1열로, 메뉴는 햄버거 버튼으로 바꿔 줘."],
-["좀 움직이면 좋겠어", "섹션이 화면에 들어올 때 20px 올라오며 나타나게 하고, 버튼 호버는 0.2초 트랜지션으로 해 줘."]
-];
-
 /* ── 화면 만들기 ── */
 const all = [];
 for (const [cat, list] of Object.entries(CATS)) for (const x of list) all.push({ cat, ko: x[0], en: x[1], mean: x[2], say: x[3], pic: x[4], key: [x[0], x[1], x[2], x[5], cat].join(" ").toLowerCase() });
@@ -129,8 +120,7 @@ const find = ko => all.find(x => x.ko === ko);
 let cat = "";
 
 $("tchips").innerHTML = ["전체", ...Object.keys(CATS)].map((c, i) => `<button data-c="${i ? c : ""}" aria-pressed="${!i}">${c}</button>`).join("");
-$("tlist").innerHTML = Object.keys(CATS).map(c => `<section data-c="${c}"><h2>${c}</h2><div class="tg">${all.filter(x => x.cat === c).map(x => `<article id="${x.id}"><div class="d" aria-hidden="true">${x.pic}</div><div class="nm"><h3>${x.ko}</h3><span>${x.en}</span><p>${x.mean}</p></div><p class="say">${x.say}</p><div class="ab"><button data-copy="${x.id}">복사</button><button data-cart="term:${x.ko}" aria-pressed="false">스크랩</button></div></article>`).join("")}</div></section>`).join("");
-$("swap").innerHTML = SWAP.map(([a, b], i) => `<div><s>${a}</s><p>${b}</p><button data-swap="${i}">복사</button></div>`).join("");
+$("tlist").innerHTML = Object.keys(CATS).map(c => `<section data-c="${c}"><h2>${c}</h2><div class="tg">${all.filter(x => x.cat === c).map(x => `<article id="${x.id}"><div class="d" aria-hidden="true">${x.pic}</div><div class="nm"><h3 lang="en">${x.en}</h3><span>${x.ko}</span><p>${x.mean}</p></div><p class="say">${x.say}</p><div class="ab"><button data-copy="${x.id}">복사</button><button data-cart="term:${x.ko}" aria-pressed="false">스크랩</button></div></article>`).join("")}</div></section>`).join("");
 
 function filter() {
   const q = $("tq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -152,7 +142,6 @@ $("v-terms").addEventListener("click", e => {
   if (!b) return;
   const d = b.dataset;
   if (d.copy) copy(b, all.find(x => x.id === d.copy).say);
-  else if (d.swap) copy(b, SWAP[d.swap][1]);
   else if (d.cart) Cart.toggle(item(find(d.cart.slice(5))));
   else if (d.c !== undefined) {
     cat = d.c; filter();
