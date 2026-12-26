@@ -31,7 +31,7 @@ const Cart = (() => {
   }
   function change() {
     store("cart", items);
-    $("tpk").innerHTML = items.map(x => `<button data-drop="${esc(x.id)}" aria-label="${esc(x.label)} 빼기">${esc(x.label)} ×</button>`).join("");
+    $("tpk").innerHTML = items.map(x => `<button data-drop="${esc(x.id)}" aria-label="${esc(x.label)} 빼기">${esc(x.label)}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`).join("");
     compose(); refresh();
   }
   function toggle(x) {

@@ -126,6 +126,7 @@ fams: [
         }
       };
       const size = () => {
+        if (!f.clientWidth || !f.clientHeight) return;
         const d = Math.min(2, devicePixelRatio), k = 8 * d, s = document.createElement("canvas"), y = s.getContext("2d");
         W = c.width = f.clientWidth * d; H = c.height = f.clientHeight * d; s.width = Math.ceil(W / k); s.height = Math.ceil(H / k);
         y.drawImage(img, 0, 0, s.width, s.height); px = { w: s.width, h: s.height, k, d: y.getImageData(0, 0, s.width, s.height).data }; draw();

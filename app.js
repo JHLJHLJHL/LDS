@@ -18,9 +18,9 @@ const App = (() => {
     "charts:bars": "막대그래프", "charts:line": "꺾은선그래프 선그래프", "charts:donut": "원그래프 파이차트 도넛차트", "charts:grass": "잔디 깃허브 히트맵", "charts:radar": "레이더 방사형", "charts:gauge": "게이지", "charts:area": "영역그래프", "charts:race": "바 차트 레이스",
     "states:e404": "404 낫파운드", "states:e500": "500 서버오류", "states:maintain": "점검중", "states:soon": "커밍순 준비중", "states:soldout": "품절", "icons:ring": "스피너 로딩", "icons:spark": "클로드", "loading:card": "스켈레톤", "loading:doc": "스켈레톤", "loading:list": "스켈레톤", "loading:bar": "프로그레스바 진행률", "carousel:slide": "슬라이더 배너", "carousel:marquee": "마퀴 로고 띠", "text:count": "카운트업", "text:type": "타이핑 타자기", "text:shimmer": "반짝임 클로드코드", "text:gradient": "그라데이션" };
   /* 미리보기 색: 강조, 둘째, 글자, 바탕 */
-  const DARK = { a: "#ff6a3d", b: "#8ea2ff", ink: "#f5f5f5", bg: "#1b1b1b" }, LIGHT = { a: "#ff5c35", b: "#3350ff", ink: "#161616", bg: "#f4f4f3" };
+  const DARK = { a: "#ffb224", b: "#4cc2ff", ink: "#eceef2", bg: "#16181c" }, LIGHT = { a: "#c2410c", b: "#0b6bcb", ink: "#16181c", bg: "#eef0f3" };
   const VARS = [["a", "강조색"], ["b", "둘째 색"], ["ink", "글자색"], ["bg", "배경"]];
-  const STACK = { auto: "프로젝트를 먼저 살펴보고 이미 쓰는 프레임워크와 스타일 방식에 맞춘다", html: "HTML, CSS, 자바스크립트만 쓰고 파일 하나로 열어 볼 수 있게 한다", react: "React 컴포넌트로 만들고, 이벤트와 타이머는 useEffect에서 정리한다", vue: "Vue 단일 파일 컴포넌트로 만들고, 이벤트와 타이머는 onBeforeUnmount에서 정리한다" };
+  const STACK = { auto: "프로젝트를 먼저 살펴보고 이미 쓰는 프레임워크와 스타일 방식에 맞춰 줘", html: "HTML, CSS, 자바스크립트만 써서 파일 하나로 열어 볼 수 있게 해 줘", react: "React 컴포넌트로 만들고 이벤트와 타이머는 useEffect에서 정리해 줘", vue: "Vue 단일 파일 컴포넌트로 만들고 이벤트와 타이머는 onBeforeUnmount에서 정리해 줘" };
   const SUN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.500 12h2M19.5 12h2M5.3 5.3l1.400 1.400M17.3 17.3l1.400 1.400M18.700 5.3l-1.400 1.400M6.700 17.3l-1.400 1.400"/></svg>`.replace(/(\.\d)00\b/g, "$1");
   const MARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11a1 1 0 0 1 1 1v15.500L12 16l-6.500 4.500V5a1 1 0 0 1 1-1z"/></svg>`.replace(/(\.\d)00\b/g, "$1");
 
@@ -54,10 +54,10 @@ const App = (() => {
   }
   function prompt(x, o = {}) {
     const { care, check } = rules(x), li = (a, b = "- ") => a.map(t => b + t).join("\n");
-    const aim = [x.p, `넣을 곳: ${o.place || `내가 말하는 자리. 말하지 않았다면 어울리는 자리(${x.u})를 찾아 먼저 물어본다`}`]; if (o.word) aim.push(`들어갈 글: “${o.word}”`);
-    const fit = [STACK[set.stack], o.cols ? `색: ${VARS.map(([k, n]) => `${n} ${o.cols[k]}`).join(", ")}` : "색, 글꼴, 모서리 둥글기는 프로젝트에서 이미 쓰는 값을 따른다", "시간, 거리, 색은 나중에 바꾸기 쉽게 CSS 변수로 한곳에 모은다", "새 라이브러리는 꼭 필요할 때만 쓰고, 쓰기 전에 먼저 물어본다"];
+    const aim = [x.p, `넣을 곳: ${o.place || `아직 정하지 않았어. 어울리는 자리(${x.u})를 찾아서 먼저 물어봐 줘`}`]; if (o.word) aim.push(`들어갈 글: “${o.word}”`);
+    const fit = [STACK[set.stack], o.cols ? `색: ${VARS.map(([k, n]) => `${n} ${o.cols[k]}`).join(", ")}` : "색, 글꼴, 모서리 둥글기는 프로젝트에서 이미 쓰는 값을 따라 줘", "시간, 거리, 색은 나중에 바꾸기 쉽게 CSS 변수로 한곳에 모아 줘", "새 라이브러리는 꼭 필요할 때만 쓰고, 쓰기 전에 먼저 물어봐 줘"];
     const code = set.code ? codeOf(x, o.cols || LIGHT) : "";
-    return `# ‘${x.n}(${x.en})’ 효과 넣기\n\n## 할 일\n${li(aim)}\n\n## 움직임\n${li(x.how)}\n\n## 만드는 방법\n- AGENTS.md나 CLAUDE.md가 있으면 그 규칙을 먼저 따른다\n${li(fit)}\n- 이 효과에 필요한 파일만 고치고, 상관없는 코드는 그대로 둔다\n\n## 지킬 것\n${li(care)}\n\n## 완료 조건\n${li(check, "- [ ] ")}\n- [ ] 빌드와 기존 검사를 실행해 통과한다\n\n끝나면 바꾼 파일과 시간·거리를 조절하는 곳을 짧게 알려 준다.${code ? `\n\n## 참고 코드\n이 코드의 움직임을 기준으로 하되 프로젝트 방식에 맞게 고쳐 쓴다.\n\n\`\`\`html\n${code}\n\`\`\`` : ""}`;
+    return `‘${x.n}(${x.en})’ 효과를 넣어 줘.\n\n## 원하는 것\n${li(aim)}\n\n## 이렇게 움직인다\n${li(x.how)}\n\n## 만들 때\n- AGENTS.md나 CLAUDE.md가 있으면 그 규칙부터 따라 줘\n${li(fit)}\n- 이 효과에 필요한 파일만 고치고 나머지 코드는 그대로 둬\n\n## 꼭 지킬 것\n${li(care)}\n\n## 다 되면 확인해 줘\n${li(check, "- [ ] ")}\n- [ ] 빌드와 기존 검사를 실행해 통과한다\n\n마지막에 바꾼 파일과, 시간·거리를 조절하는 곳을 짧게 알려 줘.${code ? `\n\n## 참고 코드\n움직임은 이 코드를 기준으로 하고, 작성 방식은 프로젝트에 맞춰 고쳐 써 줘.\n\n\`\`\`html\n${code}\n\`\`\`` : ""}`;
   }
   function codeOf(x, pal) {
     if (Catalog.views[x.m]) return Catalog.code(x.m, x.id, pal);
@@ -83,52 +83,69 @@ const App = (() => {
     else { const n = x.id === "panels" ? 4 : 6; e.innerHTML = `<div data-fx-carousel="${x.id}" data-fx-auto="${["ring", "wheel", "marquee"].includes(x.id) ? 2.6 : 2}"${big ? "" : ' data-fx-controls="none"'} aria-label="${x.n}" style="--fx-round:10px">${Array.from({ length: n }, (_, i) => `<div>${CarouselPic(i)}</div>`).join("")}</div>`; FXCarousel.scan(e); }
   }
   function unmount(box) { box.querySelector(":scope>.hs")?.remove(); }
-  /* 처음에는 모두 어두운 바탕이고, 해 모양 단추를 누른 카드만 밝게 봅니다 */
+  /* 처음에는 모두 어두운 바탕이고, 해 모양 단추로 밝게 봅니다 */
   const light = new Set();
   const io = new IntersectionObserver(l => l.forEach(({ target: t, isIntersecting: on }) => {
     if (on && !t.live) { t.live = true; mount(t, get(t.dataset.k), light.has(t.dataset.k) ? LIGHT : DARK); }
     else if (!on && t.live) { t.live = false; unmount(t); }
   }), { rootMargin: "120px" });
-  const card = x => `<li class="card"><div class="pv" data-k="${x.key}"><button class="sun" aria-label="${x.n} 밝은 바탕으로 보기" aria-pressed="${light.has(x.key)}">${SUN}</button></div><div class="ct"><a href="#${x.key}"><span lang="en">${x.en}</span><small>${x.n}</small></a><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 스크랩" aria-pressed="false">${MARK}</button></div><div class="cb"><a href="#${x.key}" aria-label="${x.n} 상세보기">상세보기</a><button data-copy aria-label="Copy prompt: ${x.n}">${COPY}<span>Copy prompt</span></button></div></li>`;
-  function cards(ul, list) { ul.querySelectorAll(".pv").forEach(p => io.unobserve(p)); ul.innerHTML = list.map(card).join(""); ul.querySelectorAll(".pv").forEach(p => io.observe(p)); Cart.refresh(); }
+  const card = x => `<li class="card" data-key="${x.key}"><div class="pv" data-k="${x.key}"></div><div class="ct"><a href="#${x.key}">${x.n}<small lang="en">${x.en}</small></a><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 스크랩" aria-pressed="false">${MARK}</button><button class="cpy" data-copy aria-label="${x.n} 프롬프트 복사">${COPY}</button></div></li>`;
+  function cards(ul, list) { ul.querySelectorAll(".pv").forEach(p => io.unobserve(p)); ul.innerHTML = list.map(card).join(""); ul.querySelectorAll(".pv").forEach(p => io.observe(p)); Cart.refresh(); mark(); }
 
-  /* ── 목록 ── */
-  let at = "", fam = "";
-  function head(title, count, chips, list, lab) {
-    $("v-list").innerHTML = `<div class="pd"><div class="hl"><h1>${title}${count === "" ? "" : `<span>${count}</span>`}</h1></div>${chips ? `<div class="chips" id="lc">${chips}</div>` : ""}<ul id="more"></ul><ul class="grid" id="lg"></ul>${lab ? `<p style="margin-top:26px"><a href="#lab/${lab}" style="color:var(--mute)">${MENU[lab].n} 직접 조절해 보기</a></p>` : ""}</div>`;
+  /* ── 효과 통 ── */
+  let at = "", fam = "", cur = null, shown = [];
+  /* 섬네일 크기와 바탕은 도구 띠에서 정합니다 */
+  const tools = () => `<div class="tools"><button class="sun" aria-pressed="${lightAll}">${SUN}<span>밝은 바탕</span></button><label class="size">크기<input type="range" min="140" max="320" step="10" value="${thumb}" aria-label="섬네일 크기"></label></div>`;
+  let lightAll = false, thumb = +Cart.store("thumb") || 150;
+  function head(title, count, chips, list) {
+    shown = list;
+    $("v-list").innerHTML = `<div class="bar"><h1>${title}${count === "" ? "" : `<span>${count}</span>`}</h1>${tools()}</div>${chips ? `<div class="chips" id="lc">${chips}</div>` : ""}<ul id="more"></ul><ul class="grid" id="lg" style="--thumb:${thumb}px"></ul>`;
+    $("v-list").scrollTop = 0;
     cards($("lg"), list);
+    $("v-list").querySelector(".size input").oninput = e => { thumb = +e.target.value; $("lg").style.setProperty("--thumb", thumb + "px"); Cart.store("thumb", thumb); };
+    $("v-list").querySelector(".tools .sun").onclick = e => {
+      lightAll = !lightAll; e.currentTarget.setAttribute("aria-pressed", lightAll); light.clear();
+      if (lightAll) ALL.forEach(x => light.add(x.key));
+      $("lg").querySelectorAll(".pv").forEach(p => { if (p.live) mount(p, get(p.dataset.k), lightAll ? LIGHT : DARK); });
+      if (cur) detail(cur);
+    };
   }
   const stacks = () => [["auto", "알아서 맞추기"], ["html", "HTML 파일"], ["react", "React"], ["vue", "Vue"]].map(([v, n]) => `<option value="${v}"${set.stack === v ? " selected" : ""}>${n}</option>`).join("");
   function list(m) {
     at = m; fam = "";
-    if (m === "all") return head("전체 효과", ALL.length, `<button aria-pressed="true">전체</button>` + FXM.map(k => `<a href="#${k}">${MENU[k].n}</a>`).join(""), MIX);
+    if (m === "all") return head("전체 효과", ALL.length, "", MIX);
     const l = ALL.filter(x => x.m === m), fs = [...new Set(l.map(x => x.f))];
-    head(MENU[m].n, l.length, fs.length > 1 ? ["전체", ...fs].map((f, i) => `<button data-f="${i ? f : ""}" aria-pressed="${!i}">${f}</button>`).join("") : "", l, "");
+    head(MENU[m].n, l.length, fs.length > 1 ? ["전체", ...fs].map((f, i) => `<button data-f="${i ? f : ""}" aria-pressed="${!i}">${f}</button>`).join("") : "", l);
   }
 
-  /* ── 상세 ── */
+  /* ── 모니터 ── */
+  function mark() {
+    document.querySelectorAll("#panel .card").forEach(c => c.classList.toggle("sel", !!cur && c.dataset.key === cur.key));
+  }
+  const ARW = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   function detail(x) {
-    const same = ALL.filter(y => y.m === x.m && y.f === x.f && y !== x).concat(ALL.filter(y => y.m === x.m && y.f !== x.f)).slice(0, 4), words = x.m === "text" || x.m === "icons";
+    const words = x.m === "text" || x.m === "icons", old = cur === x;
+    cur = x;
     const o = { place: "", word: "", cols: null }; let lt = light.has(x.key), pal = lt ? LIGHT : DARK;
-    const row = ALL.filter(y => y.m === x.m), i = row.indexOf(x), go = d => row[(i + d + row.length) % row.length];
-    $("v-item").innerHTML = `<div class="pd"><div class="it"><a class="rb" href="#${x.m}" aria-label="${MENU[x.m].n} 갤러리로 돌아가기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1 lang="en">${x.en}</h1><span>${x.n}</span></div><span class="no">${i + 1} / ${row.length}</span></div>
-<div class="stg big"><div class="pv"><button class="sun" aria-label="밝은 바탕으로 보기" aria-pressed="${lt}">${SUN}</button><a class="rb pn1" href="#${go(-1).key}" aria-label="이전 효과: ${go(-1).n}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="rb pn2" href="#${go(1).key}" aria-label="다음 효과: ${go(1).n}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div><div class="cb"><button class="go" data-go>Copy prompt</button><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 스크랩" aria-pressed="false">${MARK}</button></div></div>
-<div class="pr"><div><h2>프롬프트 맞추기</h2><div class="op"><label>넣을 곳<input type="text" id="ipl" placeholder="예: 첫 화면의 신청하기 단추" maxlength="80"></label>${words ? `<label>들어갈 글<input type="text" id="iwd" placeholder="${esc(x.s || "답을 준비하는 중")}" maxlength="60"></label>` : ""}<label>내 프로젝트<select id="ist">${stacks()}</select></label></div>
-<div class="cols">${VARS.map(([k, n]) => `<label>${n}<input type="color" data-v="${k}" value="${pal[k]}"></label>`).join("")}</div><label class="ck"><input type="checkbox" id="icd"${set.code ? " checked" : ""}>참고 코드도 함께 넣기</label></div>
-<div><pre class="ptx" id="ipt" tabindex="0"></pre><button class="wide" id="icp">Copy prompt</button></div></div>
-<section class="sec"><h2>${MENU[x.m].n} 더 보기</h2><ul class="grid" id="isame"></ul></section></div>`;
+    const row = shown.includes(x) ? shown : ALL.filter(y => y.m === x.m), i = row.indexOf(x), go = d => row[(i + d + row.length) % row.length];
+    $("v-item").innerHTML = `<div class="it"><a class="rb back" href="#${at === "find" || at === "saved" ? at : at || x.m}" aria-label="목록으로 돌아가기">${ARW("M15 5l-7 7 7 7")}</a><h2>${x.n}<span lang="en">${x.en}</span></h2></div>
+<div class="stg"><div class="pv${old ? "" : " wipe"}"></div><div class="trans"><a class="rb pn1" href="#${go(-1).key}" aria-label="이전 효과: ${go(-1).n}">${ARW("M15 5l-7 7 7 7")}</a><span class="no">${i + 1} / ${row.length}</span><a class="rb pn2" href="#${go(1).key}" aria-label="다음 효과: ${go(1).n}">${ARW("M9 5l7 7-7 7")}</a><button class="sun" aria-label="밝은 바탕으로 보기" aria-pressed="${lt}">${SUN}</button><button class="bk" data-cart="${x.cart}" aria-label="${x.n} 스크랩" aria-pressed="false">${MARK}</button></div></div>
+<div class="pr"><div class="op"><label>어디에 넣을까요<input type="text" id="ipl" placeholder="예: 첫 화면의 신청하기 단추" maxlength="80"></label>${words ? `<label>넣을 글<input type="text" id="iwd" placeholder="${esc(x.s || "답을 준비하는 중")}" maxlength="60"></label>` : ""}<label>만드는 방식<select id="ist">${stacks()}</select></label></div>
+<details class="opt"><summary>색과 옵션</summary><div class="cols">${VARS.map(([k, n]) => `<label><input type="color" data-v="${k}" value="${pal[k]}">${n}</label>`).join("")}</div><label class="ck"><input type="checkbox" id="icd"${set.code ? " checked" : ""}>참고 코드도 함께 넣기</label></details>
+<pre class="ptx" id="ipt" tabindex="0" aria-label="복사될 프롬프트"></pre></div>
+<div class="go"><button class="wide" id="icp">Copy prompt</button></div>`;
     const v = $("v-item"), box = v.querySelector(".stg .pv"), q = s => v.querySelector(s);
     const text = () => { $("ipt").textContent = prompt(x, o); };
     const show = () => mount(box, x, pal, true, o.word);
-    show(); text(); cards($("isame"), same);
+    show(); text(); Cart.refresh(); mark();
     $("ipl").oninput = e => { o.place = e.target.value.trim(); text(); };
     if (words) $("iwd").oninput = e => { o.word = e.target.value.trim(); text(); show(); };
     $("ist").onchange = e => { set.stack = e.target.value; keep(); text(); };
     $("icd").onchange = e => { set.code = e.target.checked; keep(); text(); };
     q(".cols").oninput = e => { pal = { ...pal, [e.target.dataset.v]: e.target.value }; o.cols = pal; text(); show(); };
     $("icp").onclick = e => Cart.copy(e.currentTarget, prompt(x, o));
-    v.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => Cart.copy(b, prompt(x, o)); });
-    box.querySelector(".sun").onclick = e => { lt = !lt; pal = lt ? LIGHT : DARK; e.currentTarget.setAttribute("aria-pressed", lt); if (o.cols) { o.cols = null; } v.querySelectorAll(".cols input").forEach(i => { i.value = pal[i.dataset.v]; }); text(); show(); };
+    q(".trans .bk").onclick = () => { Cart.toggle(item(x)); if (!$("v-saved").hidden) saved(); };
+    q(".trans .sun").onclick = e => { lt = !lt; lt ? light.add(x.key) : light.delete(x.key); pal = lt ? LIGHT : DARK; e.currentTarget.setAttribute("aria-pressed", lt); o.cols = null; v.querySelectorAll(".cols input").forEach(i => { i.value = pal[i.dataset.v]; }); text(); show(); };
   }
 
   /* ── 찾기 ── */
@@ -145,34 +162,43 @@ const App = (() => {
     const s = $("aq").value.trim(), r = search(s), l = r.filter(e => e.x).map(e => e.x), t = r.filter(e => e.y).map(e => e.y).slice(0, 9);
     at = "find";
     head(`‘${esc(s)}’`, l.length, "", l.slice(0, 48));
-    if (!r.length) $("more").innerHTML = "<li style='color:var(--mute)'>맞는 것이 없습니다. ‘알림’, ‘숫자’처럼 짧은 말로 찾아보세요.</li>"; else
+    if (!r.length) $("more").innerHTML = "<li style='color:var(--mute)'>‘알림’, ‘숫자’처럼 짧은 말로 다시 찾아보세요. 맞는 것이 없습니다.</li>"; else
     $("more").innerHTML = t.map((y, i) => `<li><button data-y="${i}"><b>${esc(y.n)}</b><small>${MENU[y.m].n}, ${esc(y.u)}</small></button></li>`).join("");
     $("more").onclick = e => { const b = e.target.closest("button"); if (!b) return; const y = t[b.dataset.y]; next = y.go || null; location.hash = y.m; };
   }
 
   /* ── 주소에 맞는 화면 ── */
   const OLD = ["fonts", "colors", "terms"];
-  let y0 = {}, was = "";
+  let y0 = 0, was = "";
+  const wideScreen = matchMedia("(min-width:900px)");
   function view(first) {
-    let h = location.hash.slice(1), lab = "", x;
+    let h = location.hash.slice(1), x;
     if (h.startsWith("lab/")) h = h.slice(4);
     if (h.includes("/")) x = get(h);
-    if (!lab && !x && h !== "saved" && h !== "find" && !MENU[h]) h = "all";
+    if (!x && h !== "saved" && h !== "find" && !MENU[h]) h = "all";
     if (h === "find" && !$("aq").value.trim()) h = "all";
     if (h !== "find" && !x) $("aq").value = "";
-    const show = lab || (x ? "item" : OLD.includes(h) || h === "saved" ? h : "list");
-    document.querySelectorAll("#panel>main").forEach(m => { m.hidden = m.id !== "v-" + show; });
-    $("labbar").hidden = !lab; if (lab) $("labback").href = "#" + lab;
-    if (show !== "item") { const b = document.querySelector(".stg .pv"); if (b) $("v-item").textContent = ""; }
-    if (x) detail(x); else if (h === "find") results(); else if (show === "list" && at !== h) list(h); else if (h === "saved") saved();
+    const design = !x && OLD.includes(h), page = x ? "item" : design || h === "saved" ? h : "list";
+    const gallery = page === "item" || page === "list";
+    /* 고른 효과가 지금 통에 있으면 통은 그대로 둡니다 */
+    if (x && !shown.includes(x)) list(x.m);
+    if (page === "list") { if (h === "find") results(); else if (at !== h) list(h); }
+    document.querySelectorAll("#panel>main").forEach(m => { m.hidden = gallery ? !(m.id === "v-list" || m.id === "v-item") : m.id !== "v-" + page; });
+    $("labbar").hidden = true;
+    $("app").classList.toggle("viewing", !!x);
+    $("app").classList.toggle("solo", !gallery);
+    if (gallery) detail(x || (shown.includes(cur) ? cur : shown[0]) || ALL[0]);
+    else { $("v-item").textContent = ""; cur = null; }
+    if (h === "saved") saved();
     if (["fonts", "colors"].includes(h)) loadPairFonts();
     ({ colors: () => drawColors(), })[h]?.();
-    if (lab === "loading") drawLoading(); if (lab === "carousel") drawCarousel();
-    const on = x ? x.m : lab || h;
+    const on = x ? x.m : h;
     document.querySelectorAll("#side a").forEach(a => { a.hash === "#" + on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     document.title = (x ? x.n + " | " : MENU[on] ? MENU[on].n + " | " : "") + "LJH's Design Stuff";
     side(false);
-    if (!first) scrollTo(0, show === "list" && h !== "find" ? y0[h] || 0 : 0);
+    if (x && wideScreen.matches) $("lg")?.querySelector(".card.sel")?.scrollIntoView({ block: "nearest" });
+    if (!wideScreen.matches && !first) scrollTo(0, x ? 0 : y0);
+    else if (!gallery) { scrollTo(0, 0); $("v-" + page).scrollTop = 0; }
     was = h; const f = next; next = null; if (f) f();
     if (h !== "find") back = "#" + h;
   }
@@ -183,7 +209,7 @@ const App = (() => {
     collect();
     /* 예전에 담은 효과의 글을 새 설명으로 바꿉니다 */
     for (const i of Cart.items) { const x = ALL.find(y => y.cart === i.id); if (x) Cart.update(item(x)); }
-    $("side").innerHTML = `<a class="brand" href="#all">LJH's<br>Design Stuff</a><nav aria-label="둘러보기"><a href="#saved">스크랩<i data-n></i></a><a href="#all">전체 효과<i>${ALL.length}</i></a></nav>` + GROUPS.map(g => `<nav aria-label="${g.n}"><h2>${g.n}</h2>${g.m.map(([k, n]) => `<a href="#${k}">${n}<i>${ALL.filter(x => x.m === k).length || ""}</i></a>`).join("")}</nav>`).join("");
+    $("side").innerHTML = `<nav aria-label="둘러보기"><a href="#all">전체 효과<i>${ALL.length}</i></a><a href="#saved">스크랩<i data-n></i></a></nav>` + GROUPS.map(g => `<nav aria-label="${g.n}"><details open><summary>${g.n}</summary>${g.m.map(([k, n]) => `<a href="#${k}">${n}<i>${ALL.filter(x => x.m === k).length || ""}</i></a>`).join("")}</details></nav>`).join("");
     /* 글꼴, 색, 조절 화면: 프롬프트를 앞에 두고 코드는 접어 둡니다 */
     for (const [c, p] of [["fcode", "fsay"], ["ccode", "csay"], ["code", "fxsay"], ["icode", "icsay"], ["lcode", "lsay"], ["kcode", "ksay"]]) {
       const pre = $(c)?.closest("pre"), say = $(p); if (!pre || !say) continue;
@@ -192,32 +218,36 @@ const App = (() => {
       const cp = [...acts.children].find(b => b.textContent.trim() === "코드 복사"); if (cp) box.append(cp);
       say.classList.add("main"); acts.prepend(say);
     }
+    /* 글꼴, 색 화면도 왼쪽은 통, 오른쪽은 모니터로 나눕니다 */
+    for (const [id, stage] of [["v-fonts", "fstage"], ["v-colors", "cstage"]]) {
+      const v = $(id), bin = document.createElement("div"), mon = document.createElement("div"); bin.className = "d-bin"; mon.className = "d-mon";
+      const panel = $(stage), ctl = panel.nextElementSibling; mon.append(panel, ctl);
+      bin.append(...[...v.children].filter(c => c !== mon)); v.append(bin, mon); v.classList.add("split");
+      /* 복사 단추는 효과 화면처럼 모니터 아래에 붙입니다 */
+      const say = $(id === "v-fonts" ? "fsay" : "csay"), foot = document.createElement("div"); foot.className = "go"; say.textContent = "Copy prompt"; say.className = "wide"; foot.append(say); mon.append(foot);
+    }
+    const short = matchMedia("(max-width:899px)"), hint = $("aq").placeholder, fit = () => { $("aq").placeholder = short.matches ? "효과 찾기" : hint; };
+    short.addEventListener("change", fit); fit();
     Cart.refresh();
     $("mopen").onclick = () => { side(true); $("side").querySelector("a").focus(); }; $("veil").onclick = () => side(false);
     addEventListener("keydown", e => { if (e.key === "Escape" && $("side").classList.contains("on")) { side(false); $("mopen").focus(); } });
     $("side").addEventListener("click", e => { if (e.target.closest("a")) side(false); });
     $("panel").addEventListener("click", e => {
       const b = e.target.closest("button"), c = e.target.closest(".card");
-      if (!b && c && e.target.closest(".pv")) {
-        /* 빈 바탕이나 만질 것이 없는 미리보기를 누르면 크게 봅니다 */
-        const k = c.querySelector(".pv").dataset.k, f = e.composedPath()[0];
-        if (["text", "icons", "loading", "carousel", "scroll", "charts", "states", "start"].some(m => k.startsWith(m + "/")) || f.matches?.(".fx-mid,.fx-full,.fx-view,.hs,.bg,canvas")) location.hash = k;
-        return;
-      }
+      /* 자동 재생이 누른 것은 고른 것으로 치지 않습니다 */
+      if (!b && c && e.target.closest(".pv")) { if (e.isTrusted) location.hash = c.dataset.key; return; }
       if (!b) return;
-      if (b.dataset.f !== undefined) { fam = b.dataset.f; b.parentNode.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === b)); cards($("lg"), ALL.filter(x => x.m === at && (!fam || x.f === fam))); return; }
-      if (b.classList.contains("bk")) { const x = ALL.find(y => y.cart === b.dataset.cart); if (x) { Cart.toggle(item(x)); if (!$("v-saved").hidden) saved(); } return; }
+      if (b.dataset.f !== undefined) { fam = b.dataset.f; b.parentNode.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === b)); shown = ALL.filter(x => x.m === at && (!fam || x.f === fam)); cards($("lg"), shown); return; }
       if (!c) return;
-      const p = c.querySelector(".pv"), x = get(p.dataset.k);
-      if (b.dataset.copy !== undefined) Cart.copy(b.querySelector("span"), prompt(x));
-      else if (b.classList.contains("sun")) { light.has(x.key) ? light.delete(x.key) : light.add(x.key); b.setAttribute("aria-pressed", light.has(x.key)); mount(p, x, light.has(x.key) ? LIGHT : DARK); }
+      const x = get(c.dataset.key);
+      if (b.classList.contains("bk")) { Cart.toggle(item(x)); if (!$("v-saved").hidden) saved(); }
+      else if (b.dataset.copy !== undefined) Cart.copy(b, prompt(x));
     });
-    addEventListener("scroll", () => { if (!$("v-list").hidden && at !== "find") y0[at] = scrollY; }, { passive: true });
-    document.addEventListener("click", e => { const a = e.target.closest?.("#side a,#top a,.crumb a,.chips a"); if (a) y0[a.hash.slice(1)] = 0; });
+    addEventListener("scroll", () => { if (!$("app").classList.contains("viewing")) y0 = scrollY; }, { passive: true });
     let t;
-    $("aq").oninput = () => { clearTimeout(t); t = setTimeout(() => { if (!$("aq").value.trim()) { if (location.hash === "#find") location.hash = back; return; } if (location.hash === "#find") { results(); scrollTo(0, 0); } else location.hash = "find"; }, 160); };
-    $("finder").onsubmit = e => { e.preventDefault(); if ($("aq").value.trim()) { location.hash === "#find" ? results() : location.hash = "find"; $("aq").blur(); } };
-    addEventListener("keydown", e => { if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !$("v-item").hidden && !e.target.closest("input,select,textarea,pre,.hs,.chips")) document.querySelector(e.key === "ArrowLeft" ? ".pn1" : ".pn2")?.click(); });
+    $("aq").oninput = () => { clearTimeout(t); t = setTimeout(() => { if (!$("aq").value.trim()) { if (location.hash === "#find") location.hash = back; return; } if (location.hash === "#find") { results(); detail(shown.includes(cur) ? cur : shown[0] || cur); } else location.hash = "find"; }, 160); };
+    $("finder").onsubmit = e => { e.preventDefault(); if ($("aq").value.trim()) { location.hash === "#find" ? view() : location.hash = "find"; $("aq").blur(); } };
+    addEventListener("keydown", e => { if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !$("v-item").hidden && !e.target.closest("input,select,textarea,pre,.hs,.chips,#side")) document.querySelector(e.key === "ArrowLeft" ? ".pn1" : ".pn2")?.click(); });
     addEventListener("hashchange", () => view());
     view(true);
   }

@@ -1,0 +1,382 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-26T05:39:54+00:00",
+ "title": "Design System: LJH's Design Stuff",
+ "extensions": {
+  "colorMeta": {
+   "sel": {
+    "role": "primary",
+    "displayName": "선택 하늘색",
+    "canonical": "#4cc2ff",
+    "tonalRamp": [
+     "oklch(15% 0.136 235)",
+     "oklch(26% 0.136 235)",
+     "oklch(38% 0.136 235)",
+     "oklch(49% 0.136 235)",
+     "oklch(61% 0.136 235)",
+     "oklch(72% 0.136 235)",
+     "oklch(84% 0.136 235)",
+     "oklch(95% 0.136 235)"
+    ]
+   },
+   "sel-hover": {
+    "role": "primary",
+    "displayName": "밝은 하늘색",
+    "canonical": "#7ad1ff",
+    "tonalRamp": [
+     "oklch(15% 0.106 233)",
+     "oklch(26% 0.106 233)",
+     "oklch(38% 0.106 233)",
+     "oklch(49% 0.106 233)",
+     "oklch(61% 0.106 233)",
+     "oklch(72% 0.106 233)",
+     "oklch(84% 0.106 233)",
+     "oklch(95% 0.106 233)"
+    ]
+   },
+   "on-sel": {
+    "role": "primary",
+    "displayName": "선택 위 먹색",
+    "canonical": "#06121b",
+    "tonalRamp": [
+     "oklch(15% 0.026 241)",
+     "oklch(26% 0.026 241)",
+     "oklch(38% 0.026 241)",
+     "oklch(49% 0.026 241)",
+     "oklch(61% 0.026 241)",
+     "oklch(72% 0.026 241)",
+     "oklch(84% 0.026 241)",
+     "oklch(95% 0.026 241)"
+    ]
+   },
+   "desk": {
+    "role": "neutral",
+    "displayName": "책상",
+    "canonical": "#111216",
+    "tonalRamp": [
+     "oklch(15% 0.008 274)",
+     "oklch(26% 0.008 274)",
+     "oklch(38% 0.008 274)",
+     "oklch(49% 0.008 274)",
+     "oklch(61% 0.008 274)",
+     "oklch(72% 0.008 274)",
+     "oklch(84% 0.008 274)",
+     "oklch(95% 0.008 274)"
+    ]
+   },
+   "stage": {
+    "role": "neutral",
+    "displayName": "무대",
+    "canonical": "#16181c",
+    "tonalRamp": [
+     "oklch(15% 0.009 264)",
+     "oklch(26% 0.009 264)",
+     "oklch(38% 0.009 264)",
+     "oklch(49% 0.009 264)",
+     "oklch(61% 0.009 264)",
+     "oklch(72% 0.009 264)",
+     "oklch(84% 0.009 264)",
+     "oklch(95% 0.009 264)"
+    ]
+   },
+   "rail": {
+    "role": "neutral",
+    "displayName": "레일",
+    "canonical": "#1d1f24",
+    "tonalRamp": [
+     "oklch(15% 0.010 268)",
+     "oklch(26% 0.010 268)",
+     "oklch(38% 0.010 268)",
+     "oklch(49% 0.010 268)",
+     "oklch(61% 0.010 268)",
+     "oklch(72% 0.010 268)",
+     "oklch(84% 0.010 268)",
+     "oklch(95% 0.010 268)"
+    ]
+   },
+   "bg": {
+    "role": "neutral",
+    "displayName": "통",
+    "canonical": "#24262c",
+    "tonalRamp": [
+     "oklch(15% 0.012 271)",
+     "oklch(26% 0.012 271)",
+     "oklch(38% 0.012 271)",
+     "oklch(49% 0.012 271)",
+     "oklch(61% 0.012 271)",
+     "oklch(72% 0.012 271)",
+     "oklch(84% 0.012 271)",
+     "oklch(95% 0.012 271)"
+    ]
+   },
+   "soft": {
+    "role": "neutral",
+    "displayName": "판",
+    "canonical": "#2c2f36",
+    "tonalRamp": [
+     "oklch(15% 0.013 267)",
+     "oklch(26% 0.013 267)",
+     "oklch(38% 0.013 267)",
+     "oklch(49% 0.013 267)",
+     "oklch(61% 0.013 267)",
+     "oklch(72% 0.013 267)",
+     "oklch(84% 0.013 267)",
+     "oklch(95% 0.013 267)"
+    ]
+   },
+   "up": {
+    "role": "neutral",
+    "displayName": "올린 판",
+    "canonical": "#383c45",
+    "tonalRamp": [
+     "oklch(15% 0.017 266)",
+     "oklch(26% 0.017 266)",
+     "oklch(38% 0.017 266)",
+     "oklch(49% 0.017 266)",
+     "oklch(61% 0.017 266)",
+     "oklch(72% 0.017 266)",
+     "oklch(84% 0.017 266)",
+     "oklch(95% 0.017 266)"
+    ]
+   },
+   "up-hover": {
+    "role": "neutral",
+    "displayName": "가리킨 올린 판",
+    "canonical": "#464b56",
+    "tonalRamp": [
+     "oklch(15% 0.020 266)",
+     "oklch(26% 0.020 266)",
+     "oklch(38% 0.020 266)",
+     "oklch(49% 0.020 266)",
+     "oklch(61% 0.020 266)",
+     "oklch(72% 0.020 266)",
+     "oklch(84% 0.020 266)",
+     "oklch(95% 0.020 266)"
+    ]
+   },
+   "line": {
+    "role": "neutral",
+    "displayName": "선",
+    "canonical": "#3b3f48",
+    "tonalRamp": [
+     "oklch(15% 0.016 266)",
+     "oklch(26% 0.016 266)",
+     "oklch(38% 0.016 266)",
+     "oklch(49% 0.016 266)",
+     "oklch(61% 0.016 266)",
+     "oklch(72% 0.016 266)",
+     "oklch(84% 0.016 266)",
+     "oklch(95% 0.016 266)"
+    ]
+   },
+   "mute": {
+    "role": "neutral",
+    "displayName": "흐린 글자",
+    "canonical": "#adb2bd",
+    "tonalRamp": [
+     "oklch(15% 0.017 266)",
+     "oklch(26% 0.017 266)",
+     "oklch(38% 0.017 266)",
+     "oklch(49% 0.017 266)",
+     "oklch(61% 0.017 266)",
+     "oklch(72% 0.017 266)",
+     "oklch(84% 0.017 266)",
+     "oklch(95% 0.017 266)"
+    ]
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "글자",
+    "canonical": "#e8e8e8",
+    "tonalRamp": [
+     "oklch(15% 0.000 90)",
+     "oklch(26% 0.000 90)",
+     "oklch(38% 0.000 90)",
+     "oklch(49% 0.000 90)",
+     "oklch(61% 0.000 90)",
+     "oklch(72% 0.000 90)",
+     "oklch(84% 0.000 90)",
+     "oklch(95% 0.000 90)"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "title": {
+    "displayName": "제목",
+    "purpose": "모니터의 효과 이름"
+   },
+   "heading": {
+    "displayName": "머리글",
+    "purpose": "통과 화면 제목"
+   },
+   "body": {
+    "displayName": "본문",
+    "purpose": "기본 글"
+   },
+   "prompt": {
+    "displayName": "프롬프트",
+    "purpose": "복사될 글"
+   },
+   "label": {
+    "displayName": "이름표",
+    "purpose": "입력칸 이름, 칩"
+   },
+   "caption": {
+    "displayName": "곁글",
+    "purpose": "영문명, 개수"
+   }
+  },
+  "shadows": [
+   {
+    "name": "selected",
+    "value": "0 0 0 2px #4cc2ff",
+    "purpose": "고른 섬네일 테두리"
+   },
+   {
+    "name": "hover-edge",
+    "value": "0 0 0 1px #8b929f",
+    "purpose": "가리킨 섬네일 테두리"
+   },
+   {
+    "name": "chip-underline",
+    "value": "inset 0 -2px #4cc2ff",
+    "purpose": "고른 칩의 밑선"
+   }
+  ],
+  "motion": [
+   {
+    "name": "wipe",
+    "value": "0.32s cubic-bezier(.16,1,.3,1)",
+    "purpose": "고른 효과가 모니터에 닦아내듯 올라온다"
+   },
+   {
+    "name": "drawer",
+    "value": "0.24s cubic-bezier(.16,1,.3,1)",
+    "purpose": "좁은 화면의 분류 서랍"
+   },
+   {
+    "name": "jelly",
+    "value": "0.6s ease",
+    "purpose": "복사 단추 누름"
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "wide",
+    "value": "900px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Copy prompt",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "모니터 아래에 고정되는 주 동작.",
+   "html": "<button class=\"ds-go\">Copy prompt</button>",
+   "css": ".ds-go{width:100%;min-height:44px;border:0;border-radius:6px;background:#4cc2ff;color:#06121b;font:700 14px \"Pretendard Variable\",sans-serif;cursor:pointer} .ds-go:hover{background:#7ad1ff} .ds-go:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "보조 단추",
+   "kind": "button",
+   "refersTo": "button-secondary",
+   "description": "통 안의 복사와 스크랩.",
+   "html": "<button class=\"ds-sub\">스크랩</button>",
+   "css": ".ds-sub{min-height:36px;padding:0 14px;border:0;border-radius:4px;background:#383c45;color:#e8e8e8;font-weight:600;font-size:13px;font-family:\"Pretendard Variable\",Pretendard,\"Apple SD Gothic Neo\",sans-serif;cursor:pointer} .ds-sub:hover{background:#464b56} .ds-sub:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "아이콘 단추",
+   "kind": "button",
+   "refersTo": "button-icon",
+   "description": "이동 띠의 책갈피 같은 작은 동작.",
+   "html": "<button class=\"ds-ib\" aria-label=\"스크랩\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 4h11a1 1 0 0 1 1 1v15.5L12 16l-6.5 4.5V5a1 1 0 0 1 1-1z\"/></svg></button>",
+   "css": ".ds-ib{width:36px;height:36px;border:0;border-radius:4px;background:none;color:#adb2bd;display:grid;place-items:center;padding:0;cursor:pointer} .ds-ib:hover{background:#383c45} .ds-ib:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "분류 칩",
+   "kind": "chip",
+   "refersTo": "chip-selected",
+   "description": "통 위의 갈래 고르기.",
+   "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">전체</button><button class=\"ds-chip\" aria-pressed=\"false\">살짝 반응하기</button></div>",
+   "css": ".ds-chips{display:flex;gap:2px} .ds-chip{min-height:32px;padding:0 10px;border:0;border-radius:4px;background:#2c2f36;color:#adb2bd;font-size:12px;font-family:\"Pretendard Variable\",Pretendard,\"Apple SD Gothic Neo\",sans-serif;cursor:pointer} .ds-chip:hover{color:#e8e8e8} .ds-chip[aria-pressed=true]{background:#383c45;color:#e8e8e8;box-shadow:inset 0 -2px #4cc2ff} .ds-chip:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "입력칸",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "모니터의 설정 칸.",
+   "html": "<label class=\"ds-field\">어디에 넣을까요<input class=\"ds-in\" placeholder=\"예: 첫 화면의 신청하기 단추\"></label>",
+   "css": ".ds-field{display:grid;gap:4px;font-size:12px;color:#adb2bd;font-family:\"Pretendard Variable\",Pretendard,\"Apple SD Gothic Neo\",sans-serif;} .ds-in{width:100%;min-height:36px;border:1px solid #3b3f48;border-radius:4px;background:#111216;color:#e8e8e8;font:inherit;font-size:13px;padding:0 10px;caret-color:#4cc2ff} .ds-in:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "분류 나무",
+   "kind": "nav",
+   "refersTo": "nav-item-current",
+   "description": "왼쪽 폴더 나무의 줄.",
+   "html": "<nav class=\"ds-tree\"><a href=\"#\" aria-current=\"page\">카드 효과<i>20</i></a><a href=\"#\">글자 효과<i>44</i></a></nav>",
+   "css": ".ds-tree{width:184px;background:#1d1f24;font-size:13px;font-family:\"Pretendard Variable\",Pretendard,\"Apple SD Gothic Neo\",sans-serif;} .ds-tree a{display:flex;align-items:center;min-height:28px;padding:0 12px 0 28px;color:#e8e8e8;text-decoration:none} .ds-tree a:hover{background:#2c2f36} .ds-tree i{margin-left:auto;font-style:normal;font-size:11px;color:#adb2bd} .ds-tree a[aria-current]{background:#4cc2ff;color:#06121b;font-weight:600} .ds-tree a[aria-current] i{color:#06121b} .ds-tree a:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "섬네일",
+   "kind": "card",
+   "refersTo": "thumbnail",
+   "description": "효과 통의 한 칸. 고른 상태를 보여 준다.",
+   "html": "<a class=\"ds-th\" href=\"#\"><span class=\"ds-pv\"></span><b>떠오르기</b><small>Hover lift</small></a>",
+   "css": ".ds-th{display:block;width:154px;color:#4cc2ff;text-decoration:none;font-size:13px;line-height:1.3;font-family:\"Pretendard Variable\",Pretendard,\"Apple SD Gothic Neo\",sans-serif;} .ds-pv{display:block;aspect-ratio:4/3;border-radius:4px;background:#16181c;box-shadow:0 0 0 2px #4cc2ff;margin-bottom:6px} .ds-th b{display:block;font-weight:600} .ds-th small{display:block;color:#adb2bd;font-size:11px} .ds-th:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  },
+  {
+   "name": "모니터 이동 띠",
+   "kind": "custom",
+   "refersTo": "button-icon",
+   "description": "앞뒤 효과 넘기기와 순번.",
+   "html": "<div class=\"ds-tr\"><button aria-label=\"이전 효과\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg></button><span>1 / 20</span><button aria-label=\"다음 효과\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button></div>",
+   "css": ".ds-tr{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid #3b3f48;background:#1d1f24;font-variant-numeric:tabular-nums;font-family:\"Pretendard Variable\",Pretendard,\"Apple SD Gothic Neo\",sans-serif;} .ds-tr button{width:36px;height:36px;border:0;border-radius:4px;background:none;color:#e8e8e8;font-size:20px;cursor:pointer} .ds-tr button:hover{background:#383c45} .ds-tr span{min-width:64px;text-align:center;color:#adb2bd;font-size:12px} .ds-tr button:focus-visible{outline:2px solid #4cc2ff;outline-offset:-2px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "편집기의 효과 창",
+  "overview": "갤러리는 영상 편집기의 효과 창이다. 위에는 도구 띠, 왼쪽에는 분류 나무, 가운데에는 효과 통, 오른쪽에는 모니터가 있다. 효과를 고르면 페이지를 옮기지 않고 옆 모니터에 올라가며, 그 아래에서 맞추고 바로 복사한다.\n\n화면은 무채색에 가까운 어두운 판과 선택을 알리는 하늘색 하나로 만든다. 색과 움직임은 효과 미리보기의 몫이고 틀은 물러나 있다. 밀도는 도구답게 촘촘하며, 글은 이름과 짧은 안내만 둔다.\n\n사용자가 버리기로 한 것은 이전의 \"왼쪽 메뉴, 큰 카드 격자, 아래에 떠 있는 찾기, 상세 페이지 이동\" 구조다.",
+  "keyCharacteristics": [
+   "2px 틈으로 나뉜 판 (도구 띠, 나무, 통, 모니터)",
+   "선택은 언제나 같은 하늘색",
+   "4:3 섬네일이 빽빽하게 놓인 효과 통",
+   "모니터 아래에 고정된 Copy prompt",
+   "그림자 없는 평면, 명도 단계로 만든 깊이"
+  ],
+  "rules": [
+   {
+    "name": "The 하늘색은 고른 것 Rule",
+    "body": "`sel`은 선택, 초점, 주 동작에만 쓴다. 장식, 제목, 구분선에는 쓰지 않는다.",
+    "section": "colors"
+   },
+   {
+    "name": "The 색은 효과의 것 Rule",
+    "body": "틀에 새 색조를 더하지 않는다. 주황, 분홍 같은 색은 미리보기와 색·글꼴 견본 안에만 있다.",
+    "section": "colors"
+   },
+   {
+    "name": "The 작은 제목 Rule",
+    "body": "틀의 제목은 15px를 넘기지 않는다. 큰 글자는 미리보기와 견본 안에서만 나온다.",
+    "section": "typography"
+   },
+   {
+    "name": "The 평면 Rule",
+    "body": "새 판이나 단추에 흐린 그림자를 얹지 않는다. 더 올라와야 하면 한 단계 밝은 회색을 쓴다.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do 새 화면도 왼쪽은 통, 오른쪽은 모니터로 나누고 판 사이는 2px `desk` 틈으로 가른다.",
+   "Do 고른 것은 `sel` 2px 테두리나 `sel` 바탕으로 알린다.",
+   "Do 효과는 저절로 움직이는 미리보기, 한글명, 영문명으로 보여 준다.",
+   "Do 복사 동작은 모니터 아래 같은 자리에 둔다.",
+   "Do 390px에서 옆으로 밀리지 않게 하고, 누르는 자리를 40px 이상으로 키운다."
+  ],
+  "donts": [
+   "Don't 큰 카드 격자에서 상세 페이지로 옮겨 가는 구조나 아래에 떠 있는 찾기로 되돌리지 않는다.",
+   "Don't 섬네일에 설명 글을 늘리지 않는다.",
+   "Don't 틀이 효과보다 튀게 하지 않는다.",
+   "Don't 알약 모양(99px) 단추나 큰 굵은 제목을 틀에 들이지 않는다. 견본 안의 모양은 견본의 것이다."
+  ]
+ }
+}
